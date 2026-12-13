@@ -1,0 +1,33 @@
+import { z } from 'zod';
+import { getLiveStations } from '@/lib/liveWeatherServer';
+
+export const dynamic = 'force-dynamic';
+
+const querySchema = z.object({
+  model: z.enum(['OBS', 'ECMWF', 'GRAPES']).default('OBS'),
+  force: z.enum(['0', '1', 'true', 'false']).optional(),
+});
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const parsed = querySchema.safeParse({
+      model: searchParams.get('model') ?? 'OBS',
+      force: searchParams.get('force') ?? undefined,
+    });
+    if (!parsed.success) {
+      return Response.json({ error: '无效的模式参数' }, { status: 400 });
+    }
+    const force = parsed.data.force === '1' || parsed.data.force === 'true';
+    const data = await getLiveStations(parsed.data.model, force);
+    return Response.json(data, {
+      headers: { 'Cache-Control': 'no-store' },
+    });
+  } catch (err) {
+    console.error('GET /api/live/stations error:', err);
+    return Response.json(
+      { error: err instanceof Error ? err.message : '拉取实时站点观测失败' },
+      { status: 502 }
+    );
+  }
+}

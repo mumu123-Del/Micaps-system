@@ -1,0 +1,304 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --micaps-void: #060a12;
+  --micaps-bg: #080d18;
+  --micaps-panel: #0d1424;
+  --micaps-panel-elevated: #131c31;
+  --micaps-panel-hover: #1a2642;
+  --micaps-border: #20304d;
+  --micaps-border-strong: #2e436b;
+  --micaps-accent: #38bdf8;
+  --micaps-accent-deep: #0284c7;
+  --micaps-text: #dce6f5;
+  --micaps-text-muted: #8ea1c2;
+  --micaps-text-dim: #5c7094;
+  --micaps-highlight: #f59e0b;
+  --micaps-red: #f87171;
+  --micaps-green: #34d399;
+  --micaps-purple: #c084fc;
+}
+
+@theme inline {
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--micaps-void);
+  color: var(--micaps-text);
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #060a12 !important;
+  font-family: inherit !important;
+  outline: none !important;
+}
+
+.leaflet-container.basemap-light {
+  background: #eef2f6 !important;
+}
+
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+.leaflet-control-zoom {
+  display: none !important;
+}
+
+.leaflet-control-scale {
+  margin-left: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.leaflet-control-scale-line {
+  background: rgba(8, 13, 24, 0.82) !important;
+  backdrop-filter: blur(6px);
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  border-top: none !important;
+  padding: 1px 6px !important;
+  font-size: 10px !important;
+  font-family: var(--font-mono), monospace !important;
+  line-height: 1.4 !important;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #233352;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #364e7a;
+}
+
+/* Workstation menu & toolbar primitives */
+.menu-trigger {
+  height: 28px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--micaps-text);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 100ms ease, color 100ms ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.menu-trigger:hover,
+.menu-trigger.open {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.menu-dropdown-item {
+  width: 100%;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11.5px;
+  color: var(--micaps-text);
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border: none;
+  transition: background-color 80ms ease;
+}
+
+.menu-dropdown-item:hover:not(:disabled) {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.menu-dropdown-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tool-icon-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--micaps-text-muted);
+  cursor: pointer;
+  transition: all 100ms ease;
+  flex-shrink: 0;
+}
+
+.tool-icon-btn:hover:not(:disabled) {
+  background: var(--micaps-panel-hover);
+  border-color: var(--micaps-border-strong);
+  color: #f1f5f9;
+}
+
+.tool-icon-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.tool-icon-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #38bdf8;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.2), 0 0 10px rgba(56, 189, 248, 0.16);
+}
+
+.tool-pill-btn {
+  height: 24px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 4px;
+  border: 1px solid var(--micaps-border);
+  background: var(--micaps-bg);
+  color: var(--micaps-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 100ms ease;
+  white-space: nowrap;
+}
+
+.tool-pill-btn:hover:not(:disabled) {
+  background: var(--micaps-panel-hover);
+  border-color: var(--micaps-border-strong);
+  color: #f8fafc;
+}
+
+.tool-pill-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.tool-pill-btn.amber {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #fcd34d;
+}
+
+.tool-pill-btn.primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.tool-pill-btn.primary:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.micaps-input,
+.micaps-select,
+.micaps-textarea {
+  background: var(--micaps-bg);
+  border: 1px solid var(--micaps-border);
+  border-radius: 4px;
+  color: var(--micaps-text);
+  font-size: 11.5px;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.micaps-input,
+.micaps-select {
+  height: 26px;
+  padding: 0 8px;
+}
+
+.micaps-textarea {
+  padding: 6px 8px;
+  resize: vertical;
+}
+
+.micaps-input:focus,
+.micaps-select:focus,
+.micaps-textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+}
+
+.micaps-select option {
+  background: #0d1424;
+  color: #dce6f5;
+}
+
+/* Sleek opacity slider */
+input[type='range'].micaps-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: #233352;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].micaps-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 1.5px solid #060a12;
+  cursor: pointer;
+  transition: transform 80ms ease;
+}
+
+input[type='range'].micaps-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* HUD glass surfaces */
+.hud-glass {
+  background: rgba(9, 15, 28, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(46, 67, 107, 0.78);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.hud-glass-light {
+  background: rgba(248, 250, 252, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  color: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
