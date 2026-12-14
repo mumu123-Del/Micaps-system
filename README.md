@@ -11,11 +11,11 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:3000>。没有配置 PostgreSQL 时可浏览工作台，但不能保存分析方案、收藏、预警或公报。生产构建可用 `npm run build`，之后用 `npm run start -- --hostname 127.0.0.1` 本地预览。桌面端、独立 HTTPS 网页和完整业务依赖见下文；仓库包含源代码，不包含本机数据库、证书、账号凭据、Electron 运行时或模型权重。
+打开 <http://127.0.0.1:3000>。没有配置 PostgreSQL 时可浏览工作台，但不能保存分析方案、收藏、预警或公报。生产构建可用 `npm run build`，之后用 `npm run start -- --hostname 127.0.0.1` 本地预览。桌面端、独立 HTTPS 网页和完整业务依赖见下文；仓库包含源代码，不包含本机数据库、证书、账号凭据、Electron运行或模型权重。
 
 ## 当前数据与验收范围
 
-- **雷神 · 世界区域监测**：`/regional-monitor`，以 USGS 最近七天地震目录为源，支持中国及周边、日本、欧洲和西班牙区域切换。已验证地图和区域切换；不是本地官方预警。
+- **雷神（来自@地质开源解析接入整合） · 世界区域监测**：`/regional-monitor`，以 USGS 最近七天地震目录为源，支持中国及周边、日本、欧洲和西班牙区域切换。已验证地图和区域切换；不是本地官方预警。
 - **云量与雷达**：`/cloud-radar`。0.10° 云量图是双线性插值结果；径向速度来自美国五站 NOAA NEXRAD 实测，四档为输出经纬网格间距，不是原始扫描分辨率。未接入中国径向速度、连续云底高度网格或高层云顶高度。METAR 云底为机场点观测。
 - **FPAI-CFBT V8.2**：`/typhoon`。已验证读取 18 条历史路径和所选路径详情，原平台六个业务页面可访问，推理服务健康检查可达。**本次未运行并验收一条新预报**。FPAI 原服务、推理环境、数据与权重须独立安装；不要将本机 FPAI 或推理端口暴露到公网。
 
@@ -47,7 +47,6 @@ npm run dev -- --hostname 127.0.0.1
 
 从「台风业务 → IDV 7.1 产品与说明书」打开 `/idv`。网页只读预览原 FPAI 项目通过 Unidata IDV 渲染的 GFS PRMSL / AIFS MSL PNG 和 GIF，页面附中英操作指南，「帮助与反馈」也有入口。当前已有文件为历史成果；页面每 60 秒检查产品目录，不触发新出报或桌面程序。
 
-默认产品根为 `E:/Fibonacci-Physical-AI Fusion Method/FPAI-CFBT_V82/data/realtime`，可在服务端用 `MICAPS_IDV_PRODUCTS_DIR` 覆盖。允许的文件为 `idv_frames/{gfs_prmsl,aifs_msl}_{000,006,012,018,024}.png` 和 `idv_animation/{idv_gfs_prmsl_realtime,idv_aifs_msl_realtime}.gif`。请为新发布的产品采用原子替换，并单独核对起报与有效时次，不能用文件修改时间代替。桌面 IDV 独立从 `E:\Fibonacci-Physical-AI Fusion Method\IDV_7.1` 目录运行 `runIDV.bat`。
 
 ## 全球监测、落区草稿与 IDV 代理源
 
@@ -95,7 +94,7 @@ npm run dev -- --hostname 127.0.0.1
 
 没有配置 PostgreSQL 时，可以打开工作台和 IDV 产品页，但分析保存、收藏、预警和公报等业务记录不可用。配置可写入项目 `.env.local`，修改后重启桌面程序。IDV 历史产品不依赖 PostgreSQL；FPAI 路径档案仍需要单独运行原服务。桌面程序需要项目的 `node_modules`、最新 `.next` 生产构建以及本机 Electron 运行时，不能只复制快捷方式到另一台电脑。日志见 `%LOCALAPPDATA%\MicapsDesktop\server.log`。
 
-## 本机启动（Windows PowerShell，开发用）
+## 本机启动（Windows PowerShell，开发用）以下是示例，需根据自身文件储存路径确定。
 
 终端 1，保持原 FPAI 工程目录和运行依赖。需要发起新预报时，先在独立终端启动推理服务；只查看档案不需要推理服务：
 
