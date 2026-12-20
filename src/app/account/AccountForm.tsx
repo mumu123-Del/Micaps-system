@@ -6,12 +6,12 @@ import { Eye, EyeOff, CloudSun } from 'lucide-react';
 
 export default function AccountForm({
   admin,
-  local,
+  allowAdmin,
   register,
   siteKey,
 }: {
   admin: boolean;
-  local: boolean;
+  allowAdmin: boolean;
   register: boolean;
   siteKey?: string;
 }) {
@@ -26,7 +26,7 @@ export default function AccountForm({
     signup = admin ? '/account/admin-register' : '/account/register';
   const sending = admin && register && !sent;
   const action = sending ? 'admin_code' : `${admin ? 'admin_' : ''}${register ? 'register' : 'login'}`;
-  const role = admin ? '本机管理员' : '普通用户';
+  const role = admin ? '管理员' : '普通用户';
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -103,9 +103,9 @@ export default function AccountForm({
           <Link href="/account" aria-current={!admin ? 'page' : undefined}>
             普通用户
           </Link>
-          {local && (
+          {allowAdmin && (
             <Link href="/account/admin" aria-current={admin ? 'page' : undefined}>
-              本机管理员
+              管理员
             </Link>
           )}
         </nav>
@@ -115,7 +115,7 @@ export default function AccountForm({
         </h2>
         <p>
           {admin
-            ? '仅限部署机授权人员。可操作业务记录，禁止共享账号。'
+            ? '仅限授权人员。公网服务仅提供查看权限，禁止共享账号。'
             : '只读天气资料和检验结果，不提供内部档案、业务写入或管理员权限。'}
         </p>
         <Link className="account-switch" href={register ? login : signup}>
@@ -139,7 +139,7 @@ export default function AccountForm({
             <small>3–40 位字母、数字、点、下划线或连字符。</small>
             {admin && register && (
               <label>
-                指定验证邮箱
+                联系邮箱（验证码仅发往指定审核邮箱）
                 <input
                   type="email"
                   name="email"

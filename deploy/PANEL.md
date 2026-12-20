@@ -1,6 +1,10 @@
-# MICAPS 面板部署（独立 HTTPS 查看服务）
+# MICAPS 面板部署（独立 HTTPS 服务）
 
-必须注入 `MICAPS_TURNSTILE_SITE_KEY`、`MICAPS_TURNSTILE_SECRET` 和 `MICAPS_PRIVACY_CONTACT`（运营主体和联系渠道），验证服务需能访问 `challenges.cloudflare.com:443`。禁止在 DMZ 设置管理员邮箱与 SMTP 凭据。普通用户登录 `/account`、注册 `/account/register`、条款 `/legal`；本机管理入口在公网关闭。
+正式管理服务：在单独的 DMZ 实例上，初始化进程与网页进程均显式设置 `MICAPS_WEB_ADMIN=1`。必须执行 `node deploy/accounts.cjs`，它在基础 SQL 后启用两种账号角色与角色列插入权限。不要复用纯查看服务的库、角色凭据或账号密钥。启动校验拒绝权限与模式不符的实例。管理员仅开放账号注册、登录和查看，不开放内网业务接口。
+
+管理员入口 `/account/admin` 和 `/account/admin-register` 也在回环 HTTPS 服务（`npm run web:start`）开放。注册须在服务端注入 `MICAPS_ADMIN_EMAIL`（唯一指定邮箱，摘要校验）、`MICAPS_SMTP_HOST`、`MICAPS_SMTP_USER`、`MICAPS_SMTP_PASSWORD`（TLS 465）。联系邮箱不参与投递。验证码为单进程状态，5 分钟有效，最多 5 次尝试，60 秒发送间隔。不要手动设置内部监听器标记。
+
+必须注入 `MICAPS_TURNSTILE_SITE_KEY`、`MICAPS_TURNSTILE_SECRET` 和 `MICAPS_PRIVACY_CONTACT`（运营主体和联系渠道），验证服务需能访问 `challenges.cloudflare.com:443`。默认纯查看模式禁止注入管理员邮箱与 SMTP 凭据。普通用户登录 `/account`、注册 `/account/register`、条款 `/legal`；纯查看实例关闭管理入口。
 
 可选自动建库：先按下文创建受限应用角色；在独立初始化进程设置 `MICAPS_WEB_PUBLIC=1`、`MICAPS_PROVISION_URL`（回环 PostgreSQL 部署所有者连接串），执行 `node deploy/accounts.cjs` 代替手动建库和执行 SQL。清除初始化凭据后再启动服务。
 

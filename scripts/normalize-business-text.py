@@ -1,5 +1,5 @@
 from pathlib import Path
-ROOT=Path('D:/Users/ssau2013/Desktop/micaps system/Micaps system4.0/src/modules/operations')
+ROOT=Path(__file__).resolve().parents[1]/'src/modules/operations'
 # Project promotion is removed; operational uncertainty remains visible.
 for p in ROOT.rglob('*.tsx'):
     text=p.read_text(encoding='utf-8')

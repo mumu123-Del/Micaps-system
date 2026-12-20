@@ -1,8 +1,9 @@
 from pathlib import Path
 import re, shutil, json
 
-ROOT = Path('D:/Users/ssau2013/Desktop/micaps system/Micaps system4.0')
-SOURCES = Path('D:/Users/ssau2013/Desktop/雷神')
+import os
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = Path(os.environ['MICAPS_OPERATIONS_SOURCE']).resolve(strict=True)
 DEST = ROOT / 'src/modules/operations'
 
 def save(path, text):

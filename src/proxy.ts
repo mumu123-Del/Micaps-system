@@ -1,3 +1,4 @@
+import { adminEnabled } from '@/lib/adminEnabled';
 import { NextRequest, NextResponse } from 'next/server';
 import { sessionAccount, sessionCookie } from '@/lib/webAccounts';
 
@@ -5,8 +6,10 @@ const publicPaths = new Set(['/account','/account/register','/legal','/api/accou
 const sharedApi = new Set(['/api/live/grid', '/api/live/field', '/api/live/stations', '/api/live/sounding', '/api/live/observations', '/api/live/ensemble', '/api/live/cross-section', '/api/live/radar', '/api/live/cloud', '/api/live/cloud-base', '/api/live/nexrad', '/api/idv/source', '/api/idv/volume', '/api/idv/catalog']);
 
 export async function proxy(request: NextRequest) {
-  if (process.env.MICAPS_WEB_MODE !== '1') return NextResponse.next();
   const path = request.nextUrl.pathname;
+  const adminPage = path === '/account/admin' || path === '/account/admin-register';
+  if (adminPage && !adminEnabled()) return new NextResponse(null, { status: 404 });
+  if (process.env.MICAPS_WEB_MODE !== '1') return NextResponse.next();
   const origin = process.env.MICAPS_WEB_ORIGIN;
   const method = request.method;
   const read = method === 'GET' || method === 'HEAD';
@@ -18,7 +21,7 @@ export async function proxy(request: NextRequest) {
     return response;
   };
   const publicMode = process.env.MICAPS_WEB_PUBLIC === '1';
-  if(path==='/account/admin'||path==='/account/admin-register')return publicMode?error(404,'此入口仅限本机。'):next();
+  if (adminPage) return next();
   if (publicPaths.has(path)) return next();
   let account;
   try { account = await sessionAccount(request.cookies.get(sessionCookie)?.value); }
@@ -29,7 +32,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(login);
   }
   if (account.role !== 'viewer' && account.role !== 'admin') return error(403,'账号未授权。');
-  if (publicMode && account.role !== 'viewer') return error(403, '管理员账号仅限本机使用。');
+  if (account.role === 'admin' && !adminEnabled()) return error(403, '管理员服务未启用。');
   const force = request.nextUrl.searchParams.get('force');
   if ((publicMode||account.role==='viewer') && sharedApi.has(path) && (force === '1' || force === 'true')) {
     return error(403, '查看入口不允许绕过气象数据缓存。');

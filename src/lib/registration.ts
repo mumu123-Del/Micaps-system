@@ -1,4 +1,5 @@
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
+import { adminEnabled } from './adminEnabled';
 import { createTransport } from 'nodemailer';
 
 // Pin only the requested mailbox. Supply the actual address outside the repository.
@@ -6,7 +7,7 @@ const mailboxDigest = 'a48f2385629325b3e144cef74ecc33a3d31e727ce312bed06e2a46437
 const digest = (value: string) => createHash('sha256').update(value).digest();
 export function adminMailbox() {
   const address = process.env.MICAPS_ADMIN_EMAIL?.trim().toLowerCase();
-  if (process.env.MICAPS_WEB_PUBLIC === '1' || !address || digest(address).toString('hex') !== mailboxDigest)
+  if (!adminEnabled() || !address || digest(address).toString('hex') !== mailboxDigest)
     return;
   return address;
 }
@@ -28,7 +29,7 @@ export async function verifyChallenge(token: string, action: string) {
     result.hostname === new URL(process.env.MICAPS_WEB_ORIGIN).hostname
   );
 }
-// A single local HTTPS process serves the only administrator mailbox. Restart invalidates codes.
+// A single HTTPS process serves the only administrator mailbox. Restart invalidates codes.
 let challenge: { username: string; hash: Buffer; until: number; attempts: number } | undefined;
 let nextSend = 0;
 export async function sendCode(username: string) {
@@ -53,8 +54,8 @@ export async function sendCode(username: string) {
   await transport.sendMail({
     from: user,
     to,
-    subject: 'MICAPS 本机管理员注册确认',
-    text: `账号 ${username} 的验证码：${code}。仅限本机管理员注册，5 分钟内有效。请勿转发。如非本人申请请忽略。`,
+    subject: 'MICAPS 管理员注册确认',
+    text: `账号 ${username} 的验证码：${code}。仅限管理员注册，5 分钟内有效。请勿转发。如非本人申请请忽略。`,
   });
   challenge = { username, hash: digest(code), until: Date.now() + 300000, attempts: 5 };
   return true;

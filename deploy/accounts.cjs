@@ -43,6 +43,14 @@ async function main() {
         'utf8',
       ),
     );
+    if (dmz && process.env.MICAPS_WEB_ADMIN === '1') {
+      // Explicit opt-in on a separate production instance, never the viewer-only service.
+      await target.query(`BEGIN;
+        ALTER TABLE public.web_accounts DROP CONSTRAINT IF EXISTS web_accounts_role_check;
+        ALTER TABLE public.web_accounts ADD CONSTRAINT web_accounts_role_check CHECK (role IN ('viewer','admin'));
+        GRANT INSERT (role) ON public.web_accounts TO micaps_dmz_web;
+        COMMIT;`);
+    }
     console.log(`${db}: account schema ready`);
     if (!dmz) {
       const result = await target.query("SELECT id FROM public.web_accounts WHERE role='admin' ORDER BY id");

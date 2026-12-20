@@ -29,6 +29,8 @@ async function start() {
   };
   const port = Number(origin.port || 443);
   const host = publicMode ? process.env.MICAPS_WEB_BIND_IPV4 : '127.0.0.1';
+  // Only this validated TLS listener enables administrator routes.
+  process.env.MICAPS_ADMIN_LISTENER = !publicMode ? 'local' : process.env.MICAPS_WEB_ADMIN === '1' ? 'production' : 'off';
   if (publicMode) {
     if (!explicitDmz) throw new Error('Public mode requires a dedicated DMZ host and explicit DATABASE_URL and MICAPS_ACCOUNT_KEY in the process environment.');
     if (database.pathname !== '/micaps_dmz' || database.username !== 'micaps_dmz_web' || database.search) throw new Error('Use the dedicated DMZ PostgreSQL database micaps_dmz and role micaps_dmz_web without connection URI overrides.');
@@ -46,7 +48,8 @@ async function start() {
       await client.query(readFileSync(path.join(__dirname,'accounts.sql'),'utf8'));
     } finally { await client.end(); }
   }
-  if (process.argv.includes('--check')) {
+  const checkOnly = process.argv.includes('--check');
+  if (publicMode || checkOnly) {
     if (!publicMode) throw Error('Deployment checks require public mode.');
     require('node:tls').createSecureContext(tls);
     require('node:fs').accessSync(path.join(dir, '.next', 'BUILD_ID'));
@@ -56,12 +59,14 @@ async function start() {
       const { rows } = await client.query(`SELECT current_database() AS db, current_user AS role, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls FROM pg_roles WHERE rolname = current_user`);
       const role = rows[0];
       if (role?.db !== 'micaps_dmz' || role.role !== 'micaps_dmz_web' || role.rolsuper || role.rolcreatedb || role.rolcreaterole || role.rolreplication || role.rolbypassrls) throw Error('Invalid DMZ role.');
+      const grants = await client.query("SELECT has_column_privilege(current_user, 'public.web_accounts', 'role', 'INSERT') AS enabled");
+      if (grants.rows[0].enabled !== (process.env.MICAPS_ADMIN_LISTENER === 'production')) throw Error('Account database mode mismatch');
       await client.query('SELECT id, username_key, password_hash, role FROM public.web_accounts LIMIT 0');
       await client.query('SELECT token_hash, account_id, expires_at FROM public.web_sessions LIMIT 0');
       await client.query('SELECT cache_key, payload, fetched_at, expires_at FROM public.weather_cache LIMIT 0');
     } finally { await client.end(); }
     console.log('DMZ certificate, binding, build and PostgreSQL read checks passed.');
-    return;
+    if (checkOnly) return;
   }
   const web = require('next')({ dev: false, dir, hostname: host, port });
   await web.prepare();

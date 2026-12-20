@@ -1,5 +1,5 @@
 """UI integration only: synthetic grid/auth fixtures do not represent observations or actual login."""
-import os, pathlib
+import os, pathlib, tempfile
 from playwright.sync_api import sync_playwright
 origin=os.getenv('MICAPS_TEST_ORIGIN','http://127.0.0.1:3510')
 with sync_playwright() as p:
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1600,'height':950})
     page.goto(origin,wait_until='domcontentloaded');page.wait_for_timeout(2500)
     page.locator('.grid-selector summary').filter(has_text='本机资料').click()
-    file=pathlib.Path(os.getenv('TEMP','C:/Users/ssau2013/AppData/Local/Temp'))/'micaps-grid-fixture.nc'
+    file=pathlib.Path(tempfile.gettempdir())/'micaps-grid-fixture.nc'
     if file.exists():
         page.get_by_label('导入格点文件').set_input_files(str(file))
         page.get_by_label('本机格点变量').wait_for()

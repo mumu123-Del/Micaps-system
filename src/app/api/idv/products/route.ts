@@ -32,7 +32,9 @@ export async function GET(request: Request) {
   const asset = assets.find(entry => entry.id === assetId);
   if (assetId !== null && !asset) return Response.json({ error: 'Unknown IDV product' }, { status: 404, headers });
   try {
-    const root = await realpath(process.env.MICAPS_IDV_PRODUCTS_DIR || 'E:/Fibonacci-Physical-AI Fusion Method/FPAI-CFBT_V82/data/realtime');
+    const dir = process.env.MICAPS_IDV_PRODUCTS_DIR || '';
+    if (!path.isAbsolute(dir)) throw Error('Configure MICAPS_IDV_PRODUCTS_DIR');
+    const root = await realpath(dir);
     if (asset) {
       const file = await open(await resolveAsset(root, asset), 'r');
       try {

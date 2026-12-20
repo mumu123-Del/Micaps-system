@@ -1,3 +1,4 @@
+import { adminEnabled } from '@/lib/adminEnabled';
 import { adminMailbox, consumeCode, sendCode, verifyChallenge } from '@/lib/registration';
 import { randomUUID } from 'node:crypto';
 import { eq, sql } from 'drizzle-orm';
@@ -66,8 +67,8 @@ export async function POST(request: NextRequest) {
   if (!action || !['register', 'login', 'admin_register', 'admin_login', 'admin_code'].includes(action))
     return reply('未知操作。', 400);
   const admin = action.startsWith('admin_');
-  if (admin && (process.env.MICAPS_WEB_PUBLIC === '1' || (action !== 'admin_login' && !adminMailbox())))
-    return reply('管理员注册须在已配置的本机 HTTPS 服务进行。', 403);
+  if (admin && (!adminEnabled() || (action !== 'admin_login' && !adminMailbox())))
+    return reply('管理员入口未启用或验证服务未配置。', 403);
   if (Date.now() - started >= limitMs) {
     count = 0;
     started = Date.now();
@@ -103,8 +104,7 @@ export async function POST(request: NextRequest) {
       return reply('请确认条款并重新完成人机验证。', 403);
     if (action === 'admin_code') {
       const target = z.object({ username, email: adminFields.shape.email }).safeParse(data);
-      if (!target.success || target.data.email.toLowerCase() !== adminMailbox())
-        return reply('请使用指定验证邮箱。', 403);
+      if (!target.success) return reply('请检查账号和联系邮箱。', 400);
       if (!(await sendCode(target.data.username))) return reply('请稍后再发送验证码。', 429);
       return NextResponse.json({ ok: true });
     }
@@ -114,12 +114,8 @@ export async function POST(request: NextRequest) {
       const { password, ...profile } = parsed.data;
       if (admin) {
         const fields = adminFields.safeParse(data);
-        if (
-          !fields.success ||
-          fields.data.email.toLowerCase() !== adminMailbox() ||
-          !consumeCode(profile.username, fields.data.code)
-        )
-          return reply('请检查学校、工作地址、指定邮箱和验证码。', 403);
+        if (!fields.success || !consumeCode(profile.username, fields.data.code))
+          return reply('请检查学校、工作地址、联系邮箱和验证码。', 403);
         Object.assign(profile, {
           school: fields.data.school,
           email: fields.data.email.toLowerCase(),

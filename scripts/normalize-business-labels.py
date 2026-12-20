@@ -1,5 +1,5 @@
 from pathlib import Path
-ROOT=Path('D:/Users/ssau2013/Desktop/micaps system/Micaps system4.0')
+ROOT=Path(__file__).resolve().parents[1]
 MOD=ROOT/'src/modules/operations'
 # Normalize every copy of the merged UI, not just the business router.
 for p in MOD.rglob('*.tsx'):

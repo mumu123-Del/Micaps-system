@@ -9,9 +9,8 @@ import { fields, type Field, type ArchiveGrid } from '@/lib/archiveGrid';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const run = promisify(execFile);
-const root =
-  process.env.MICAPS_IDV_PRODUCTS_DIR || 'E:/Fibonacci-Physical-AI Fusion Method/FPAI-CFBT_V82/data/realtime';
-const home = process.env.MICAPS_IDV_HOME || 'E:/Fibonacci-Physical-AI Fusion Method/IDV_7.1';
+const root = process.env.MICAPS_IDV_PRODUCTS_DIR || '';
+const home = process.env.MICAPS_IDV_HOME || '';
 const stems: Record<string, Partial<Record<Field, string>>> = {
   gfs: {
     msl: 'PRMSL_mean_sea_level',
@@ -38,6 +37,7 @@ async function decode(file: string | Buffer, key: Field, valid: number) {
     const input = path.join(cwd, 'input.grib2');
     if (typeof file === 'string') await copyFile(file, input);
     else await writeFile(input, file);
+    if (!path.isAbsolute(home)) throw Error('Configure MICAPS_IDV_HOME');
     const jars = ['ncIdv.jar', 'visad.jar'].map((j) => path.join(home, j)).join(path.delimiter);
     await run(
       'javac',
@@ -121,6 +121,7 @@ export async function GET(req: Request) {
   )
     return new Response(null, { status: 400 });
   try {
+    if (!path.isAbsolute(root)) throw Error('Configure MICAPS_IDV_PRODUCTS_DIR');
     const base = await realpath(root);
     const runs = (await readdir(path.join(base, source)))
       .filter((s) => /^\d{8}_(00|06|12|18)$/.test(s))

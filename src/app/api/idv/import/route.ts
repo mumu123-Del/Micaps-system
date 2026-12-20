@@ -69,7 +69,8 @@ export async function POST(request: Request) {
     dir = await mkdtemp(path.join(tmpdir(), 'micaps-import-'));
     const input = path.join(dir, 'input');
     await writeFile(input, bytes);
-    const home = process.env.MICAPS_IDV_HOME || 'E:/Fibonacci-Physical-AI Fusion Method/IDV_7.1';
+    const home = process.env.MICAPS_IDV_HOME || '';
+    if (!path.isAbsolute(home)) throw Error('Configure MICAPS_IDV_HOME');
     const jars = ['ncIdv.jar', 'visad.jar'].map((j) => path.join(home, j)).join(path.delimiter);
     const options = { cwd: dir, timeout: 25000, windowsHide: true, maxBuffer: 8000000 };
     await run(

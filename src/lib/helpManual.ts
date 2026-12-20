@@ -1,5 +1,5 @@
 export type ManualLanguage = 'zh' | 'en';
-export const supportEmail = '3023327106@qq.com';
+
 type Bilingual = Record<ManualLanguage, string>;
 type Section = { id: string; title: Bilingual; items: Bilingual[] };
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { HelpCircle, X } from 'lucide-react';
-import { feedbackTemplate, manualSections, manualShortcuts, supportEmail, type ManualLanguage } from '@/lib/helpManual';
+import { feedbackTemplate, manualSections, manualShortcuts, type ManualLanguage } from '@/lib/helpManual';
 
 export default function HelpManualModal({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -64,7 +64,7 @@ export default function HelpManualModal({ onClose }: { onClose: () => void }) {
                 </ul>}
                 {section.id === 'typhoon' && <a href="/idv#idv-guide" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-sky-300 underline">{zh ? '打开 IDV 7.1 产品与接入说明书' : 'Open IDV 7.1 Products & Integration Guide'}</a>}
                 {section.id === 'rights' && <div className="mt-3 rounded-lg border border-slate-700 p-3">
-                  <p className="mb-3 text-sm">{zh ? '技术支持邮箱：' : 'Support email: '}<a href={`mailto:${supportEmail}`} className="text-sky-300 underline">{supportEmail}</a></p>
+                  <a href="/legal" className="text-sky-300 underline">{zh ? '运营者联系方式' : 'Operator contact'}</a>
                   <label htmlFor="manual-feedback" className="mb-2 block text-sm font-semibold">{zh ? '技术支持反馈模板' : 'Technical support feedback template'}</label>
                   <textarea id="manual-feedback" readOnly value={feedbackTemplate[lang]} rows={9} className="w-full rounded border border-slate-700 bg-slate-950 p-2 text-sm" />
                   <button type="button" onClick={() => void copyFeedback()} className="mt-2 rounded border border-sky-600 px-3 py-1 text-sm text-sky-200">{zh ? '复制反馈模板' : 'Copy feedback template'}</button>

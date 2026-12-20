@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const catalog = 'https://thredds.ucar.edu/thredds/catalog/catalog.xml';
 const dap = 'https://thredds.ucar.edu/thredds/dodsC/grib/NCEP/GFS/Global_0p25deg/Best';
 function invocation(mode, file) {
-  const home = process.env.MICAPS_IDV_HOME || 'E:/Fibonacci-Physical-AI Fusion Method/IDV_7.1';
+  const home = process.env.MICAPS_IDV_HOME || '';
   if (!path.isAbsolute(home)) throw Error('MICAPS_IDV_HOME 必须是绝对路径');
   const java = path.join(home, 'jre/bin', process.platform === 'win32' ? 'java.exe' : 'java');
   for (const name of [
@@ -53,7 +53,7 @@ function nativeMenu({ dialog, shell }) {
       click: async () => {
         try {
           if (mode === 'mcv') {
-            const home = process.env.MICAPS_MCV_HOME || 'E:/McIDAS-V-System';
+            const home = process.env.MICAPS_MCV_HOME || '';
             if (process.platform !== 'win32' || !path.isAbsolute(home))
               throw Error('请配置 Windows MICAPS_MCV_HOME');
             const error = await shell.openPath(path.join(home, 'runMcV.bat'));
