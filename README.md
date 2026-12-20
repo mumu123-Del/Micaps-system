@@ -23,16 +23,77 @@ MICAPS System 4.0 是面向天气监测、诊断分析、格点订正与预报�
 
 ## 构建与部署
 
-使用 Node.js 24 LTS 和 PostgreSQL，按[部署指南](deploy/PANEL.md)配置服务环境。安装依赖后执行：
+### 1. 准备独立的 HTTPS 服务
+
+安装 Node.js 24 LTS、npm 和 PostgreSQL 16+。在隔离的部署环境中检出项目，在仓库根目录执行 `npm ci`，保留构建所需的开发依赖。数据库只监听回环接口，不对外开放。使用专用非 root 服务账号，授予绑定 HTTPS 端口所需的最小权限。
+
+将已授权的域名解析到部署服务，准备公信 CA 签发的完整证书链和私钥。证书 SAN 必须精确匹配域名，不使用通配符。**当前启动器固定校验正式来源**，见 [desktop/web.cjs](desktop/web.cjs)。更换域名时须先审核并更新该来源限制，不能仅修改环境变量。
+
+### 2. 初始化独立账号库
+
+在独立 PostgreSQL 实例中由数据库管理员创建 `micaps_dmz_web` 登录角色，使用 SCRAM 密码，不授予角色成员关系、超级用户、建库、建角色、复制或绕过 RLS 权限。该角色不能是库所有者。
+
+在一次性初始化进程中注入以下变量。所有 `<…>` 均为占位符，不要将真实配置写入仓库、命令历史或构建日志。
+
+```dotenv
+MICAPS_WEB_PUBLIC=1
+MICAPS_WEB_ADMIN=1
+MICAPS_PROVISION_URL=postgresql://<建库角色>:<编码后的密码>@<回环主机>:<数据库端口>/postgres
+```
+
+执行 `node deploy/accounts.cjs`，按需创建 `micaps_dmz`、账号表、会话表和缓存表，并按模式授权。完成后销毁初始化进程，勿将建库凭据传给网页服务。此脚本不安装 PostgreSQL。
+
+如只部署查看服务，初始化与运行时均将 `MICAPS_WEB_ADMIN` 设为 `0`，不配置邮件服务。两种服务须使用独立实例和密钥；切换环境变量不会撤销已授予的数据库权限。
+
+### 3. 配置网页服务
+
+通过面板的服务环境或密钥管理器注入下列变量。不要在发布目录存放 `.env` 文件。数据库密码按 URL 编码；账号密钥使用安全随机生成的 32 字节值，独立备份并保持稳定。
+
+```dotenv
+MICAPS_WEB_PUBLIC=1
+MICAPS_WEB_DMZ=1
+MICAPS_WEB_ADMIN=1
+MICAPS_WEB_ORIGIN=https://<已授权域名>
+MICAPS_WEB_BIND_IPV4=<已分配的非回环IPv4>
+MICAPS_WEB_TLS_CERT=<项目外证书链绝对路径>
+MICAPS_WEB_TLS_KEY=<项目外私钥绝对路径>
+DATABASE_URL=postgresql://micaps_dmz_web:<编码后的密码>@<回环主机>:<数据库端口>/micaps_dmz
+MICAPS_ACCOUNT_KEY=<64位十六进制字符串>
+MICAPS_TURNSTILE_SITE_KEY=<站点公钥>
+MICAPS_TURNSTILE_SECRET=<验证密钥>
+MICAPS_PRIVACY_CONTACT=<运营主体及公开联系渠道>
+```
+
+来源不带末尾斜杠。在 Cloudflare Turnstile 中授权同一主机名，并允许服务访问验证接口。启用管理员注册时还需配置以下变量，允许 SMTP TLS 465 出站：
+
+```dotenv
+MICAPS_ADMIN_EMAIL=<唯一指定审核邮箱>
+MICAPS_SMTP_HOST=<邮件服务器>
+MICAPS_SMTP_USER=<发件账号>
+MICAPS_SMTP_PASSWORD=<邮件授权密钥>
+```
+
+审核邮箱须通过服务端摘要校验，表单中的联系邮箱不会改变收件人。验证码保存在单进程内，当前应使用单实例运行。
+
+### 4. 构建、预检并启动
+
+在配置好运行环境后依次执行，任一步失败均停止发布：
 
 ```bash
-npm ci
 npm run lint -- --max-warnings 0
 npm run typecheck
 npm run build
+npm run panel:check
+npm run panel:start
 ```
 
-初始化账号库使用 `node deploy/accounts.cjs`，建库凭据与运行凭据分开管理。不要提交环境文件、证书、私钥、数据库、备份或个人资料。发布前请验证证书、人机验证、邮件投递、账号权限及数据源授权。
+`panel:check` 检查证书、监听地址、构建产物及数据库角色与权限。将 `npm run panel:start` 设置为面板启动命令，勿使用 HTTP 开发或预览命令对外提供服务。
+
+### 5. 上线验收
+
+- 确认 HTTPS 证书有效、`/legal` 联系方式正确，普通用户能注册、登录并进入 `/viewer`。
+- 管理模式下访问 `/account/admin-register`，核实验证码仅投递到指定审核邮箱，注册后核对 UUID，再通过 `/account/admin` 登录。纯查看模式下两个管理页面均应返回 404。
+- 确认公网不开放内部业务接口、数据库和文件目录。设置证书到期提醒，分别保管数据库备份与密钥。更多网络与数据源要求见[部署指南](deploy/PANEL.md)。
 
 ## 法律与隐私
 
