@@ -1,3 +1,5 @@
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ARCHIVE_FALLBACK_RUN,
@@ -56,7 +58,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     const el = sectionRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === 'undefined') { setVisible(true); return; }
@@ -65,12 +67,12 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
     }, { rootMargin: '600px 0px' });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }), []);
 
-  useEffect(() => { setActiveRun(run); }, [run]);
+  useEffect(() => afterCommit(() => { setActiveRun(run); }), [run]);
 
   /* published days + categorical level (read from the outlook image) */
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (!visible) return;
     let active = true;
     setSyncText('正在同步最新一期…');
@@ -87,7 +89,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
       setSyncText(`✓ 已同步：${formatRunLabel(activeRun)}${activeRun !== run ? '（备用归档期）' : '（最新一期 · 每天自动更新）'}`);
     })();
     return () => { active = false; };
-  }, [activeRun, run, cfg.regionId, theme, visible]);
+  }), [activeRun, run, cfg.regionId, theme, visible, day]);
 
   /* numeric detail from live NWP */
   useEffect(() => {
@@ -193,7 +195,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
                 }
               }}>
               {!imgFailed ? (
-                <img key={mapSrc} src={mapSrc} alt={titleStr} loading="lazy"
+                <ProductImage key={mapSrc} src={mapSrc} alt={titleStr} loading="lazy"
                   onError={() => { if (activeRun !== ARCHIVE_FALLBACK_RUN) setActiveRun(ARCHIVE_FALLBACK_RUN); else setImgFailed(true); }}
                   onLoad={() => setImgFailed(false)} />
               ) : (
@@ -275,7 +277,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
             return (
               <button key={d} className={`sc-thumb ${day === d ? 'on' : ''}`}
                 onClick={() => { setPlaying(false); setDay(d); setLayer('categorical'); setImgFailed(false); }}>
-                <img src={u} alt={`${cfg.nameCn} 第${d}天`} loading="lazy"
+                <ProductImage src={u} alt={`${cfg.nameCn} 第${d}天`} loading="lazy"
                   onError={(e) => { (e.target as HTMLImageElement).style.visibility = 'hidden'; }} />
                 <span>D{d} · {dt.getUTCMonth() + 1}/{dt.getUTCDate()} {CAT_META[lvl].code}</span>
               </button>

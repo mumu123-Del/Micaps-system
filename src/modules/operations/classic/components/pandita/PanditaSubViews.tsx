@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useState } from 'react';
 import { PanditaBrainWidget } from './PanditaBrainWidget';
 
@@ -73,7 +74,7 @@ export const PanditaSubViewModal: React.FC<{ route: PanditaRoute; onClose: () =>
   ]);
   const [geoInput, setGeoInput] = useState('');
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setViewMode('interactive');
     if (route === 'china_dashboard') {
       fetch('https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=2.5&minlatitude=18&maxlatitude=54&minlongitude=73&maxlongitude=135&limit=15&orderby=time')
@@ -81,7 +82,7 @@ export const PanditaSubViewModal: React.FC<{ route: PanditaRoute; onClose: () =>
         .then((d) => setCnQuakes(d?.features || []))
         .catch(() => {});
     }
-  }, [route]);
+  }), [route]);
 
   if (!route) return null;
   const meta = ROUTE_META[route];

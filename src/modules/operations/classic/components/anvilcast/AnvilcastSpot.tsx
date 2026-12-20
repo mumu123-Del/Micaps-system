@@ -1,4 +1,5 @@
 
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -48,15 +49,15 @@ export const AnvilcastSpot: React.FC<Props> = ({ run, initialLat, initialLon, in
   const [selectedDay, setSelectedDay] = useState(1);
   const timerRef = useRef<number | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setLat(initialLat);
     setLon(initialLon);
     setLabel(initialLabel);
-  }, [initialLat, initialLon, initialLabel]);
+  }), [initialLat, initialLon, initialLabel]);
 
   const region = useMemo(() => pickRegionForCoords(lat, lon), [lat, lon]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     fetchSpot(run, region.id).then(async (d) => {
@@ -73,7 +74,7 @@ export const AnvilcastSpot: React.FC<Props> = ({ run, initialLat, initialLon, in
       }
     });
     return () => { active = false; };
-  }, [run, region.id]);
+  }), [run, region.id]);
 
   const onSearchChange = (v: string) => {
     setQuery(v);

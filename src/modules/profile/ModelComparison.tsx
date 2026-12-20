@@ -27,6 +27,7 @@ function useOther(id: ModelId, { lat, lon, revision }: Props) {
     `/api/live/sounding?lat=${lat}&lon=${lon}&model=${sources[id][0]}`,
     LIVE_REFRESH.diagnostic,
     revision,
+    20000,
   );
 }
 
@@ -37,23 +38,32 @@ export function Comparison(props: Props) {
   const [a, b] = modelIds.filter((id) => id !== primary);
   const first = useOther(a, props);
   const second = useOther(b, props);
+  const [accepted, accept] = useState('');
+  const cacheKey = JSON.stringify([lat,lon,time,primary,props.revision,...[snapshot,first.data,second.data].map(d=>[d?.fetchedAt,d?.stale])]);
+  const stale: string[] = [];
   if (first.loading || second.loading) return <p role="status">正在读取同点同时模式剖面…</p>;
   const models: Record<ModelId, SoundingLevel[]> = { GFS: [], ECMWF: [], CMA_GFS: [] };
   const missing: string[] = [];
   for (const id of modelIds) {
     const other = id === a ? first : second;
     const data = id === primary ? snapshot : other.error ? null : other.data;
-    const rows = matchingProfile(data, id, lat, lon, time);
+    const rows = matchingProfile(data, id, lat, lon, time, true);
+    if (data?.stale) stale.push(`${sources[id][2]} (${data.fetchedAt})`);
     if (!rows) missing.push(sources[id][2]);
     else models[id] = rows;
   }
   if (missing.length)
-    return <p role="status">{missing.join('、')}：缺测、已过期或资料不匹配，无法进行三模式检验。</p>;
+    return <p role="status" data-comparison="missing">{missing.join('、')}：请求失败、缺测或资料不匹配，请刷新重试。</p>;
   const results = compareProfiles(reference, models);
   if (!results) return <p role="status">三模式与参考无共同气压层，不计算统计量。</p>;
+  if (stale.length && accepted !== cacheKey) return <div role="status">
+    上游未更新，实时检验不可用。过期缓存：{stale.join('、')}。可刷新重试，或仅复核同点、同时、同层的历史快照。
+    <button type="button" onClick={()=>accept(cacheKey)}>使用过期缓存复核</button>
+  </div>;
   const shared = reference.filter((l) => results[0].rows.some((row) => row.pressure === l.pressure));
   return (
     <section aria-label="三模式同层检验">
+      {stale.length>0 && <strong role="status">历史快照复核，非实时检验 · 过期缓存：{stale.join('、')}</strong>}
       <p>模式 − 用户参考（来源未核验） · 同一有效时次，不保证同一起报 · 共同层数 n={shared.length}</p>
       <table aria-label="三模式统计">
         <thead>

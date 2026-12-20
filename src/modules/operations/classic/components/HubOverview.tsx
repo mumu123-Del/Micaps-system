@@ -1,3 +1,4 @@
+import { ProductImage } from '@/components/ProductImage';
 import React from 'react';
 const stormLogo = '/operations-assets/storm-logo.webp';
 const stormDevAvatar = '/operations-assets/storm-dev-avatar.png';
@@ -97,7 +98,7 @@ export const HubOverview: React.FC<Props> = ({ onSelect }) => {
             }}
           >
             <div style={{ position: 'relative', height: 190, overflow: 'hidden', background: '#24231f', borderBottom: '1px solid #3b3934' }}>
-              <img
+              <ProductImage
                 src={imgUrl(FALLBACK_RUN, 'categorical', 'usa', 4, 'dark')}
                 alt="Anvilcast preview"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -107,7 +108,7 @@ export const HubOverview: React.FC<Props> = ({ onSelect }) => {
               </span>
             </div>
             <div style={{ padding: 22, flex: 1, display: 'flex', flexDirection: 'column' }}>
-              <img src={`${ANVILCAST_ORIGIN}/logo_horizontal.png`} alt="Anvilcast" style={{ height: 22, width: 'auto', alignSelf: 'flex-start', filter: 'invert(1)', marginBottom: 12 }} />
+              <ProductImage src={`${ANVILCAST_ORIGIN}/logo_horizontal.png`} alt="Anvilcast" style={{ height: 22, width: 'auto', alignSelf: 'flex-start', filter: 'invert(1)', marginBottom: 12 }} />
               <p style={{ fontSize: 13.5, color: '#a0a0a0', margin: '0 0 14px', lineHeight: 1.6 }}>
                 14-day global tornado, hail, wind &amp; lightning probability forecasts in SPC outlook style. Warm dark/light theme toggle.
               </p>
@@ -207,9 +208,9 @@ export const HubOverview: React.FC<Props> = ({ onSelect }) => {
               <span style={{ position: 'absolute', top: 10, left: 10, background: 'rgba(18,22,26,0.9)', border: '1px solid #303a34', borderRadius: 6, padding: '3px 8px', fontSize: 11, fontFamily: "'JetBrains Mono', monospace", color: '#5ed69b' }}>
                 03 · storm-center-latest.html#developer
               </span>
-              <img src={stormLogo} alt="风暴中心" style={{ height: 48, borderRadius: 8 }} />
+              <ProductImage src={stormLogo} alt="风暴中心" style={{ height: 48, borderRadius: 8 }} />
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(29,35,41,0.9)', border: '1px solid #303a34', borderRadius: 999, padding: '5px 12px 5px 6px' }}>
-                <img src={stormDevAvatar} alt="开发者" style={{ width: 28, height: 28, borderRadius: '50%', background: '#fff' }} />
+                <ProductImage src={stormDevAvatar} alt="开发者" style={{ width: 28, height: 28, borderRadius: '50%', background: '#fff' }} />
                 <span style={{ fontSize: 12.5, fontWeight: 700 }}>风暴观察AI机器人🤖 · 开发者</span>
               </div>
             </div>

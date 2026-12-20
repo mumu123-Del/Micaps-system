@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { afterCommit } from '@/lib/afterCommit';
+import { useLayoutEffect, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {useArchiveDisplay} from './useArchiveDisplay';
 import L from 'leaflet';
 import { Check, Undo2, X } from 'lucide-react';
@@ -145,6 +146,7 @@ export default function WeatherMap(props: WeatherMapProps) {
     readOnly = false,
   } = props;
 
+  const scheduleDrawRef = useRef<() => void>(() => {});
   const wrapperRef = useRef<HTMLDivElement>(null);
   const mapDivRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -164,7 +166,7 @@ export default function WeatherMap(props: WeatherMapProps) {
 
   const [draftPoints, setDraftPoints] = useState<[number, number][]>([]);
   const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
-  const [hoveredStation, setHoveredStation] = useState<{ station: StationObservation; x: number; y: number } | null>(null);
+  const [hoveredStation, setHoveredStation] = useState<{ station: StationObservation; width: number; x: number; y: number } | null>(null);
   const [boxZoomRect, setBoxZoomRect] = useState<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
   const [pendingPointModal, setPendingPointModal] = useState<{
     kind: AnnotationKind;
@@ -200,7 +202,7 @@ export default function WeatherMap(props: WeatherMapProps) {
     boxZoomRef.current = boxZoomRect;
   }, [boxZoomRect]);
 
-  const scheduleDrawRef = useRef<() => void>(() => {});
+
 
   const performDraw = () => {
     const map = mapInstanceRef.current;
@@ -296,16 +298,18 @@ export default function WeatherMap(props: WeatherMapProps) {
     ctx.restore();
   };
 
-  scheduleDrawRef.current = () => {
+  useLayoutEffect(() => {
+    scheduleDrawRef.current = () => {
     if (rafRef.current !== null) return;
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = null;
       performDraw();
     });
-  };
+    };
+  });
 
   // Clear pending drafts when switching tools
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setDraftPoints([]);
     setMeasurePoints([]);
     setPendingPointModal(null);
@@ -318,28 +322,7 @@ export default function WeatherMap(props: WeatherMapProps) {
     if (!readOnly && activeTool !== 'pan') map.doubleClickZoom.disable();
     else map.doubleClickZoom.enable();
     scheduleDrawRef.current();
-  }, [activeTool, readOnly]);
-
-  // Keyboard Escape / Enter for drawing completion
-  useEffect(() => {
-    if (readOnly) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === 'Escape') {
-        if (draftPointsRef.current.length > 0 || measurePointsRef.current.length > 0 || pendingPointModal) {
-          setDraftPoints([]);
-          setMeasurePoints([]);
-          setPendingPointModal(null);
-        } else if (propsRef.current.activeTool !== 'pan') {
-          propsRef.current.onToolReset?.();
-        }
-      } else if (e.key === 'Enter' && draftPointsRef.current.length >= 2) {
-        commitDraftPolyline(draftPointsRef.current);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [readOnly, pendingPointModal]);
+  }), [activeTool, readOnly]);
 
   const commitDraftPolyline = (pts: [number, number][]) => {
     const kind = toolToAnnotationKind(propsRef.current.activeTool);
@@ -362,6 +345,29 @@ export default function WeatherMap(props: WeatherMapProps) {
     propsRef.current.onAnnotationAdd?.(ann);
     setDraftPoints([]);
   };
+
+  // Keyboard Escape / Enter for drawing completion
+  useEffect(() => {
+    if (readOnly) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'Escape') {
+        if (draftPointsRef.current.length > 0 || measurePointsRef.current.length > 0 || pendingPointModal) {
+          setDraftPoints([]);
+          setMeasurePoints([]);
+          setPendingPointModal(null);
+        } else if (propsRef.current.activeTool !== 'pan') {
+          propsRef.current.onToolReset?.();
+        }
+      } else if (e.key === 'Enter' && draftPointsRef.current.length >= 2) {
+        commitDraftPolyline(draftPointsRef.current);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [readOnly, pendingPointModal]);
+
+
 
   // Single Leaflet lifecycle initialization
   useEffect(() => {
@@ -458,7 +464,7 @@ export default function WeatherMap(props: WeatherMapProps) {
           }
         }
         if (closest) {
-          setHoveredStation({ station: closest, x: pt.x, y: pt.y });
+          setHoveredStation({ station: closest, width: wrapperRef.current?.clientWidth ?? 600, x: pt.x, y: pt.y });
         } else if (hoveredIdRef.current !== null) {
           setHoveredStation(null);
         }
@@ -1085,7 +1091,7 @@ export default function WeatherMap(props: WeatherMapProps) {
         <div
           className="absolute z-[550] pointer-events-none hud-glass rounded px-2.5 py-1.5 text-[11px] min-w-[168px]"
           style={{
-            left: Math.min(hoveredStation.x + 14, (wrapperRef.current?.clientWidth ?? 600) - 190),
+            left: Math.min(hoveredStation.x + 14, hoveredStation.width - 190),
             top: Math.max(hoveredStation.y - 12, 10),
           }}
         >

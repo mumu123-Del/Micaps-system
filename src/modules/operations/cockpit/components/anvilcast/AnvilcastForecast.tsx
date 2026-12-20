@@ -1,3 +1,5 @@
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CACHED_20261211_REGIONS,
@@ -80,14 +82,14 @@ export const AnvilcastForecast: React.FC<Props> = ({
   const dsh = getDayStart(reg, run);
   const visibleHazards = showTrial ? HAZARDS : CORE_HAZARDS;
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setSummary(null);
     fetchSummary(run, reg.id).then((s) => {
       if (active) setSummary(s);
     });
     return () => { active = false; };
-  }, [run, reg.id]);
+  }), [run, reg.id]);
 
   // Preload adjacent days, sibling hazards, opposite theme
   useEffect(() => {
@@ -173,7 +175,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
   }, [curTor, curHail, curWind]);
 
   // Reverse geocode peak spot
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     if (!peakSpot?.peak) { setPeakPlace(''); return; }
     setPeakPlace('');
@@ -181,7 +183,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
       if (active) setPeakPlace(name);
     });
     return () => { active = false; };
-  }, [peakSpot]);
+  }), [peakSpot]);
 
   const mainUrl = imgUrl(run, effHazard, reg.id, day, theme);
   const hazObj = HAZARDS.find((h) => h.id === hazard) || HAZARDS[0];
@@ -497,7 +499,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                 />
               ) : (
                 <>
-                  <img
+                  <ProductImage
                     key={mainUrl}
                     src={mainUrl}
                     alt={`${reg.name} ${hazObj.label} Day ${day}`}
@@ -523,7 +525,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                 return (
                   <div key={hz} className="ac-quad-cell" onClick={() => onHazardChange(hz)}>
                     <span className="ac-quad-label">{hz.toUpperCase()} · {formatPct(summary?.hazards?.[hz]?.[curKey]?.p)}</span>
-                    <img src={u} alt={hz} loading="lazy" />
+                    <ProductImage src={u} alt={hz} loading="lazy" />
                   </div>
                 );
               })}
@@ -542,7 +544,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                     className={`ac-thumb-card ${day === d ? 'active' : ''}`}
                     onClick={() => { onDayChange(d); setView('latest'); }}
                   >
-                    <img src={u} alt={`Day ${d}`} loading="lazy" />
+                    <ProductImage src={u} alt={`Day ${d}`} loading="lazy" />
                     <div className="ac-thumb-cap">
                       <span>D{d} · {formatShortDate(dt)}</span>
                       <span style={{ color: CAT_META[c].color }}>{CAT_META[c].code}</span>
@@ -567,7 +569,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                       className={`ac-thumb-card ${r === run ? 'active' : ''}`}
                       onClick={() => { onRunChange(r); onDayChange(eqDay); setView('latest'); }}
                     >
-                      <img src={u} alt={r} loading="lazy" />
+                      <ProductImage src={u} alt={r} loading="lazy" />
                       <div className="ac-thumb-cap">
                         <span>{formatRunLabel(r).slice(5)}</span>
                         <span>Lead D{eqDay}</span>
@@ -703,7 +705,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
             onMouseUp={() => { lbDrag.current.active = false; }}
             onMouseLeave={() => { lbDrag.current.active = false; }}
           >
-            <img
+            <ProductImage
               src={lbSrc}
               alt="Full resolution forecast map"
               style={{

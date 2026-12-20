@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useRef, useState } from 'react';
 
 interface Props {
@@ -25,7 +26,7 @@ export const LazyMount: React.FC<Props> = ({
   const [mounted, setMounted] = useState(eager);
   const ref = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (eager) {
       setMounted(true);
       return;
@@ -42,7 +43,7 @@ export const LazyMount: React.FC<Props> = ({
     );
     obs.observe(ref.current);
     return () => obs.disconnect();
-  }, [eager, mounted, rootMargin]);
+  }), [eager, mounted, rootMargin]);
 
   return (
     <div id={id} ref={ref} style={{ scrollMarginTop: 52 }}>

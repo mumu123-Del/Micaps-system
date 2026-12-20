@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useState } from 'react';
 import { LeafletMap } from '../common/LeafletMap';
 import { omFetchJson, searchPlaces } from '../../utils/geo';
@@ -44,7 +45,7 @@ export const PanditaGlobalReports: React.FC<{ initialCity?: string }> = ({ initi
   const [busy, setBusy] = useState(false);
 
   const loadCity = async (c: typeof CAPITALS[0]) => {
-    setSel(c); setBusy(true); setDetail(null);
+    setBusy(true); setDetail(null);
     const start = new Date(Date.now() - 3650 * 86400000).toISOString().slice(0, 10);
     const [eqR, elR, wxR, flR, frR, deR] = await Promise.allSettled([
       fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${c.lat}&longitude=${c.lon}&maxradiuskm=300&minmagnitude=4.0&starttime=${start}&limit=150&orderby=magnitude`).then((r) => r.json()),
@@ -66,7 +67,7 @@ export const PanditaGlobalReports: React.FC<{ initialCity?: string }> = ({ initi
     setBusy(false);
   };
 
-  useEffect(() => { loadCity(sel); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  useEffect(() => afterCommit(() => { void loadCity(sel); }), [sel]);
 
   const searchAny = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,7 +75,7 @@ export const PanditaGlobalReports: React.FC<{ initialCity?: string }> = ({ initi
     const found = await searchPlaces(q, { limit: 1 });
     if (found.length) {
       const parts = found[0].label.split(',');
-      loadCity({ flag: '🌐', city: parts[0], country: parts[parts.length - 1].trim(), code: found[0].countryCode || 'XX', lat: found[0].lat, lon: found[0].lon });
+      setSel({ flag: '🌐', city: parts[0], country: parts[parts.length - 1].trim(), code: found[0].countryCode || 'XX', lat: found[0].lat, lon: found[0].lon });
     }
   };
 
@@ -89,7 +90,7 @@ export const PanditaGlobalReports: React.FC<{ initialCity?: string }> = ({ initi
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, maxHeight: 110, overflowY: 'auto' }}>
         {filtered.map((c) => (
-          <button key={c.city} className="pd-nav-btn" style={{ borderColor: sel.city === c.city ? '#00e6e6' : undefined, color: sel.city === c.city ? '#00e6e6' : undefined }} onClick={() => loadCity(c)}>
+          <button key={c.city} className="pd-nav-btn" style={{ borderColor: sel.city === c.city ? '#00e6e6' : undefined, color: sel.city === c.city ? '#00e6e6' : undefined }} onClick={() => setSel(c)}>
             {c.flag} {c.city}
           </button>
         ))}

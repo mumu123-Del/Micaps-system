@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useState } from 'react';
 import {
   WINDY_MODELS,
@@ -87,7 +88,7 @@ export const WindyMeteogram: React.FC<Props> = ({
   const [cmpLoading, setCmpLoading] = useState(false);
   const [soundingHour, setSoundingHour] = useState(0);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     fetchPointForecast(lat, lon, model)
@@ -101,9 +102,9 @@ export const WindyMeteogram: React.FC<Props> = ({
         if (active) setLoading(false);
       });
     return () => { active = false; };
-  }, [lat, lon, model]);
+  }), [lat, lon, model]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (tab !== 'compare') return;
     let active = true;
     setCmpLoading(true);
@@ -118,14 +119,14 @@ export const WindyMeteogram: React.FC<Props> = ({
         if (active) setCmpLoading(false);
       });
     return () => { active = false; };
-  }, [tab, lat, lon]);
+  }), [tab, lat, lon]);
 
   // Sync sounding hour to timeline when activeStepTime changes
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (!pf || !activeStepTime) return;
     const idx = pf.times.findIndex((t) => t.slice(0, 13) === activeStepTime.slice(0, 13));
     if (idx >= 0) setSoundingHour(idx);
-  }, [activeStepTime, pf]);
+  }), [activeStepTime, pf]);
 
   // 3-hourly columns for Basic/Airgram/Waves/AQI (40 columns = 5 days)
   const stride = 3;

@@ -1,3 +1,5 @@
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CAT_META,
@@ -85,7 +87,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
   }, [run, reg.id, theme, day, onDayChange]);
 
   /* ── categorical levels read from the published outlook images ── */
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setAnalyzing(true);
     analyzeOutlookDays(run, reg.id, theme).then((res) => {
@@ -94,7 +96,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
       setAnalyzing(false);
     });
     return () => { active = false; };
-  }, [run, reg.id, theme]);
+  }), [run, reg.id, theme]);
 
   /* ── numeric detail computed from live NWP fields ── */
   useEffect(() => {
@@ -104,7 +106,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
       .then((g) => { if (active) setGrid(g); })
       .catch(() => { if (active) setGrid(null); });
     return () => { active = false; };
-  }, [reg.id]);
+  }, [reg.id, reg.bbox]);
 
   /* ── preloading ── */
   useEffect(() => {
@@ -161,7 +163,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
   }, [analysis]);
 
   const dayIdx = Math.max(0, day - 1);
-  const daySlice = grid?.days?.[dayIdx] || [];
+  const daySlice = useMemo(() => grid?.days?.[dayIdx] || [], [grid, dayIdx]);
   const cur = {
     tor: daySlice.reduce((m, p) => Math.max(m, p.tor), 0),
     hail: daySlice.reduce((m, p) => Math.max(m, p.hail), 0),
@@ -174,12 +176,12 @@ export const AnvilcastForecast: React.FC<Props> = ({
     return p;
   }, [daySlice, hazard]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     if (!peak) { setPeakPlace(''); return; }
     reverseGeocode(peak.lat, peak.lon).then((n) => { if (active) setPeakPlace(n); });
     return () => { active = false; };
-  }, [peak]);
+  }), [peak]);
 
   const mainUrl = imgUrl(run, effHazard, reg.id, day, theme);
   const hazObj = HAZARDS.find((h) => h.id === hazard) || HAZARDS[0];
@@ -404,7 +406,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                 }
               }}>
               {!imgErr && dayHasImage ? (
-                <img key={mainUrl} src={mainUrl} alt={`${reg.name} ${hazObj.label} Day ${day}`}
+                <ProductImage key={mainUrl} src={mainUrl} alt={`${reg.name} ${hazObj.label} Day ${day}`}
                   onError={() => setImgErr(true)}
                   onClick={() => { setLbSrc(mainUrl); setLbScale(1); setLbPos({ x: 0, y: 0 }); }} />
               ) : (
@@ -425,7 +427,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
               {(['tornado', 'hail', 'wind', 'lightning'] as const).map((hz) => (
                 <div key={hz} className="ac-quad-cell" onClick={() => onHazardChange(hz)}>
                   <span className="ac-quad-label">{hz.toUpperCase()}</span>
-                  <img src={imgUrl(run, hz, reg.id, day, theme)} alt={hz} loading="lazy"
+                  <ProductImage src={imgUrl(run, hz, reg.id, day, theme)} alt={hz} loading="lazy"
                     onError={(e) => { (e.target as HTMLImageElement).style.visibility = 'hidden'; }} />
                 </div>
               ))}
@@ -440,7 +442,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                 return (
                   <button key={d} className={`ac-thumb-card ${day === d ? 'active' : ''}`}
                     onClick={() => { onDayChange(d); setView('latest'); }}>
-                    <img src={imgUrl(run, effHazard, reg.id, d, theme)} alt={`Day ${d}`} loading="lazy" />
+                    <ProductImage src={imgUrl(run, effHazard, reg.id, d, theme)} alt={`Day ${d}`} loading="lazy" />
                     <div className="ac-thumb-cap">
                       <span>D{d} · {formatShortDate(dt)}</span>
                       <span style={{ color: CAT_META[lvl].color }}>{CAT_META[lvl].code}</span>
@@ -460,7 +462,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                 {historyItems.map(({ r, eqDay }) => (
                   <button key={r} className={`ac-thumb-card ${r === run ? 'active' : ''}`}
                     onClick={() => { onRunChange(r); onDayChange(eqDay); setView('latest'); }}>
-                    <img src={imgUrl(r, effHazard, reg.id, eqDay, theme)} alt={r} loading="lazy"
+                    <ProductImage src={imgUrl(r, effHazard, reg.id, eqDay, theme)} alt={r} loading="lazy"
                       onError={(e) => { (e.target as HTMLImageElement).style.visibility = 'hidden'; }} />
                     <div className="ac-thumb-cap"><span>{formatRunLabel(r).slice(5)}</span><span>Lead D{eqDay}</span></div>
                   </button>
@@ -556,7 +558,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
             onMouseMove={(e) => { if (!lbDrag.current.active) return; setLbPos({ x: lbDrag.current.ox + (e.clientX - lbDrag.current.sx), y: lbDrag.current.oy + (e.clientY - lbDrag.current.sy) }); }}
             onMouseUp={() => { lbDrag.current.active = false; }}
             onMouseLeave={() => { lbDrag.current.active = false; }}>
-            <img src={lbSrc} alt="Full resolution forecast map" style={{ maxWidth: '94vw', maxHeight: '86vh', pointerEvents: 'none', transform: `translate(${lbPos.x}px, ${lbPos.y}px) scale(${lbScale})` }} />
+            <ProductImage src={lbSrc} alt="Full resolution forecast map" style={{ maxWidth: '94vw', maxHeight: '86vh', pointerEvents: 'none', transform: `translate(${lbPos.x}px, ${lbPos.y}px) scale(${lbScale})` }} />
           </div>
         </div>
       )}

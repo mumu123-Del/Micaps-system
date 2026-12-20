@@ -1,4 +1,6 @@
 
+import { useLayoutEffect } from 'react';
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -47,18 +49,18 @@ export const WindyGlobe: React.FC<Props> = ({ layer, altitude, model, step, pick
   const [autoSpin, setAutoSpin] = useState(true);
   const rotRef = useRef({ lon: picker ? -picker.lon : -125, lat: picker ? picker.lat : 25, zoom: 1, drag: false, sx: 0, sy: 0, moved: false });
   const autoRef = useRef(true);
-  autoRef.current = autoSpin;
+  useLayoutEffect(() => { autoRef.current = autoSpin; });
 
   const def = LAYER_BY_ID[layer];
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     ensureGridData(GLOBAL_BOUNDS, model, def.fetchGroup === 'tile' ? 'core' : def.fetchGroup, altitude)
       .then((g) => { if (active) { setGlobalGrid(g); setLoading(false); } })
       .catch(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [model, def.fetchGroup, altitude]);
+  }), [model, def.fetchGroup, altitude]);
 
   useEffect(() => {
     const cv = cvRef.current;

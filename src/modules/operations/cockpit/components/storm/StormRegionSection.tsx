@@ -1,3 +1,5 @@
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ARCHIVE_FALLBACK_RUN,
@@ -58,7 +60,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
   const sectionRef = useRef<HTMLElement | null>(null);
   const swipeRef = useRef<{ x: number; y: number } | null>(null);
 
-  useEffect(() => { setActiveRun(run); }, [run]);
+  useEffect(() => afterCommit(() => { setActiveRun(run); }), [run]);
 
   useEffect(() => {
     if (inView || !sectionRef.current) return;
@@ -75,7 +77,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
     return () => obs.disconnect();
   }, [inView]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (!inView) return;
     let active = true;
     setSyncText('正在同步最新一期峰值数据…');
@@ -95,7 +97,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
       }
     });
     return () => { active = false; };
-  }, [inView, activeRun, run, cfg.regionId]);
+  }), [inView, activeRun, run, cfg.regionId]);
 
   useEffect(() => {
     if (!playing) return;
@@ -224,7 +226,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
                   label={`${cfg.nameCn} · ${layerObj.label}`}
                 />
               ) : (
-                <img
+                <ProductImage
                   key={mapSrc}
                   src={mapSrc}
                   alt={titleStr}
@@ -319,7 +321,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
                 className={`sc-thumb ${day === d ? 'on' : ''}`}
                 onClick={() => { setPlaying(false); setDay(d); setLayer('categorical'); setImgFailed(false); }}
               >
-                <img src={u} alt={`${cfg.nameCn} 第${d}天`} loading="lazy" />
+                <ProductImage src={u} alt={`${cfg.nameCn} 第${d}天`} loading="lazy" />
                 <span>D{d} · {dt.getUTCMonth() + 1}/{dt.getUTCDate()}</span>
               </button>
             );

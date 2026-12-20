@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -58,9 +59,9 @@ export default function DevelopersPage() {
     if (Array.isArray(d.logs)) setLogs(d.logs);
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     load();
-  }, []);
+  }), []);
 
   const createKey = async (e: React.FormEvent) => {
     e.preventDefault();

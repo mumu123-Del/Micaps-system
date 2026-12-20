@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -103,7 +104,7 @@ export const LeafletMap: React.FC<Props> = ({
   const tileRef = useRef<L.TileLayer | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
   const clickCbRef = useRef(onMapClick);
-  clickCbRef.current = onMapClick;
+  useLayoutEffect(() => { clickCbRef.current = onMapClick; });
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;

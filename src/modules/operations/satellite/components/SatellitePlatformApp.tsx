@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -211,7 +212,7 @@ export default function SatellitePlatformApp({
     ).sort();
   }, [eventFrames]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (
       eventTimestamps.length > 0 &&
       !eventTimestamps.includes(viewerTimestampIso)
@@ -220,7 +221,7 @@ export default function SatellitePlatformApp({
         eventTimestamps[Math.floor(eventTimestamps.length / 2)]
       );
     }
-  }, [eventTimestamps, viewerTimestampIso]);
+  }), [eventTimestamps, viewerTimestampIso]);
 
   const framesAtViewerTimestamp = useMemo(() => {
     return eventFrames.filter(

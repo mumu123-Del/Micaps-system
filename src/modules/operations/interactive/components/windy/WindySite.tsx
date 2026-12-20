@@ -1,4 +1,6 @@
 
+import { afterCommit } from '@/lib/afterCommit';
+import { useLayoutEffect } from 'react';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
@@ -183,10 +185,10 @@ export const WindySite: React.FC<{ onPick?: (loc: WindyLocation) => void; height
     setCheckingAlerts(false);
   }, [alertRules]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (alertRules.length) checkAlerts();
     else setAlertEvals([]);
-  }, [alertRules, checkAlerts]);
+  }), [alertRules, checkAlerts]);
 
   const triggeredCount = alertEvals.filter((e) => e.triggered).length;
 
@@ -214,9 +216,9 @@ export const WindySite: React.FC<{ onPick?: (loc: WindyLocation) => void; height
   const fetchTimer = useRef<number | null>(null);
   const fetchSeq = useRef(0);
   const routeModeRef = useRef(routeMode);
-  routeModeRef.current = routeMode;
+  useLayoutEffect(() => { routeModeRef.current = routeMode; });
   const onPickRef = useRef(onPick);
-  onPickRef.current = onPick;
+  useLayoutEffect(() => { onPickRef.current = onPick; });
 
   useEffect(() => {
     if (picker && onPickRef.current) onPickRef.current(picker);
@@ -338,7 +340,7 @@ export const WindySite: React.FC<{ onPick?: (loc: WindyLocation) => void; height
     } finally {
       if (seq === fetchSeq.current) setBusy(false);
     }
-  }, [activeLayerDef, model, altitude, splitEnabled, splitLayer, splitModel]);
+  }, [activeLayerDef, model, altitude, splitEnabled, splitLayer, splitModel, layer]);
 
   useEffect(() => {
     if (!mapObj) return;

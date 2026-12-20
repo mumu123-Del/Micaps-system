@@ -1,4 +1,6 @@
 
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -58,7 +60,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
   const reg = REG_BY_CODE[regionCode] || REG_BY_CODE.us;
   const effHazard = hazard === 'hazards' ? 'categorical' : hazard;
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setSummary(null);
     fetchSummary(run, reg.id).then((s) => {
@@ -67,7 +69,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
     return () => {
       active = false;
     };
-  }, [run, reg.id]);
+  }), [run, reg.id]);
 
   // Keyboard day navigation
   useEffect(() => {
@@ -300,7 +302,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
           {/* Content by view */}
           {view === 'latest' && hazard !== 'hazards' && (
             <div className="ac-map-wrap">
-              <img
+              <ProductImage
                 src={mainUrl}
                 alt={`${reg.name} ${hazObj.label} Day ${day}`}
                 onLoadStart={() => setLoadingImg(true)}
@@ -323,7 +325,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                 return (
                   <div key={hz} className="ac-quad-cell" onClick={() => onHazardChange(hz)}>
                     <span className="ac-quad-label">{hz.toUpperCase()}</span>
-                    <img src={u} alt={hz} loading="lazy" />
+                    <ProductImage src={u} alt={hz} loading="lazy" />
                   </div>
                 );
               })}
@@ -341,7 +343,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                     className={`ac-thumb-card ${day === d ? 'active' : ''}`}
                     onClick={() => { onDayChange(d); setView('latest'); }}
                   >
-                    <img src={u} alt={`Day ${d}`} loading="lazy" />
+                    <ProductImage src={u} alt={`Day ${d}`} loading="lazy" />
                     <div className="ac-thumb-cap">
                       <span><BusinessText text="Day" />{d}</span>
                       <span>{formatShortDate(dt)}</span>
@@ -365,7 +367,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
                       className={`ac-thumb-card ${r === run ? 'active' : ''}`}
                       onClick={() => { onRunChange(r); onDayChange(eqDay); setView('latest'); }}
                     >
-                      <img src={u} alt={r} loading="lazy" />
+                      <ProductImage src={u} alt={r} loading="lazy" />
                       <div className="ac-thumb-cap">
                         <span>{formatRunLabel(r).slice(5)}</span>
                         <span>D{eqDay}</span>
@@ -444,7 +446,7 @@ export const AnvilcastForecast: React.FC<Props> = ({
 
       {lightbox && (
         <div className="ac-lightbox" onClick={() => setLightbox(null)}>
-          <img src={lightbox} alt="Full resolution forecast map" />
+          <ProductImage src={lightbox} alt="Full resolution forecast map" />
         </div>
       )}
     </div>

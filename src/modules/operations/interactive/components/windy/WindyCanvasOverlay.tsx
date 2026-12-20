@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import React, { useEffect, useRef } from 'react';
 import type L from 'leaflet';
 import {
@@ -69,7 +70,7 @@ export const WindyCanvasOverlay: React.FC<Props> = ({
   const particleRef = useRef<HTMLCanvasElement | null>(null);
 
   const stateRef = useRef({ map, grid, layer, altitude, step, showParticles, splitEnabled, splitPct, splitLayer, splitGrid });
-  stateRef.current = { map, grid, layer, altitude, step, showParticles, splitEnabled, splitPct, splitLayer, splitGrid };
+  useLayoutEffect(() => { stateRef.current = { map, grid, layer, altitude, step, showParticles, splitEnabled, splitPct, splitLayer, splitGrid }; });
 
   // 1. Scalar heatmap (with split-curtain support) + Marching-Squares isobars + Grid value labels
   useEffect(() => {

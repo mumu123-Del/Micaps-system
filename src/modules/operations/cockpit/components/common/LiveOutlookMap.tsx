@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'react';
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -91,7 +93,7 @@ export const LiveOutlookMap: React.FC<LiveOutlookProps> = ({
   const [err, setErr] = useState('');
   const [hoverText, setHoverText] = useState('');
   const clickCbRef = useRef(onPointClick);
-  clickCbRef.current = onPointClick;
+  useLayoutEffect(() => { clickCbRef.current = onPointClick; });
 
   const [minLat, maxLat, minLon, maxLon] = bbox;
   const clampedMinLat = Math.max(-62, minLat);
@@ -137,7 +139,7 @@ export const LiveOutlookMap: React.FC<LiveOutlookProps> = ({
     mapRef.current?.fitBounds([[clampedMinLat, clampedMinLon], [clampedMaxLat, clampedMaxLon]], { padding: [8, 8] });
   }, [clampedMinLat, clampedMaxLat, clampedMinLon, clampedMaxLon]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     setErr('');
@@ -198,7 +200,7 @@ export const LiveOutlookMap: React.FC<LiveOutlookProps> = ({
         setLoading(false);
       });
     return () => { active = false; };
-  }, [clampedMinLat, clampedMaxLat, clampedMinLon, clampedMaxLon, apiDayIdx]);
+  }), [clampedMinLat, clampedMaxLat, clampedMinLon, clampedMaxLon, apiDayIdx]);
 
   useEffect(() => {
     const map = mapRef.current;

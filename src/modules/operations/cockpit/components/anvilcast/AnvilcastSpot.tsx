@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CAT_META,
@@ -77,16 +78,16 @@ export const AnvilcastSpot: React.FC<Props> = ({
   const [flySeq, setFlySeq] = useState(0);
   const timerRef = useRef<number | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setLat(initialLat);
     setLon(initialLon);
     setLabel(initialLabel);
     setFlySeq((s) => s + 1);
-  }, [initialLat, initialLon, initialLabel]);
+  }), [initialLat, initialLon, initialLabel]);
 
   const region = useMemo(() => pickRegionForCoords(lat, lon), [lat, lon]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     setLiveSeries(null);
@@ -108,10 +109,10 @@ export const AnvilcastSpot: React.FC<Props> = ({
       setLoading(false);
     });
     return () => { active = false; };
-  }, [run, region.id]);
+  }), [run, region.id]);
 
   // Live Open-Meteo 14-day surface + CAPE convective fallback (single call, cached & throttled)
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLiveWx(null);
     const url =
@@ -180,7 +181,7 @@ export const AnvilcastSpot: React.FC<Props> = ({
       })
       .catch(() => {});
     return () => { active = false; };
-  }, [lat, lon]);
+  }), [lat, lon]);
 
   const moveLocation = (la: number, lo: number, customLabel?: string) => {
     setLat(la);

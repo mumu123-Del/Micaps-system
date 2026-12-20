@@ -36,11 +36,24 @@ with sync_playwright() as p:
     profile.locator('tbody tr').first.wait_for()
     assert profile.locator('tbody tr').count()==1
     profile.get_by_role('button',name='三模式同层检验',exact=True).click()
-    profile.locator('[aria-label="三模式统计"] tbody tr').nth(2).wait_for()
+    cached=profile.get_by_role('button',name='使用过期缓存复核')
+    stats=profile.locator('[aria-label="三模式统计"] tbody tr')
+    outcome=stats.nth(2).or_(cached).or_(profile.get_by_text('无法进行三模式',exact=False)).or_(profile.locator('[data-comparison="missing"]')).or_(profile.get_by_text('三模式与参考无共同气压层',exact=False))
+    outcome.first.wait_for(timeout=25000)
+    if cached.is_visible():
+        assert stats.count()==0
+        cached.click()
+        profile.get_by_text('历史快照复核，非实时检验',exact=False).wait_for(timeout=2000)
+        print('Snapshot review only: stale upstream cache')
+    assert stats.count()==3,profile.inner_text()[-260:]
     matrix=profile.locator('[aria-label="三模式逐层误差"] tbody')
     assert matrix.locator('td').count()==3
-    profile.get_by_label('矩阵误差要素').select_option('vectorWindError')
-    assert all(float(v)>=0 for v in matrix.locator('td').all_inner_texts())
+    import math
+    for metric in ['deltaT','deltaTd','deltaQ','deltaWindSpeed','vectorWindError']:
+        profile.get_by_label('矩阵误差要素').select_option(metric)
+        values=list(map(float,matrix.locator('td').all_inner_texts()))
+        assert len(values)==3 and all(map(math.isfinite,values))
+        if metric=='vectorWindError':assert min(values)>=0
     profile.get_by_role('button',name='单模式',exact=False).click()
     assert profile.locator('[aria-label="误差矩阵"] tbody tr').count()==1
     print('PASS archive, charts, section, single and three-model CSV verification')

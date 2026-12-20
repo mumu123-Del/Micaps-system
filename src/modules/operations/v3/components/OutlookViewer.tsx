@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -65,15 +66,16 @@ export function OutlookViewer({
   const [lightbox, setLightbox] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
   const dragRef = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setMapTheme(theme);
-  }, [theme]);
+  }), [theme]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setImgState("primary");
-  }, [run, regionId, day, hazard, mapTheme]);
+  }), [run, regionId, day, hazard, mapTheme]);
 
   useEffect(() => {
     if (!playing) return;
@@ -423,16 +425,16 @@ export function OutlookViewer({
           <div
             className="flex-1 overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing p-4"
             onWheel={(e) => setZoom((z) => Math.max(0.75, Math.min(4, +(z + (e.deltaY < 0 ? 0.15 : -0.15)).toFixed(2))))}
-            onMouseDown={(e) => { dragRef.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; }}
+            onMouseDown={(e) => { setDragging(true); dragRef.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; }}
             onMouseMove={(e) => {
               if (!dragRef.current) return;
               setPan({ x: dragRef.current.px + e.clientX - dragRef.current.x, y: dragRef.current.py + e.clientY - dragRef.current.y });
             }}
-            onMouseUp={() => { dragRef.current = null; }}
-            onMouseLeave={() => { dragRef.current = null; }}
+            onMouseUp={() => { setDragging(false); dragRef.current = null; }}
+            onMouseLeave={() => { setDragging(false); dragRef.current = null; }}
           >
             <div
-              style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transition: dragRef.current ? "none" : "transform 120ms ease" }}
+              style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transition: dragging ? "none" : "transform 120ms ease" }}
               className="max-w-6xl w-full"
             >
               {!useVector ? (

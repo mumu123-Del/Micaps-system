@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -76,10 +77,10 @@ export default function SpotPage() {
     if (Array.isArray(d.locations)) setWatchlist(d.locations);
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     loadSpot(35.47, -97.52, "Oklahoma City, USA");
     loadWatchlist();
-  }, []);
+  }), []);
 
   const search = async (e: React.FormEvent) => {
     e.preventDefault();

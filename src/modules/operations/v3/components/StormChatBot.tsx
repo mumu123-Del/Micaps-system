@@ -64,6 +64,7 @@ export function StormChatBot({ sessionId = "default" }: { sessionId?: string }) 
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const nextLocalId = useRef(-2);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -86,7 +87,8 @@ export function StormChatBot({ sessionId = "default" }: { sessionId?: string }) 
     if (!content || loading) return;
     setInput("");
     setLoading(true);
-    const tempId = Date.now();
+    const tempId = nextLocalId.current;
+    nextLocalId.current -= 2;
     setMessages((prev) => [...prev, { id: tempId, role: "user", content }]);
     try {
       const res = await fetch("/api/operations/v3/chat", {

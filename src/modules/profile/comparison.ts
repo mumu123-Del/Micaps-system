@@ -16,11 +16,12 @@ export function matchingProfile(
   lat: number,
   lon: number,
   time: string,
+  allowSnapshot = false,
 ) {
   const [model, upstream] = sources[id];
   if (
     !data ||
-    data.stale ||
+    (data.stale && !allowSnapshot) ||
     data.model !== model ||
     data.upstreamModel !== upstream ||
     data.lat !== Number(lat.toFixed(5)) ||

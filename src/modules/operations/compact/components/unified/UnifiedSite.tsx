@@ -1,3 +1,4 @@
+import { ProductImage } from '@/components/ProductImage';
 import React, { useCallback, useEffect, useState } from 'react';
 
 
@@ -258,7 +259,7 @@ export const UnifiedSite: React.FC = () => {
                 </div>
               </div>
               <div className="ac-cig-demo">
-                <img src={imgUrl(FALLBACK_RUN, 'tornado', 'usa', 1, 'dark')} alt="CIG example" loading="lazy" />
+                <ProductImage src={imgUrl(FALLBACK_RUN, 'tornado', 'usa', 1, 'dark')} alt="CIG example" loading="lazy" />
               </div>
             </div>
 

@@ -1,4 +1,5 @@
 
+import { ProductImage } from '@/components/ProductImage';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -208,14 +209,14 @@ export const AnvilcastSite: React.FC = () => {
 
               <div className="ac-hero-stack">
                 <div className="ac-hero-map" onClick={() => openForecast('us', 'categorical', featuredDays.usa)}>
-                  <img src={imgUrl(latest, 'categorical', 'usa', featuredDays.usa, theme)} alt="Latest USA categorical outlook" />
+                  <ProductImage src={imgUrl(latest, 'categorical', 'usa', featuredDays.usa, theme)} alt="Latest USA categorical outlook" />
                   <div className="ac-hero-tag mono">
                     <span style={{ color: 'var(--accent)' }}>●</span>
                     <span><BusinessText text="CATEGORICAL · USA · DAY" />{featuredDays.usa}</span>
                   </div>
                 </div>
                 <div className="ac-hero-map" onClick={() => openForecast('eu', 'categorical', featuredDays.eur)}>
-                  <img src={imgUrl(latest, 'categorical', 'eur', featuredDays.eur, theme)} alt="Latest Europe categorical outlook" />
+                  <ProductImage src={imgUrl(latest, 'categorical', 'eur', featuredDays.eur, theme)} alt="Latest Europe categorical outlook" />
                   <div className="ac-hero-tag mono">
                     <span style={{ color: 'var(--accent-2)' }}>●</span>
                     <span><BusinessText text="CATEGORICAL · EUROPE · DAY" />{featuredDays.eur}</span>
@@ -240,7 +241,7 @@ export const AnvilcastSite: React.FC = () => {
                 </div>
                 <div>
                   <div className="ac-problem-map">
-                    <img
+                    <ProductImage
                       src={`${ANVILCAST_ORIGIN}/world_problem_${theme}.png`}
                       alt="SPC covers the contiguous United States; Anvilcast covers every land region."
                     />
@@ -306,7 +307,7 @@ export const AnvilcastSite: React.FC = () => {
 
               <div className="ac-product-grid">
                 <div className="ac-product-hero" onClick={() => openForecast('us', 'categorical', featuredDays.usa)}>
-                  <img src={imgUrl(latest, 'categorical', 'usa', featuredDays.usa, theme)} alt="Categorical USA" />
+                  <ProductImage src={imgUrl(latest, 'categorical', 'usa', featuredDays.usa, theme)} alt="Categorical USA" />
                   <div className="ac-product-cap">
                     <div>
                       <div className="title"><BusinessText text="Categorical · USA · Day" />{featuredDays.usa}</div>
@@ -317,7 +318,7 @@ export const AnvilcastSite: React.FC = () => {
                 </div>
                 <div className="ac-product-side">
                   <div className="ac-product-card" onClick={() => openForecast('eu', 'categorical', featuredDays.eur)}>
-                    <img src={imgUrl(latest, 'categorical', 'eur', featuredDays.eur, theme)} alt="Categorical Europe" />
+                    <ProductImage src={imgUrl(latest, 'categorical', 'eur', featuredDays.eur, theme)} alt="Categorical Europe" />
                     <div className="ac-product-cap">
                       <div>
                         <div className="title"><BusinessText text="Europe" /></div>
@@ -327,7 +328,7 @@ export const AnvilcastSite: React.FC = () => {
                     </div>
                   </div>
                   <div className="ac-product-card" onClick={() => openForecast('sa', 'categorical', featuredDays.sam)}>
-                    <img src={imgUrl(latest, 'categorical', 'sam', featuredDays.sam, theme)} alt="Categorical South America" />
+                    <ProductImage src={imgUrl(latest, 'categorical', 'sam', featuredDays.sam, theme)} alt="Categorical South America" />
                     <div className="ac-product-cap">
                       <div>
                         <div className="title"><BusinessText text="South America" /></div>
@@ -347,7 +348,7 @@ export const AnvilcastSite: React.FC = () => {
                   { code: 'in', id: 'ind', name: 'India' },
                 ].map((r) => (
                   <div key={r.code} className="ac-region-card" onClick={() => openForecast(r.code, 'categorical', featuredDays[r.id] || 1)}>
-                    <img src={imgUrl(latest, 'categorical', r.id, featuredDays[r.id] || 1, theme)} alt={`Categorical ${r.name}`} loading="lazy" />
+                    <ProductImage src={imgUrl(latest, 'categorical', r.id, featuredDays[r.id] || 1, theme)} alt={`Categorical ${r.name}`} loading="lazy" />
                     <div className="ac-region-cap">
                       <span>{r.name}</span>
                       <span className="meta"><BusinessText text="DAY" />{featuredDays[r.id] || 1}</span>
@@ -364,7 +365,7 @@ export const AnvilcastSite: React.FC = () => {
                   { id: 'lightning', label: 'Lightning', color: 'var(--haz-ltg)' },
                 ].map((h) => (
                   <div key={h.id} className="ac-hazard-thumb" onClick={() => openForecast('us', h.id, featuredDays.usa)}>
-                    <img src={imgUrl(latest, h.id, 'usa', featuredDays.usa, theme)} alt={h.label} loading="lazy" />
+                    <ProductImage src={imgUrl(latest, h.id, 'usa', featuredDays.usa, theme)} alt={h.label} loading="lazy" />
                     <div className="t">
                       <span>{h.label}</span>
                       <span className="swatch" style={{ background: h.color }} />
@@ -401,7 +402,7 @@ export const AnvilcastSite: React.FC = () => {
                   </div>
                 </div>
                 <div className="ac-cig-demo">
-                  <img src={imgUrl(latest, 'tornado', 'usa', featuredDays.usa, theme)} alt="CIG example" loading="lazy" />
+                  <ProductImage src={imgUrl(latest, 'tornado', 'usa', featuredDays.usa, theme)} alt="CIG example" loading="lazy" />
                 </div>
               </div>
             </div>

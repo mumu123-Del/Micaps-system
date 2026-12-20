@@ -100,7 +100,7 @@ export default function MultiModelModal({
   const yOf = (v: number) => padT + ((maxV - v) / span) * plotH;
 
   // Ensemble min-max spread polygon
-  const spreadPath = useMemo(() => {
+  const spreadPath = (() => {
     if (activeSeries.length < 2) return '';
     const upper: string[] = [];
     const lower: string[] = [];
@@ -111,7 +111,7 @@ export default function MultiModelModal({
       lower.unshift(`L${xOf(i).toFixed(1)},${yOf(Math.min(...vals)).toFixed(1)}`);
     }
     return upper.length >= 2 ? `${upper.join(' ')} ${lower.join(' ')} Z` : '';
-  }, [activeSeries, seriesByModel, count, maxV, span]);
+  })();
 
   const unit = metric === 'temp' ? '℃' : metric === 'pressure' ? 'hPa' : metric === 'wind' ? 'm/s' : 'mm/3h';
   const useLive = dataMode === 'live';

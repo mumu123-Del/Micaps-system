@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -46,7 +47,7 @@ function SimulationsInner() {
   const [selectedStation, setSelectedStation] = useState<MagnetometerStation | null>(null);
   const [magFilter, setMagFilter] = useState<"ALL" | "ELEVATED" | "ANOMALY">("ALL");
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     const t = sp.get("tab");
     if (t === "solar" || t === "magnetometer" || t === "feed" || t === "learn" || t === "sims") setTab(t);
     fetch("/api/operations/v3/live/space-weather?mag=1")
@@ -64,7 +65,7 @@ function SimulationsInner() {
       .then((r) => r.json())
       .then((d) => Array.isArray(d.events) && setEvents(d.events))
       .catch(() => {});
-  }, [sp]);
+  }), [sp]);
 
   const filteredSims = useMemo(() => {
     return SIMULATIONS_CATALOG.filter((s) => {

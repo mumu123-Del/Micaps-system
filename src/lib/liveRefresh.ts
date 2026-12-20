@@ -37,12 +37,12 @@ export function useLivePoll(run: (signal: AbortSignal) => void | Promise<void>, 
 
 type Snapshot<T> = { url: string; data?: T; error?: string };
 
-export function useLiveResource<T>(url: string | null, intervalMs: number, revision = 0) {
+export function useLiveResource<T>(url: string | null, intervalMs: number, revision = 0, timeoutMs = 60_000) {
   const [snapshot, setSnapshot] = useState<Snapshot<T> | null>(null);
   useLivePoll(async signal => {
     if (!url) return;
     try {
-      const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(60_000)]) });
+      const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`);
       const data: T = await res.json();
       if (!signal.aborted) setSnapshot({ url, data });

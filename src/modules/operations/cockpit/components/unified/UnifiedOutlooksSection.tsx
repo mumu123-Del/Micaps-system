@@ -1,4 +1,6 @@
 
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -95,19 +97,19 @@ export const UnifiedOutlooksSection: React.FC<Props> = ({ runs, run, onRunChange
   const [sampleDay, setSampleDay] = useState(1);
   const [copiedFmt, setCopiedFmt] = useState(false);
 
-  useEffect(() => { setActiveImgRun(run); }, [run]);
+  useEffect(() => afterCommit(() => { setActiveImgRun(run); }), [run]);
 
   const reg = REG_BY_CODE[regionCode] || REG_BY_CODE.us;
   const effHazard = hazard === 'hazards' ? 'categorical' : hazard;
   const hazObj = HAZARDS.find((h) => h.id === hazard) || HAZARDS[0];
   const dsh = getDayStart(reg, run);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setSummary(null);
     fetchSummary(run, reg.id).then((s) => { if (active) setSummary(s); });
     return () => { active = false; };
-  }, [run, reg.id]);
+  }), [run, reg.id]);
 
   useEffect(() => {
     if (!playing) return;
@@ -343,7 +345,7 @@ export const UnifiedOutlooksSection: React.FC<Props> = ({ runs, run, onRunChange
                   />
                 ) : (
                   <>
-                    <img
+                    <ProductImage
                       key={mainUrl}
                       src={mainUrl}
                       alt={`${reg.name} ${hazObj.label} Day ${day}`}
@@ -367,7 +369,7 @@ export const UnifiedOutlooksSection: React.FC<Props> = ({ runs, run, onRunChange
                 {(['tornado', 'hail', 'wind', 'lightning'] as const).map((hz) => (
                   <div key={hz} className="ac-quad-cell" onClick={() => setHazard(hz)}>
                     <span className="ac-quad-label">{HAZ_CN[hz]} · {formatPct(summary?.hazards[hz]?.[curKey]?.p)}</span>
-                    <img src={imgUrl(activeImgRun, hz, reg.id, day, theme)} alt={hz} loading="lazy" />
+                    <ProductImage src={imgUrl(activeImgRun, hz, reg.id, day, theme)} alt={hz} loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -384,7 +386,7 @@ export const UnifiedOutlooksSection: React.FC<Props> = ({ runs, run, onRunChange
                   return (
                     <button key={d} type="button" className={`ac-thumb-card ${day === d ? 'active' : ''}`} onClick={() => { setDay(d); setView('latest'); }}>
                       {canShowImg ? (
-                        <img
+                        <ProductImage
                           src={imgUrl(activeImgRun, effHazard, reg.id, d, theme)}
                           alt={`D${d}`}
                           loading="lazy"
@@ -410,7 +412,7 @@ export const UnifiedOutlooksSection: React.FC<Props> = ({ runs, run, onRunChange
               <div className="ac-thumb-grid">
                 {historyItems.map(({ r, eqDay }) => (
                   <button key={r} type="button" className={`ac-thumb-card ${r === run ? 'active' : ''}`} onClick={() => { onRunChange(r); setDay(eqDay); setView('latest'); }}>
-                    <img
+                    <ProductImage
                       src={imgUrl(r, effHazard, reg.id, eqDay, theme)}
                       alt={r}
                       loading="lazy"
@@ -562,7 +564,7 @@ export const UnifiedOutlooksSection: React.FC<Props> = ({ runs, run, onRunChange
             </div>
             <details style={{ marginTop: 10, fontSize: 12, color: 'var(--u-muted)' }}>
               <summary style={{ cursor: 'pointer', color: 'var(--u-accent)', fontWeight: 600 }}><BusinessText text="为什么覆盖全球？SPC 仅占 ~3% 陆地 + 4 步 AI 预报流程" /></summary>
-              <img
+              <ProductImage
                 src={`${ANVILCAST_ORIGIN}/world_problem_${theme}.png`}
                 alt="Global coverage comparison"
                 loading="lazy"

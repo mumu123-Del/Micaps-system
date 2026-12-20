@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import Profile from '@/modules/profile/Profile';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -45,7 +46,7 @@ export const WindyPicker: React.FC<Props> = ({ lat, lon, label, model, units, sy
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     setFc(null);
@@ -60,7 +61,7 @@ export const WindyPicker: React.FC<Props> = ({ lat, lon, label, model, units, sy
       setLoading(false);
     });
     return () => { active = false; };
-  }, [lat, lon, model]);
+  }), [lat, lon, model]);
 
 
 
@@ -68,7 +69,7 @@ export const WindyPicker: React.FC<Props> = ({ lat, lon, label, model, units, sy
 
   // Sync cursor: nearest hour to global timeline selection (times are local to point).
   // Runs only when the global timeline or forecast reloads; mouse hover may then override it.
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (!fc) return;
     let best = 0, bd = Infinity;
     const target = new Date(syncHourISO).getTime();
@@ -77,8 +78,7 @@ export const WindyPicker: React.FC<Props> = ({ lat, lon, label, model, units, sy
       if (diff < bd) { bd = diff; best = i; }
     });
     setHoverIdx(best);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fc, syncHourISO]);
+  }), [fc, syncHourISO]);
 
   const chart = useMemo(() => {
     if (!fc || !n) return null;

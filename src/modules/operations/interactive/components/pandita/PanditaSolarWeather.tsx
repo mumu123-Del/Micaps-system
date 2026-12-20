@@ -1,3 +1,4 @@
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useState } from 'react';
 
 function flareClass(flux: number): { cls: string; color: string } {
@@ -44,6 +45,7 @@ export const PanditaSolarWeather: React.FC = () => {
   const [kpArr, setKpArr] = useState<number[]>([]);
   const [xrayFlux, setXrayFlux] = useState(0);
   const [alerts, setAlerts] = useState<Array<{ issue: string; msg: string }>>([]);
+  const [imageVersion, setImageVersion] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -82,6 +84,7 @@ export const PanditaSolarWeather: React.FC = () => {
       if (aR.status === 'fulfilled' && Array.isArray(aR.value)) {
         setAlerts(aR.value.slice(0, 8).map((a: any) => ({ issue: a.issue_datetime || '', msg: a.message || '' })));
       }
+      setImageVersion(Math.floor(Date.now() / 300000));
       setLoading(false);
     });
     return () => { active = false; };
@@ -143,19 +146,19 @@ export const PanditaSolarWeather: React.FC = () => {
       <div className="pd-grid-2">
         <div className="pd-card">
           <h4>🌌 Aurora Forecast — Northern Hemisphere (OVATION)</h4>
-          <img src={`https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg?t=${Math.floor(Date.now() / 300000)}`} alt="Northern Aurora" style={{ width: '100%', borderRadius: 8 }} />
+          <ProductImage src={`https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg?t=${imageVersion}`} alt="Northern Aurora" style={{ width: '100%', borderRadius: 8 }} />
         </div>
         <div className="pd-card">
           <h4>🌌 Aurora Forecast — Southern Hemisphere (OVATION)</h4>
-          <img src={`https://services.swpc.noaa.gov/images/aurora-forecast-southern-hemisphere.jpg?t=${Math.floor(Date.now() / 300000)}`} alt="Southern Aurora" style={{ width: '100%', borderRadius: 8 }} />
+          <ProductImage src={`https://services.swpc.noaa.gov/images/aurora-forecast-southern-hemisphere.jpg?t=${imageVersion}`} alt="Southern Aurora" style={{ width: '100%', borderRadius: 8 }} />
         </div>
         <div className="pd-card">
           <h4>🌐 WSA-Enlil Solar Wind Prediction Model</h4>
-          <img src={`https://services.swpc.noaa.gov/images/animations/enlil/latest.jpg?t=${Math.floor(Date.now() / 300000)}`} alt="WSA-Enlil" style={{ width: '100%', borderRadius: 8 }} />
+          <ProductImage src={`https://services.swpc.noaa.gov/images/animations/enlil/latest.jpg?t=${imageVersion}`} alt="WSA-Enlil" style={{ width: '100%', borderRadius: 8 }} />
         </div>
         <div className="pd-card">
           <h4>☀️ NOAA Solar Synoptic Map</h4>
-          <img src={`https://services.swpc.noaa.gov/images/synoptic-map.jpg?t=${Math.floor(Date.now() / 300000)}`} alt="Synoptic Map" style={{ width: '100%', borderRadius: 8 }} />
+          <ProductImage src={`https://services.swpc.noaa.gov/images/synoptic-map.jpg?t=${imageVersion}`} alt="Synoptic Map" style={{ width: '100%', borderRadius: 8 }} />
         </div>
       </div>
 

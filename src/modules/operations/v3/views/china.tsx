@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -51,6 +52,7 @@ interface ChinaPayload {
 }
 
 export default function ChinaMonitorPage() {
+  const [now, setNow] = useState(Date.now);
   const [data, setData] = useState<ChinaPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [layer, setLayer] = useState<"all" | "seismic" | "aqi" | "rivers" | "typhoon" | "landslide" | "fire" | "temp">("all");
@@ -63,15 +65,15 @@ export default function ChinaMonitorPage() {
     try {
       const res = await fetch("/api/operations/v3/live/china");
       const d = await res.json();
-      if (d?.regions) setData(d);
+      if (d?.regions) { setNow(Date.now()); setData(d); }
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     load();
-  }, []);
+  }), []);
 
   const { proj, pg } = useMemo(() => {
     const p = geoMercator().center([106, 35]).scale(680).translate([450, 275]);
@@ -102,14 +104,14 @@ export default function ChinaMonitorPage() {
 
   const quakeScatter = useMemo(() => {
     if (!data) return [];
-    const now = Date.now();
+
     return data.quakes.map((q) => ({
       daysAgo: +((now - q.time) / 86400_000).toFixed(1),
       mag: q.mag,
       depth: q.depthKm,
       place: q.place,
     }));
-  }, [data]);
+  }, [data, now]);
 
   const activeAqi = data?.aqiStations.find((c) => c.zh === selectedCity) ?? data?.aqiStations[0];
   const activeTyphoon = data?.typhoons.find((t) => t.id === selectedTyphoon) ?? data?.typhoons[0];

@@ -1,4 +1,5 @@
 
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useState } from 'react';
 import {
@@ -93,18 +94,18 @@ export const WindyMeteogram: React.FC<Props> = ({
   const [loading, setLoading] = useState(true);
   const [cmpLoading, setCmpLoading] = useState(false);
 
-  useEffect(() => { setTab(initialTab); }, [initialTab]);
+  useEffect(() => afterCommit(() => { setTab(initialTab); }), [initialTab]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     fetchPointForecast(lat, lon, model)
       .then((d) => { if (active) { setPf(d); setLoading(false); } })
       .catch(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [lat, lon, model]);
+  }), [lat, lon, model]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (tab !== 'compare') return;
     let active = true;
     setCmpLoading(true);
@@ -112,7 +113,7 @@ export const WindyMeteogram: React.FC<Props> = ({
       .then((d) => { if (active) { setCompare(d); setCmpLoading(false); } })
       .catch(() => { if (active) setCmpLoading(false); });
     return () => { active = false; };
-  }, [tab, lat, lon]);
+  }), [tab, lat, lon]);
 
 
   const cols = pf

@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -151,9 +152,9 @@ export const WindySite: React.FC<{ onPick?: (loc: WindyLocation) => void; height
   const fetchTimer = useRef<number | null>(null);
   const fetchSeq = useRef(0);
   const routeModeRef = useRef(routeMode);
-  routeModeRef.current = routeMode;
+  useLayoutEffect(() => { routeModeRef.current = routeMode; });
   const onPickRef = useRef(onPick);
-  onPickRef.current = onPick;
+  useLayoutEffect(() => { onPickRef.current = onPick; });
 
   // Share the picked point with the rest of the unified page
   useEffect(() => {

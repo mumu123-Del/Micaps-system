@@ -1,3 +1,5 @@
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useRef, useState } from 'react';
 
 interface Props {
@@ -10,13 +12,14 @@ interface Props {
 export const StormMapViewer: React.FC<Props> = ({ src, title, meta, onClose }) => {
   const [scale, setScale] = useState(1);
   const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
   const dragRef = useRef({ active: false, sx: 0, sy: 0, ox: 0, oy: 0 });
   const pinchRef = useRef<{ dist: number; scale: number } | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setScale(1);
     setPos({ x: 0, y: 0 });
-  }, [src]);
+  }), [src]);
 
   useEffect(() => {
     if (!src) return;
@@ -57,20 +60,20 @@ export const StormMapViewer: React.FC<Props> = ({ src, title, meta, onClose }) =
           if (scale > 1.2) { setScale(1); setPos({ x: 0, y: 0 }); }
           else setScale(2.4);
         }}
-        onMouseDown={(e) => { dragRef.current = { active: true, sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y }; }}
+        onMouseDown={(e) => { setDragging(true); dragRef.current = { active: true, sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y }; }}
         onMouseMove={(e) => {
           if (!dragRef.current.active) return;
           setPos({ x: dragRef.current.ox + (e.clientX - dragRef.current.sx), y: dragRef.current.oy + (e.clientY - dragRef.current.sy) });
         }}
-        onMouseUp={() => { dragRef.current.active = false; }}
-        onMouseLeave={() => { dragRef.current.active = false; }}
+        onMouseUp={() => { setDragging(false); dragRef.current.active = false; }}
+        onMouseLeave={() => { setDragging(false); dragRef.current.active = false; }}
         onTouchStart={(e) => {
           if (e.touches.length === 2) {
             const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
             pinchRef.current = { dist: d, scale };
-            dragRef.current.active = false;
+            setDragging(false); dragRef.current.active = false;
           } else if (e.touches.length === 1) {
-            dragRef.current = { active: true, sx: e.touches[0].clientX, sy: e.touches[0].clientY, ox: pos.x, oy: pos.y };
+            setDragging(true); dragRef.current = { active: true, sx: e.touches[0].clientX, sy: e.touches[0].clientY, ox: pos.x, oy: pos.y };
           }
         }}
         onTouchMove={(e) => {
@@ -81,12 +84,12 @@ export const StormMapViewer: React.FC<Props> = ({ src, title, meta, onClose }) =
             setPos({ x: dragRef.current.ox + (e.touches[0].clientX - dragRef.current.sx), y: dragRef.current.oy + (e.touches[0].clientY - dragRef.current.sy) });
           }
         }}
-        onTouchEnd={() => { dragRef.current.active = false; pinchRef.current = null; }}
+        onTouchEnd={() => { setDragging(false); dragRef.current.active = false; pinchRef.current = null; }}
       >
-        <img
+        <ProductImage
           src={src}
           alt={title}
-          style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})`, transition: dragRef.current.active ? 'none' : 'transform 0.08s ease' }}
+          style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})`, transition: dragging ? 'none' : 'transform 0.08s ease' }}
         />
       </div>
     </div>

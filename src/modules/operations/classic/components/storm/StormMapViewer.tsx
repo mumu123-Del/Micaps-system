@@ -1,4 +1,6 @@
 
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -12,14 +14,15 @@ interface Props {
 export const StormMapViewer: React.FC<Props> = ({ src, title, meta, onClose }) => {
   const [scale, setScale] = useState(1);
   const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
   const dragRef = useRef<{ active: boolean; sx: number; sy: number; ox: number; oy: number }>({
     active: false, sx: 0, sy: 0, ox: 0, oy: 0,
   });
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setScale(1);
     setPos({ x: 0, y: 0 });
-  }, [src]);
+  }), [src]);
 
   useEffect(() => {
     if (!src) return;
@@ -60,19 +63,19 @@ export const StormMapViewer: React.FC<Props> = ({ src, title, meta, onClose }) =
           else setScale(2.2);
         }}
         onMouseDown={(e) => {
-          dragRef.current = { active: true, sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y };
+          setDragging(true); dragRef.current = { active: true, sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y };
         }}
         onMouseMove={(e) => {
           if (!dragRef.current.active) return;
           setPos({ x: dragRef.current.ox + (e.clientX - dragRef.current.sx), y: dragRef.current.oy + (e.clientY - dragRef.current.sy) });
         }}
-        onMouseUp={() => { dragRef.current.active = false; }}
-        onMouseLeave={() => { dragRef.current.active = false; }}
+        onMouseUp={() => { setDragging(false); dragRef.current.active = false; }}
+        onMouseLeave={() => { setDragging(false); dragRef.current.active = false; }}
       >
-        <img
+        <ProductImage
           src={src}
           alt={title}
-          style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})`, transition: dragRef.current.active ? 'none' : 'transform 0.08s ease' }}
+          style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})`, transition: dragging ? 'none' : 'transform 0.08s ease' }}
         />
       </div>
     </div>

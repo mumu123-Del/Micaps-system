@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CAT_META, catFromProb, dayDate, formatShortDate, formatWeekday } from '../../data/anvilcast';
 import { fetchPointSevere, formatPct, type PointSevere } from '../../data/severeEngine';
@@ -46,20 +47,20 @@ export const AnvilcastSpot: React.FC<Props> = ({ run, initialLat, initialLon, in
   const [err, setErr] = useState('');
   const timerRef = useRef<number | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setLat(initialLat); setLon(initialLon); setLabel(initialLabel); setFlySeq((s) => s + 1);
-  }, [initialLat, initialLon, initialLabel]);
+  }), [initialLat, initialLon, initialLabel]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true); setErr('');
     fetchPointSevere(lat, lon, 14)
       .then((d) => { if (active) { setSev(d); setLoading(false); } })
       .catch((e) => { if (active) { setErr(e?.message || 'Forecast unavailable'); setLoading(false); } });
     return () => { active = false; };
-  }, [lat, lon]);
+  }), [lat, lon]);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLiveWx(null);
     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,precipitation&timezone=UTC`)
@@ -76,7 +77,7 @@ export const AnvilcastSpot: React.FC<Props> = ({ run, initialLat, initialLon, in
       })
       .catch(() => {});
     return () => { active = false; };
-  }, [lat, lon]);
+  }), [lat, lon]);
 
   const moveLocation = (la: number, lo: number, customLabel?: string) => {
     setLat(la); setLon(lo); setSelectedDay(1); setFlySeq((s) => s + 1);

@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { LeafletMap, type BasemapId, type MapCircleItem } from '../common/LeafletMap';
 
@@ -122,7 +123,7 @@ export const PanditaBrainWidget: React.FC<{ height?: number }> = ({ height = 560
     setLoading(false);
   }, [feed]);
 
-  useEffect(() => { loadAll(); }, [loadAll]);
+  useEffect(() => afterCommit(() => { loadAll(); }), [loadAll]);
 
   useEffect(() => {
     const t = window.setInterval(() => {
@@ -222,8 +223,9 @@ export const PanditaBrainWidget: React.FC<{ height?: number }> = ({ height = 560
   };
 
   // Scatter timeline bounds
-  const tMin = filteredQuakes.length ? Math.min(...filteredQuakes.map((q) => q.time)) : Date.now() - 86400000;
-  const tMax = filteredQuakes.length ? Math.max(...filteredQuakes.map((q) => q.time)) : Date.now();
+  const [emptyTime] = useState(Date.now);
+  const tMin = filteredQuakes.length ? Math.min(...filteredQuakes.map((q) => q.time)) : emptyTime - 86400000;
+  const tMax = filteredQuakes.length ? Math.max(...filteredQuakes.map((q) => q.time)) : emptyTime;
   const tSpan = Math.max(1, tMax - tMin);
 
   return (

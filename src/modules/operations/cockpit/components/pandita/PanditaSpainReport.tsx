@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useState } from 'react';
 import { LeafletMap } from '../common/LeafletMap';
 import { findNearestWater, omFetchJson, searchPlaces } from '../../utils/geo';
@@ -82,7 +83,7 @@ export const PanditaSpainReport: React.FC = () => {
     setBusy(false);
   };
 
-  useEffect(() => { analyze(PRESETS[1]); }, []);
+  useEffect(() => afterCommit(() => { analyze(PRESETS[1]); }), []);
 
   const searchAddress = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useState } from 'react';
 
 interface Quake {
@@ -26,7 +27,7 @@ export const PanditaBrainWidget: React.FC<{ height?: number }> = ({ height = 560
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Quake | null>(null);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setLoading(true);
     Promise.allSettled([
@@ -67,7 +68,7 @@ export const PanditaBrainWidget: React.FC<{ height?: number }> = ({ height = 560
       setLoading(false);
     });
     return () => { active = false; };
-  }, []);
+  }), []);
 
   const maxMag = quakes.reduce((m, q) => Math.max(m, q.mag), 0);
   const m45Count = quakes.filter((q) => q.mag >= 4.5).length;

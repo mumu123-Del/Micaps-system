@@ -1,5 +1,6 @@
 "use client";
 
+import { afterCommit } from '@/lib/afterCommit';
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { Lang } from "@/modules/operations/v3/lib/i18n";
 import { useBusinessLanguage, useBusinessLanguageChange } from '../../BusinessLanguage';
@@ -26,14 +27,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const lang = businessLang;
   const setLang = useBusinessLanguageChange();
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     try {
       const savedTheme = localStorage.getItem("sp-theme") as "dark" | "light" | null;
       if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
     } catch {
       // ignore storage errors
     }
-  }, []);
+  }), []);
 
   useEffect(() => {
     const root = document.documentElement;

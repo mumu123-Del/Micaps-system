@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import React, { useEffect, useRef } from 'react';
 import type L from 'leaflet';
 import {
@@ -49,7 +50,7 @@ export const WindyCanvasOverlay: React.FC<Props> = ({
   const particleRef = useRef<HTMLCanvasElement | null>(null);
 
   const stateRef = useRef({ map, grid, windGrid, layer, step, showParticles, showIsobars, showHeatmap });
-  stateRef.current = { map, grid, windGrid, layer, step, showParticles, showIsobars, showHeatmap };
+  useLayoutEffect(() => { stateRef.current = { map, grid, windGrid, layer, step, showParticles, showIsobars, showHeatmap }; });
 
   const layerDef = LAYER_BY_ID[layer];
 

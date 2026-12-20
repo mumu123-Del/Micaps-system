@@ -85,6 +85,7 @@ export const UnifiedAiFooterSection: React.FC<Props> = ({ run, selectedLoc, onSe
     if (msgsRef.current) msgsRef.current.scrollTop = msgsRef.current.scrollHeight;
   }, [msgs, typing]);
 
+  const [requestedAt] = useState(Date.now);
   const answer = async (raw: string): Promise<React.ReactNode> => {
     const q = raw.trim();
     const s = q.toLowerCase();
@@ -215,7 +216,7 @@ export const UnifiedAiFooterSection: React.FC<Props> = ({ run, selectedLoc, onSe
     }
 
     try {
-      const start = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+      const start = new Date(requestedAt - 365 * 86400000).toISOString().slice(0, 10);
       const [eq, wx, aq, el] = await Promise.all([
         fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${target.lat}&longitude=${target.lon}&maxradiuskm=300&minmagnitude=3.5&starttime=${start}&limit=50&orderby=magnitude`).then((r) => r.json()),
         omFetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=precipitation_sum&forecast_days=7`),

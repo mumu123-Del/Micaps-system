@@ -1,3 +1,4 @@
+import { ProductImage } from '@/components/ProductImage';
 import React, { useEffect, useRef, useState } from 'react';
 
 const stormLogo = '/operations-assets/storm-logo.webp';
@@ -718,7 +719,7 @@ export const StormCenterSite: React.FC<Props> = ({ scrollToDeveloper = 0, embedd
               </div>
             </div>
             <figure className="sc-worldmap">
-              <img
+              <ProductImage
                 src={`${ANVILCAST_ORIGIN}/world_problem_${theme}.png`}
                 alt="全球覆盖对比图：绿色为风暴中心每日展望覆盖区（美国本土），风暴中心覆盖全球每一块陆地"
                 loading="lazy"

@@ -1,3 +1,4 @@
+import { ProductImage } from '@/components/ProductImage';
 import { useState } from 'react';
 import type { DapVariable } from '@/lib/dapGrid';
 import type { ArchiveGrid } from '@/lib/archiveGrid';
@@ -104,7 +105,7 @@ export function RemoteCatalog({
       </button>
       {image && (
         <figure>
-          <img
+          <ProductImage
             src={'data:image/png;base64,' + image.png}
             alt="UCAR ADDE 红外亮度子区"
             width={256}

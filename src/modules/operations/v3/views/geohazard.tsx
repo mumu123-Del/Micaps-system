@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -138,14 +139,14 @@ function GeohazardInner() {
     if (Array.isArray(alRes.alerts)) setAlerts(alRes.alerts);
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     const t = sp.get("tab");
     if (t === "spain" || t === "global" || t === "portfolio" || t === "report") setTab(t);
     loadAll();
     fetch("/api/operations/v3/live/earthquakes?period=week&minMag=2.5").then((r) => r.json()).then((d) => Array.isArray(d.quakes) && setQuakes(d.quakes)).catch(() => {});
     fetch("/api/operations/v3/live/events?limit=60").then((r) => r.json()).then((d) => Array.isArray(d.events) && setEvents(d.events)).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }), []);
 
   const generateReport = async (opts?: {
     query?: string;
@@ -188,13 +189,13 @@ function GeohazardInner() {
     }
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     const q = sp.get("q");
     if (q) {
       generateReport({ query: q, value: sp.get("value") ? Number(sp.get("value")) : undefined });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }), []);
 
   const deleteReport = async (id: number) => {
     await fetch(`/api/operations/v3/geohazard/report/${id}`, { method: "DELETE" });

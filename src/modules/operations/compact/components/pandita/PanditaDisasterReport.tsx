@@ -1,3 +1,4 @@
+import { afterCommit } from '@/lib/afterCommit';
 import React, { useEffect, useState } from 'react';
 import { LeafletMap, type MapCircleItem } from '../common/LeafletMap';
 import { geocodeSearch, distanceToCoast, fetchEarthquakesAdaptive } from '../../data/geo';
@@ -80,10 +81,10 @@ export const PanditaDisasterReport: React.FC<{ initialAddress?: string }> = ({ i
     }
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (initialAddress) generate(initialAddress);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialAddress]);
+  }), [initialAddress]);
 
   const exportHtml = () => {
     if (!rep) return;

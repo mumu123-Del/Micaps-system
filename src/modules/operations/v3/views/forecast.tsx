@@ -1,4 +1,5 @@
 "use client";
+import { afterCommit } from '@/lib/afterCommit';
 import { BusinessText } from '@/modules/operations/BusinessText';
 
 
@@ -51,9 +52,9 @@ export default function ForecastPage() {
     }
   };
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     loadLatest();
-  }, []);
+  }), []);
 
   const visibleRegions = useMemo(
     () => (group === "all" ? REGIONS : REGIONS.filter((r) => r.group === group)),

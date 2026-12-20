@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -189,9 +190,9 @@ export const WindySite: React.FC = () => {
     try { localStorage.setItem('windy-favs', JSON.stringify(favorites)); } catch {}
   }, [favorites]);
 
-  hourRef.current = hourIdx;
-  fieldRef.current = field;
-  layerRef.current = layer;
+  useLayoutEffect(() => { hourRef.current = hourIdx; });
+  useLayoutEffect(() => { fieldRef.current = field; });
+  useLayoutEffect(() => { layerRef.current = layer; });
 
   const formatTick = (h: number) => {
     const d = new Date(baseDate.getTime() + h * 3600000);

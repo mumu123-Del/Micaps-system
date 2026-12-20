@@ -1,4 +1,6 @@
 
+import { afterCommit } from '@/lib/afterCommit';
+import { ProductImage } from '@/components/ProductImage';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useEffect, useState } from 'react';
 import {
@@ -42,7 +44,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
   const [syncText, setSyncText] = useState('正在加载最新一期…');
   const [imgFailed, setImgFailed] = useState(false);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     let active = true;
     setSyncText('正在同步最新一期峰值数据…');
     fetchSummary(run, cfg.regionId).then((s) => {
@@ -55,7 +57,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
       }
     });
     return () => { active = false; };
-  }, [run, cfg.regionId]);
+  }), [run, cfg.regionId]);
 
   const layerObj = STORM_LAYERS.find((l) => l.id === layer) || STORM_LAYERS[0];
   const mapSrc = imgUrl(run, layer, cfg.regionId, day, theme);
@@ -127,7 +129,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
               onClick={() => !imgFailed && onOpenViewer(mapSrc, titleStr, `有效时段 ${validStr} · 起报 ${formatRunLabel(run)}`)}
             >
               {!imgFailed ? (
-                <img
+                <ProductImage
                   src={mapSrc}
                   alt={titleStr}
                   loading="lazy"
@@ -203,7 +205,7 @@ export const StormRegionSection: React.FC<Props> = ({ cfg, run, theme, onOpenVie
                 className={`sc-thumb ${day === d ? 'on' : ''}`}
                 onClick={() => { setDay(d); setLayer('categorical'); setImgFailed(false); }}
               >
-                <img src={u} alt={`${cfg.nameCn} 第${d}天`} loading="lazy" />
+                <ProductImage src={u} alt={`${cfg.nameCn} 第${d}天`} loading="lazy" />
                 <span>D{d} · {dt.getUTCMonth() + 1}/{dt.getUTCDate()}</span>
               </button>
             );

@@ -1,4 +1,5 @@
 
+import { useLayoutEffect } from 'react';
 import { BusinessText } from '@/modules/operations/BusinessText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
@@ -238,7 +239,7 @@ export const UnifiedMapCockpit: React.FC<Props> = ({
   // Measure tool
   const [measureOn, setMeasureOn] = useState(false);
   const [measurePts, setMeasurePts] = useState<Array<[number, number]>>([]);
-  measureModeRef.current = measureOn;
+  useLayoutEffect(() => { measureModeRef.current = measureOn; });
 
   // Floating drawer toggle
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -280,14 +281,14 @@ export const UnifiedMapCockpit: React.FC<Props> = ({
     [favorites, selectedLoc]
   );
 
-  hourRef.current = hourIdx;
-  fieldRef.current = field;
-  layerRef.current = layer;
+  useLayoutEffect(() => { hourRef.current = hourIdx; });
+  useLayoutEffect(() => { fieldRef.current = field; });
+  useLayoutEffect(() => { layerRef.current = layer; });
 
   const weekdayCn = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][selectedDateObj.getUTCDay()];
   const dayOffsetLabel = Math.floor(totalHour / 24) === 0 ? '今天' : `+${Math.floor(totalHour / 24)}天`;
   const selectLocRef = useRef(onSelectLoc);
-  selectLocRef.current = onSelectLoc;
+  useLayoutEffect(() => { selectLocRef.current = onSelectLoc; });
 
   // Map init
   useEffect(() => {

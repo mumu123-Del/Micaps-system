@@ -1,5 +1,7 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { afterCommit } from '@/lib/afterCommit';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import {
@@ -123,6 +125,7 @@ const WeatherMap = dynamic(() => import('./WeatherMap'), {
 });
 
 export default function MicapsWorkstation({ webMode = false }: { webMode?: boolean }) {
+  const router = useRouter();
   const primaryMapRef = useRef<WeatherMapHandle | null>(null);
 
   // Core synced DB collections
@@ -170,6 +173,7 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
   const [shadedField, setShadedField] = useState<ShadedField>('temp');
   const [baseWeather, setBaseWeather] = useState<BaseWeatherOptions>({field:'none',step:'0.25',radar:'rainviewer',site:'TLX'});
   const [weatherCenter, setWeatherCenter] = useState({lat:33.8,lon:111.5});
+  const [layers, setLayers] = useState<LayerStateMap>(() => createDefaultLayerState());
   const changeBaseWeather = useCallback((next: BaseWeatherOptions) => {
     setBaseWeather(next);
     setLayers(previous => {
@@ -186,7 +190,6 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
     setIsDirty(true);
   }, []);
   const [basemap, setBasemap] = useState<BasemapType>('dark');
-  const [layers, setLayers] = useState<LayerStateMap>(() => createDefaultLayerState());
   useEffect(() => {
     const timer=window.setTimeout(()=>{
       const base=new URL(window.location.href).searchParams.get('base');
@@ -470,8 +473,10 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
   const compareEcOn = Boolean(layers['nwp-ecmwf-compare']?.visible);
   const compareGrOn = Boolean(layers['nwp-grapes-compare']?.visible);
   const overlayWindOn = Boolean(layers['overlay-wind-level']?.visible);
+  const rainProbability = shadedField === 'ens_prob_rain';
+  const hasMultiModelStation = Boolean(multiModelStationId);
   const isEnsActive = isEnsembleField(shadedField);
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     if (dataMode !== 'live') {
       ++syncSequence.current;
       setSyncStatus('demo');
@@ -481,7 +486,7 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
     }
     void syncLiveWeather({ force: false, silent: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
+  }), [
     dataMode,
     gridRegion,
     model,
@@ -491,11 +496,11 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
     overlayWindOn,
     styleConfig.overlayWindLevel,
     isEnsActive,
-    shadedField === 'ens_prob_rain',
+    rainProbability,
     viewLayout,
     rightModel,
     rightLevel,
-    Boolean(multiModelStationId),
+    hasMultiModelStation,
   ]);
 
   // RainViewer 13-frame radar playback timer
@@ -513,10 +518,10 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
 
   useLivePoll(signal => syncLiveWeather({ silent: true, signal }), autoRefreshSec * 1000, dataMode === 'live', false);
 
-  useEffect(() => {
+  useEffect(() => afterCommit(() => {
     setNextRefreshAt(dataMode === 'live' && autoRefreshSec > 0 ? Date.now() + autoRefreshSec * 1000 : null);
     setCountdownSec(dataMode === 'live' && autoRefreshSec > 0 ? autoRefreshSec : null);
-  }, [dataMode, autoRefreshSec]);
+  }), [dataMode, autoRefreshSec]);
 
   useEffect(() => {
     if (dataMode !== 'live' || !nextRefreshAt || autoRefreshSec <= 0) return;
@@ -1449,7 +1454,7 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
           handleFocusTyphoon();
           break;
         case 'open-account':
-          if (webMode) window.location.assign('/account');
+          if (webMode) router.push('/account');
           break;
         case 'open-help':
           setHelpOpen(true);
@@ -1457,6 +1462,7 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
       }
     },
     [
+      router, baseWeather, changeBaseWeather, editField, handleManualRefresh, handleOpenMultiModelDefault, handleOpenTimeHeightDefault,
       analysisTitle,
       annotations,
       baseDate,
@@ -2369,7 +2375,7 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
       {warningModalOpen && (
         <WarningModal
           selectedStation={selectedStation}
-          mapCenter={primaryMapRef.current?.getView()}
+          mapCenter={weatherCenter}
           onCreate={handleCreateWarning}
           onClose={() => setWarningModalOpen(false)}
         />
