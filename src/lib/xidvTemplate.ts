@@ -1,11 +1,63 @@
 // Parse references without instantiating Java objects.
-export function readWorkspace(text: string) {
+function parseDocument(text: string) {
   if (text.length > 4194304 || /<!DOCTYPE|<!ENTITY/i.test(text)) throw Error('模板过大或包含外部声明');
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   if (doc.querySelector('parsererror')) throw Error('XML 格式错误');
+  return doc;
+}
+// Independent of data decoding: a native control can omit its parameter and surface value.
+export function visibilityEditor(text: string) {
+  const doc = parseDocument(text);
+  const controls = Array.from(
+    doc.querySelectorAll('object[class="ucar.unidata.idv.control.ThreeDSurfaceControl"]'),
+  );
+  if (!controls.length || controls.length > 64) throw Error('需要 1–64 个等值面');
+  const layers = controls.map((el, i) => {
+    const props = el.querySelectorAll(':scope > property[name="DisplayVisibility"]');
+    const node = props[0]?.firstElementChild;
+    if (
+      props.length > 1 ||
+      (props.length &&
+        (!node ||
+          node.tagName !== 'boolean' ||
+          props[0].children.length !== 1 ||
+          node.attributes.length ||
+          node.children.length ||
+          !['true', 'false'].includes(node.textContent?.trim() ?? '')))
+    )
+      throw Error('可见性属性有歧义');
+    const name =
+      el.querySelector(':scope > property[name="ParamName"] > string')?.textContent ||
+      el.querySelector(':scope > property[name="UniqueId"] > string')?.textContent ||
+      '未命名';
+    return { name: `${i + 1} · ${name}`, visible: node?.textContent?.trim() !== 'false', node, el };
+  });
+  return {
+    layers: layers.map(({ name, visible }) => ({ name, visible })),
+    exportXml(flags: boolean[]) {
+      if (flags.length !== layers.length) throw Error();
+      const copy = doc.cloneNode(true) as Document;
+      const targets = copy.querySelectorAll('object[class="ucar.unidata.idv.control.ThreeDSurfaceControl"]');
+      layers.forEach(({ visible }, i) => {
+        if (flags[i] === visible) return;
+        let prop = targets[i].querySelector(':scope > property[name="DisplayVisibility"]');
+        if (!prop) {
+          prop = copy.createElement('property');
+          prop.setAttribute('name', 'DisplayVisibility');
+          prop.append(copy.createElement('boolean'));
+          targets[i].append(prop);
+        }
+        prop.firstElementChild!.textContent = String(flags[i]);
+      });
+      return new XMLSerializer().serializeToString(copy);
+    },
+  };
+}
+export function readWorkspace(text: string) {
+  const doc = parseDocument(text);
   function single(selector: string) {
     const a = doc.querySelectorAll(selector);
-    if (a.length !== 1) throw Error('仅支持单视图、单等值面及一个格点源的模板');
+    if (a.length !== 1) throw Error('需要唯一的明文视图矩阵');
     return a[0];
   }
   const sources = Array.from(
@@ -113,6 +165,7 @@ export function readWorkspace(text: string) {
     };
   }
   return {
+    xml: () => new XMLSerializer().serializeToString(doc),
     layers: layers.map(readLayer),
     select(index: number) {
       if (!layers[index]) throw Error();

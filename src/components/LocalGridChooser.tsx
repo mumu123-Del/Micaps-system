@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { VolumeView, initialView, sceneSchema, type Scene } from './VolumeView';
 import { RemoteCatalog } from './RemoteCatalog';
-import { type readTemplate, readWorkspace } from '@/lib/xidvTemplate';
+import { visibilityEditor, type readTemplate, readWorkspace } from '@/lib/xidvTemplate';
 import { products, leads } from '@/lib/ucarProducts';
 import type { ArchiveGrid } from '@/lib/archiveGrid';
 type Catalog = {
@@ -32,6 +32,8 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
     [runs, setRuns] = useState<string[]>([]);
   const sequence = useRef(0);
   const variable = catalog?.variables.find((v) => v.id === field);
+  const [editor, setEditor] = useState<ReturnType<typeof visibilityEditor> | null>(null),
+    [flags, setFlags] = useState<boolean[]>([]);
   const [workspace, setWorkspace] = useState<ReturnType<typeof readWorkspace> | null>(null);
   const [template, setTemplate] = useState<ReturnType<typeof readTemplate> | null>(null);
   const [scene, setScene] = useState<Scene | null>(null);
@@ -229,7 +231,7 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
         为准。
       </p>
       <details>
-        <summary>XIDV 单等值面模板（实验）</summary>
+        <summary>XIDV 单等值面模板 / 多图层工作空间（实验）</summary>
         <p>
           仅导入可信模板。多源等值面按引用逐层打开，导出时累计更新阈值和共享视角。按模板 GFS 起报读取 +0h
           全球抽样，不恢复时间选择、缩放或其他图层。导出保留原模板其余内容。
@@ -246,9 +248,14 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
             setBusy(true);
             setError('');
             try {
-              if (f.size > 4194304) throw Error('模板超过 4 MiB');
               setWorkspace(null);
-              const ws = readWorkspace(await f.text());
+              setEditor(null);
+              if (f.size > 4194304) throw Error('模板超过 4 MiB');
+              const text = await f.text(),
+                edit = visibilityEditor(text);
+              setEditor(edit);
+              setFlags(edit.layers.map((l) => l.visible));
+              const ws = readWorkspace(text);
               setWorkspace(ws);
               if (ws.layers.length === 1) await openLayer(ws.select(0));
             } catch (e) {
@@ -258,6 +265,35 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
             }
           }}
         />
+        {editor && (
+          <fieldset disabled={busy}>
+            <legend>原生等值面可见性（不影响单层预览）</legend>
+            {editor.layers.map((l, i) => (
+              <label key={i}>
+                <input
+                  type="checkbox"
+                  checked={flags[i]}
+                  onChange={() => setFlags(flags.map((v, j) => (j === i ? !v : v)))}
+                />
+                {l.name}
+              </label>
+            ))}
+            <button
+              onClick={() => {
+                const xml = workspace
+                  ? visibilityEditor(workspace.xml()).exportXml(flags)
+                  : editor.exportXml(flags);
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
+                a.download = 'micaps-layers.xidv';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+              }}
+            >
+              导出含可见性的工作空间副本
+            </button>
+          </fieldset>
+        )}
         {workspace?.layers.map((t, i) => (
           <button key={i} disabled={busy} onClick={() => void openLayer(workspace.select(i))}>
             图层 {i + 1} · {t.sourceId} · {t.run} · {t.variable}
@@ -267,7 +303,12 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
       {scene && (
         <VolumeView
           scene={scene}
-          template={template}
+          template={
+            template && {
+              ...template,
+              exportXml: (a, t, v) => visibilityEditor(template.exportXml(a, t, v)).exportXml(flags),
+            }
+          }
           close={() => {
             setScene(null);
             setTemplate(null);
