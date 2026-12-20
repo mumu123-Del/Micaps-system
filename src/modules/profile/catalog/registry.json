@@ -1,0 +1,4159 @@
+{
+  "library_meta": {
+    "name": "MICAPS Profile Sources",
+    "created": "2026-12-20",
+    "updated": "2026-12-20",
+    "version": 1
+  },
+  "entries": [
+    {
+      "category": "dataset",
+      "title": "NOAA NCEI IGRA 2.2 Y2D",
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-y2d/",
+      "fields": {
+        "stations": {
+          "AEM00041217": {
+            "name": "ABU DHABI INTERNATIONAL AIRPOR",
+            "lat": 24.4333,
+            "lon": 54.65
+          },
+          "AGM00060390": {
+            "name": "DAR-EL-BEIDA",
+            "lat": 36.6899,
+            "lon": 3.2166
+          },
+          "AGM00060680": {
+            "name": "TAMANRASSET",
+            "lat": 22.8253,
+            "lon": 5.4525
+          },
+          "AOM00066160": {
+            "name": "LUANDA",
+            "lat": -8.8481,
+            "lon": 13.2353
+          },
+          "AQM00091765": {
+            "name": "PAGO PAGO/INT.AIRP. AMERICAN S",
+            "lat": -14.3383,
+            "lon": -170.7191
+          },
+          "ARM00087155": {
+            "name": "RESISTENCIA AERO",
+            "lat": -27.4389,
+            "lon": -59.046
+          },
+          "ARM00087344": {
+            "name": "CORDOBA AERO",
+            "lat": -31.2966,
+            "lon": -64.2119
+          },
+          "ARM00087418": {
+            "name": "MENDOZA AERO",
+            "lat": -32.8438,
+            "lon": -68.7963
+          },
+          "ARM00087585": {
+            "name": "BUENOS AIRES OBSERVATORIO",
+            "lat": -34.5902,
+            "lon": -58.484
+          },
+          "ARM00087623": {
+            "name": "SANTA ROSA AERO",
+            "lat": -36.5931,
+            "lon": -64.2799
+          },
+          "ARM00087715": {
+            "name": "NEUQUEN AERO",
+            "lat": -38.952,
+            "lon": -68.1367
+          },
+          "ARM00087860": {
+            "name": "COMODORO RIVADAVIA AERO",
+            "lat": -45.7923,
+            "lon": -67.4619
+          },
+          "ASM00094155": {
+            "name": "EAST ARNHEM",
+            "lat": -12.3845,
+            "lon": 136.7959
+          },
+          "ASM00094170": {
+            "name": "WEIPA AERO",
+            "lat": -12.6778,
+            "lon": 141.9208
+          },
+          "ASM00094203": {
+            "name": "BROOME AIRPORT",
+            "lat": -17.9475,
+            "lon": 122.2353
+          },
+          "ASM00094299": {
+            "name": "WILLIS ISLAND",
+            "lat": -16.2833,
+            "lon": 149.965
+          },
+          "ASM00094302": {
+            "name": "LEARMONTH AIRPORT",
+            "lat": -22.2405,
+            "lon": 114.0967
+          },
+          "ASM00094312": {
+            "name": "PORT HEDLAND AIRPORT",
+            "lat": -20.3725,
+            "lon": 118.6317
+          },
+          "ASM00094326": {
+            "name": "ALICE SPRINGS AIRPORT",
+            "lat": -23.795,
+            "lon": 133.8889
+          },
+          "ASM00094332": {
+            "name": "MOUNT ISA AERO",
+            "lat": -20.6778,
+            "lon": 139.4875
+          },
+          "ASM00094403": {
+            "name": "GERALDTON AIRPORT",
+            "lat": -28.8044,
+            "lon": 114.6989
+          },
+          "ASM00094430": {
+            "name": "MEEKATHARRA AIRPORT",
+            "lat": -26.6136,
+            "lon": 118.5372
+          },
+          "ASM00094461": {
+            "name": "GILES METEOROLOGICAL OFFICE",
+            "lat": -25.0342,
+            "lon": 128.3011
+          },
+          "ASM00094510": {
+            "name": "CHARLEVILLE AERO",
+            "lat": -26.4139,
+            "lon": 146.2558
+          },
+          "ASM00094578": {
+            "name": "BRISBANE AERO",
+            "lat": -27.3917,
+            "lon": 153.1292
+          },
+          "ASM00094610": {
+            "name": "PERTH AIRPORT",
+            "lat": -31.9275,
+            "lon": 115.9764
+          },
+          "ASM00094637": {
+            "name": "KALGOORLIE-BOULDER AIRPORT",
+            "lat": -30.7847,
+            "lon": 121.4533
+          },
+          "ASM00094638": {
+            "name": "ESPERANCE",
+            "lat": -33.83,
+            "lon": 121.8925
+          },
+          "ASM00094653": {
+            "name": "CEDUNA AMO",
+            "lat": -32.1297,
+            "lon": 133.6975
+          },
+          "ASM00094659": {
+            "name": "WOOMERA AERODROME",
+            "lat": -31.1558,
+            "lon": 136.8053
+          },
+          "ASM00094672": {
+            "name": "ADELAIDE AIRPORT",
+            "lat": -34.9525,
+            "lon": 138.5203
+          },
+          "ASM00094711": {
+            "name": "COBAR MO",
+            "lat": -31.4839,
+            "lon": 145.8294
+          },
+          "ASM00094750": {
+            "name": "NOWRA RAN AIR STATION AWS",
+            "lat": -34.9469,
+            "lon": 150.5353
+          },
+          "ASM00094767": {
+            "name": "SYDNEY AIRPORT AMO",
+            "lat": -33.9464,
+            "lon": 151.173
+          },
+          "ASM00094802": {
+            "name": "ALBANY AIRPORT",
+            "lat": -34.9414,
+            "lon": 117.8022
+          },
+          "ASM00094821": {
+            "name": "MOUNT GAMBIER AERO",
+            "lat": -37.7472,
+            "lon": 140.7739
+          },
+          "ASM00094865": {
+            "name": "LAVERTON RAAF",
+            "lat": -37.8564,
+            "lon": 144.7567
+          },
+          "ASM00094910": {
+            "name": "WAGGA WAGGA AMO",
+            "lat": -35.1583,
+            "lon": 147.4572
+          },
+          "ASM00094995": {
+            "name": "LORD HOWE ISLAND AERO",
+            "lat": -31.5422,
+            "lon": 159.0786
+          },
+          "ASM00094998": {
+            "name": "MACQUARIE ISLAND",
+            "lat": -54.4994,
+            "lon": 158.9369
+          },
+          "ASM00095527": {
+            "name": "MOREE AERO",
+            "lat": -29.4897,
+            "lon": 149.8472
+          },
+          "ATM00094001": {
+            "name": "YEPPOON (BARMARYEE)",
+            "lat": -23.127,
+            "lon": 150.701
+          },
+          "ATM00094005": {
+            "name": "CLIFTON BEACH",
+            "lat": -42.9677,
+            "lon": 147.5342
+          },
+          "ATM00094113": {
+            "name": "SHOAL BAY",
+            "lat": -12.385,
+            "lon": 130.9749
+          },
+          "ATM00094775": {
+            "name": "TOCAL AWS",
+            "lat": -32.6297,
+            "lon": 151.5919
+          },
+          "ATM00095282": {
+            "name": "WOODSTOCK",
+            "lat": -19.6337,
+            "lon": 146.8578
+          },
+          "AUM00011010": {
+            "name": "LINZ/HOERSCHING-FLUGHAFEN",
+            "lat": 48.2353,
+            "lon": 14.1881
+          },
+          "AUM00011035": {
+            "name": "WIEN/HOHE WARTE (11035-0)",
+            "lat": 48.2486,
+            "lon": 16.3564
+          },
+          "AUM00011120": {
+            "name": "INNSBRUCK-FLUGHAFEN",
+            "lat": 47.2603,
+            "lon": 11.3439
+          },
+          "AUM00011240": {
+            "name": "GRAZ-THALERHOF-FLUGHAFEN",
+            "lat": 46.9806,
+            "lon": 15.44
+          },
+          "AYM00089002": {
+            "name": "GEORG VON NEUMAYER",
+            "lat": -70.6667,
+            "lon": -8.25
+          },
+          "AYM00089022": {
+            "name": "HALLEY",
+            "lat": -75.445,
+            "lon": -26.2181
+          },
+          "AYM00089055": {
+            "name": "BASE MARAMBIO",
+            "lat": -64.2414,
+            "lon": -56.625
+          },
+          "AYM00089062": {
+            "name": "ROTHERA",
+            "lat": -67.5703,
+            "lon": -68.1236
+          },
+          "AYM00089504": {
+            "name": "TROLL",
+            "lat": -72.0167,
+            "lon": 2.5333
+          },
+          "AYM00089512": {
+            "name": "NOVOLAZAREVSKAJA",
+            "lat": -70.7678,
+            "lon": 11.8317
+          },
+          "AYM00089532": {
+            "name": "SYOWA",
+            "lat": -69.0053,
+            "lon": 39.5811
+          },
+          "AYM00089564": {
+            "name": "MAWSON",
+            "lat": -67.6017,
+            "lon": 62.8753
+          },
+          "AYM00089571": {
+            "name": "DAVIS",
+            "lat": -68.5744,
+            "lon": 77.9672
+          },
+          "AYM00089592": {
+            "name": "MIRNYJ (89592-0)",
+            "lat": -66.5519,
+            "lon": 93.0147
+          },
+          "AYM00089611": {
+            "name": "CASEY",
+            "lat": -66.2825,
+            "lon": 110.523
+          },
+          "AYM00089625": {
+            "name": "CONCORDIA",
+            "lat": -75.1017,
+            "lon": 123.4119
+          },
+          "AYM00089642": {
+            "name": "DUMONT D'URVILLE",
+            "lat": -66.663,
+            "lon": 140.0011
+          },
+          "AYM00089662": {
+            "name": "MARIO ZUCHELLI STATION",
+            "lat": -74.6958,
+            "lon": 164.0922
+          },
+          "AYM00089664": {
+            "name": "MCMURDO",
+            "lat": -77.85,
+            "lon": 166.6667
+          },
+          "AYM00089859": {
+            "name": "JANG BOGO",
+            "lat": -74.6222,
+            "lon": 164.228
+          },
+          "BBM00078954": {
+            "name": "GRANTLEY ADAMS",
+            "lat": 13.0716,
+            "lon": -59.4922
+          },
+          "BDM00078016": {
+            "name": "L F WADE INTERNATIONAL AIRPORT",
+            "lat": 32.3669,
+            "lon": -64.6772
+          },
+          "BEM00006447": {
+            "name": "UCCLE",
+            "lat": 50.7969,
+            "lon": 4.3581
+          },
+          "BEM00006458": {
+            "name": "BEAUVECHAIN",
+            "lat": 50.7456,
+            "lon": 4.7633
+          },
+          "BGM00041859": {
+            "name": "RANGPUR",
+            "lat": 25.7333,
+            "lon": 89.2333
+          },
+          "BGM00041883": {
+            "name": "BOGRA",
+            "lat": 24.85,
+            "lon": 89.3667
+          },
+          "BGM00041891": {
+            "name": "SYLHET",
+            "lat": 24.9,
+            "lon": 91.8833
+          },
+          "BGM00041907": {
+            "name": "ISHWARDI",
+            "lat": 24.1333,
+            "lon": 89.05
+          },
+          "BGM00041923": {
+            "name": "DHAKA",
+            "lat": 23.7667,
+            "lon": 90.3833
+          },
+          "BGM00041936": {
+            "name": "JESSORE",
+            "lat": 23.1833,
+            "lon": 89.1667
+          },
+          "BGM00041943": {
+            "name": "FENI (41943-0)",
+            "lat": 23.0333,
+            "lon": 91.4167
+          },
+          "BGM00041950": {
+            "name": "BARISAL",
+            "lat": 22.75,
+            "lon": 90.3667
+          },
+          "BGM00041977": {
+            "name": "CHITTAGONG (AMBAGAN)",
+            "lat": 22.35,
+            "lon": 91.8167
+          },
+          "BGM00041992": {
+            "name": "COX'S BAZAR",
+            "lat": 21.4333,
+            "lon": 91.9333
+          },
+          "BHM00078583": {
+            "name": "BELIZE/PHILLIP GOLDSTON INTL.",
+            "lat": 17.5349,
+            "lon": -88.3129
+          },
+          "BNM00065344": {
+            "name": "COTONOU",
+            "lat": 6.35,
+            "lon": 2.3833
+          },
+          "BOM00033008": {
+            "name": "BREST (33008-0)",
+            "lat": 52.1167,
+            "lon": 23.6858
+          },
+          "BRM00082022": {
+            "name": "BOA VISTA (AERO)",
+            "lat": 2.849,
+            "lon": -60.6943
+          },
+          "BRM00082026": {
+            "name": "TIRIOS (AERO)",
+            "lat": 2.22,
+            "lon": -55.93
+          },
+          "BRM00082099": {
+            "name": "MACAPA (AERO)",
+            "lat": 0.05,
+            "lon": -51.0667
+          },
+          "BRM00082107": {
+            "name": "SAO GABRIEL DA CACHOEIRA",
+            "lat": -0.1167,
+            "lon": -66.9667
+          },
+          "BRM00082193": {
+            "name": "BELEM (AERO)",
+            "lat": -1.3833,
+            "lon": -48.4833
+          },
+          "BRM00082244": {
+            "name": "SANTAREM (AERO)",
+            "lat": -2.4333,
+            "lon": -54.7167
+          },
+          "BRM00082332": {
+            "name": "MANAUS (AERO)",
+            "lat": -3.15,
+            "lon": -59.9833
+          },
+          "BRM00082400": {
+            "name": "FERNANDO DE NORONHA (AERO)",
+            "lat": -3.85,
+            "lon": -32.4167
+          },
+          "BRM00082411": {
+            "name": "TABATINGA (AERO)",
+            "lat": -4.25,
+            "lon": -69.93
+          },
+          "BRM00082532": {
+            "name": "MANICORE (AERO)",
+            "lat": -5.8167,
+            "lon": -61.2833
+          },
+          "BRM00082599": {
+            "name": "NATAL (AERO)",
+            "lat": -5.9167,
+            "lon": -35.25
+          },
+          "BRM00082705": {
+            "name": "CRUZEIRO DO SUL (AERO)",
+            "lat": -7.5833,
+            "lon": -72.7667
+          },
+          "BRM00082824": {
+            "name": "PORTO VELHO (AERO)",
+            "lat": -8.7667,
+            "lon": -63.9167
+          },
+          "BRM00082917": {
+            "name": "RIO BRANCO (AERO)",
+            "lat": -9.87,
+            "lon": -67.9
+          },
+          "BRM00082965": {
+            "name": "ALTA FLORESTA (AERO)",
+            "lat": -9.8667,
+            "lon": -56.1
+          },
+          "BRM00083208": {
+            "name": "VILHENA (AERO)",
+            "lat": -12.7,
+            "lon": -60.1
+          },
+          "BRM00083378": {
+            "name": "BRASILIA (AERO)",
+            "lat": -15.8729,
+            "lon": -47.9241
+          },
+          "BRM00083525": {
+            "name": "UBERLANDIA (AERO)",
+            "lat": -18.8833,
+            "lon": -48.2167
+          },
+          "BRM00083566": {
+            "name": "CONFINS (AERO)",
+            "lat": -19.6167,
+            "lon": -43.9667
+          },
+          "BRM00083612": {
+            "name": "CAMPO GRANDE (AERO)",
+            "lat": -20.4667,
+            "lon": -54.6667
+          },
+          "BRM00083649": {
+            "name": "VITORIA (AERO)",
+            "lat": -20.2667,
+            "lon": -40.2833
+          },
+          "BRM00083746": {
+            "name": "GALEAO (AERO)",
+            "lat": -22.8167,
+            "lon": -43.25
+          },
+          "BRM00083768": {
+            "name": "LONDRINA (AERO)",
+            "lat": -23.3333,
+            "lon": -51.1333
+          },
+          "BRM00083779": {
+            "name": "MARTE (AERO)",
+            "lat": -23.5,
+            "lon": -46.6333
+          },
+          "BRM00083827": {
+            "name": "FOZ DO IGUACU (AERO)",
+            "lat": -25.6003,
+            "lon": -54.485
+          },
+          "BRM00083840": {
+            "name": "CURITIBA (AERO)",
+            "lat": -25.5167,
+            "lon": -49.1667
+          },
+          "BRM00083899": {
+            "name": "FLORIANOPOLIS (AERO)",
+            "lat": -27.6667,
+            "lon": -48.55
+          },
+          "BRM00083928": {
+            "name": "URUGUAIANA (AERO)",
+            "lat": -29.7833,
+            "lon": -57.0333
+          },
+          "BRM00083937": {
+            "name": "SANTA MARIA (AERO)",
+            "lat": -29.7167,
+            "lon": -53.7
+          },
+          "BUM00015614": {
+            "name": "SOFIA (OBSERV.)",
+            "lat": 42.65,
+            "lon": 23.3833
+          },
+          "BXM00096315": {
+            "name": "BRUNEI AIRPORT",
+            "lat": 4.9333,
+            "lon": 114.9333
+          },
+          "BXM00096323": {
+            "name": "KUALA BELAIT",
+            "lat": 4.583,
+            "lon": 114.2
+          },
+          "CAM00071043": {
+            "name": "NORMAN WELLS A; NWT",
+            "lat": 65.2825,
+            "lon": -126.8002
+          },
+          "CAM00071081": {
+            "name": "HALL BEACH UA; NU",
+            "lat": 68.7667,
+            "lon": -81.2167
+          },
+          "CAM00071082": {
+            "name": "ALERT UA; NU",
+            "lat": 82.5,
+            "lon": -62.3333
+          },
+          "CAM00071109": {
+            "name": "PORT HARDY A; BC",
+            "lat": 50.6806,
+            "lon": -127.3666
+          },
+          "CAM00071119": {
+            "name": "STONY PLAIN UA; ALTA",
+            "lat": 53.5475,
+            "lon": -114.1083
+          },
+          "CAM00071603": {
+            "name": "YARMOUTH A; NS",
+            "lat": 43.8308,
+            "lon": -66.0886
+          },
+          "CAM00071701": {
+            "name": "GAGETOWN AWOS A; NB",
+            "lat": 45.8389,
+            "lon": -66.4497
+          },
+          "CAM00071722": {
+            "name": "MANIWAKI UA; QUE",
+            "lat": 46.1417,
+            "lon": -76.0811
+          },
+          "CAM00071802": {
+            "name": "ST JOHN'S WEST UA; NFLD",
+            "lat": 47.5167,
+            "lon": -52.7833
+          },
+          "CAM00071811": {
+            "name": "SEPT-ILES UA; QUE",
+            "lat": 50.2167,
+            "lon": -66.25
+          },
+          "CAM00071815": {
+            "name": "STEPHENVILLE A; NFLD",
+            "lat": 48.5333,
+            "lon": -58.55
+          },
+          "CAM00071816": {
+            "name": "GOOSE A; NFLD",
+            "lat": 53.3167,
+            "lon": -60.4167
+          },
+          "CAM00071843": {
+            "name": "WINNIPEG UA; MAN",
+            "lat": 49.8,
+            "lon": -97.1333
+          },
+          "CAM00071845": {
+            "name": "PICKLE LAKE A; ONT",
+            "lat": 51.4464,
+            "lon": -90.2142
+          },
+          "CAM00071867": {
+            "name": "THE PAS A; MAN",
+            "lat": 53.9667,
+            "lon": -101.1
+          },
+          "CAM00071906": {
+            "name": "KUUJJUAQ A; QUE",
+            "lat": 58.1,
+            "lon": -68.4167
+          },
+          "CAM00071907": {
+            "name": "INUKJUAK A; QUE",
+            "lat": 58.4673,
+            "lon": -78.0787
+          },
+          "CAM00071908": {
+            "name": "PRINCE GEORGE UA; BC",
+            "lat": 53.9,
+            "lon": -122.79
+          },
+          "CAM00071909": {
+            "name": "IQALUIT A; NU",
+            "lat": 63.75,
+            "lon": -68.55
+          },
+          "CAM00071913": {
+            "name": "CHURCHILL A UA; MAN",
+            "lat": 58.7333,
+            "lon": -94.0667
+          },
+          "CAM00071917": {
+            "name": "EUREKA A; NU",
+            "lat": 79.9944,
+            "lon": -85.8119
+          },
+          "CAM00071924": {
+            "name": "RESOLUTE CARS; NU",
+            "lat": 74.7169,
+            "lon": -94.9694
+          },
+          "CAM00071925": {
+            "name": "CAMBRIDGE BAY A; NU",
+            "lat": 69.1081,
+            "lon": -105.1383
+          },
+          "CAM00071926": {
+            "name": "BAKER LAKE A; NU",
+            "lat": 64.2989,
+            "lon": -96.0778
+          },
+          "CAM00071934": {
+            "name": "FORT SMITH A; NWT",
+            "lat": 60.0203,
+            "lon": -111.9619
+          },
+          "CAM00071945": {
+            "name": "FORT NELSON A; BC",
+            "lat": 58.8364,
+            "lon": -122.5972
+          },
+          "CAM00071957": {
+            "name": "INUVIK AWOS A; NWT",
+            "lat": 68.3,
+            "lon": -133.4833
+          },
+          "CAM00071964": {
+            "name": "WHITEHORSE A; YT",
+            "lat": 60.7094,
+            "lon": -135.0688
+          },
+          "CAM00073033": {
+            "name": "VERNON UA; BC",
+            "lat": 50.2393,
+            "lon": -119.2898
+          },
+          "CAM00073111": {
+            "name": "KAPUSKASING UA; ON",
+            "lat": 49.405,
+            "lon": -82.4428
+          },
+          "CDM00064700": {
+            "name": "NDJAMENA",
+            "lat": 12.08,
+            "lon": 15.02
+          },
+          "CEM00043466": {
+            "name": "COLOMBO",
+            "lat": 6.9,
+            "lon": 79.8667
+          },
+          "CFM00064400": {
+            "name": "POINTE-NOIRE",
+            "lat": -4.8045,
+            "lon": 11.8817
+          },
+          "CFM00064450": {
+            "name": "BRAZZAVILLE-PILOT",
+            "lat": -4.2636,
+            "lon": 15.2429
+          },
+          "CHM00050527": {
+            "name": "HAILAR (50527-0)",
+            "lat": 49.25,
+            "lon": 119.7
+          },
+          "CHM00050557": {
+            "name": "NENJIANG",
+            "lat": 49.1667,
+            "lon": 125.2333
+          },
+          "CHM00050774": {
+            "name": "YICHUN (50774-0)",
+            "lat": 47.7,
+            "lon": 128.8333
+          },
+          "CHM00050953": {
+            "name": "HARBIN (50953-0)",
+            "lat": 45.9333,
+            "lon": 126.5667
+          },
+          "CHM00051076": {
+            "name": "ALTAY",
+            "lat": 47.7333,
+            "lon": 88.0833
+          },
+          "CHM00051243": {
+            "name": "KARAMAY",
+            "lat": 45.6167,
+            "lon": 84.85
+          },
+          "CHM00051431": {
+            "name": "YINING",
+            "lat": 43.95,
+            "lon": 81.3333
+          },
+          "CHM00051463": {
+            "name": "WU LU MU QI (51463-0)",
+            "lat": 43.7433,
+            "lon": 87.7433
+          },
+          "CHM00051644": {
+            "name": "KUQA",
+            "lat": 41.7167,
+            "lon": 82.95
+          },
+          "CHM00051656": {
+            "name": "KORLA",
+            "lat": 41.7294,
+            "lon": 85.8186
+          },
+          "CHM00051709": {
+            "name": "KASHI",
+            "lat": 39.4833,
+            "lon": 75.75
+          },
+          "CHM00051777": {
+            "name": "RUOQIANG",
+            "lat": 39.0333,
+            "lon": 88.1667
+          },
+          "CHM00051828": {
+            "name": "HOTAN",
+            "lat": 37.1333,
+            "lon": 79.9333
+          },
+          "CHM00051839": {
+            "name": "MINFENG",
+            "lat": 37.0667,
+            "lon": 82.7167
+          },
+          "CHM00052203": {
+            "name": "HAMI",
+            "lat": 42.8167,
+            "lon": 93.5167
+          },
+          "CHM00052267": {
+            "name": "EJIN QI",
+            "lat": 41.95,
+            "lon": 101.0667
+          },
+          "CHM00052323": {
+            "name": "MAZONG SHAN",
+            "lat": 41.8,
+            "lon": 97.0333
+          },
+          "CHM00052418": {
+            "name": "DUNHUANG",
+            "lat": 40.15,
+            "lon": 94.6833
+          },
+          "CHM00052533": {
+            "name": "JIUQUAN",
+            "lat": 39.7667,
+            "lon": 98.4833
+          },
+          "CHM00052681": {
+            "name": "MINQIN",
+            "lat": 38.6333,
+            "lon": 103.0833
+          },
+          "CHM00052818": {
+            "name": "GOLMUD",
+            "lat": 36.4167,
+            "lon": 94.9
+          },
+          "CHM00052836": {
+            "name": "DOULAN",
+            "lat": 36.3,
+            "lon": 98.1
+          },
+          "CHM00052866": {
+            "name": "XINING (52866-0)",
+            "lat": 36.65,
+            "lon": 101.7167
+          },
+          "CHM00052983": {
+            "name": "YU ZHONG",
+            "lat": 35.8667,
+            "lon": 104.15
+          },
+          "CHM00053463": {
+            "name": "HOHHOT",
+            "lat": 40.85,
+            "lon": 111.5667
+          },
+          "CHM00053513": {
+            "name": "LINHE",
+            "lat": 40.7333,
+            "lon": 107.3667
+          },
+          "CHM00053543": {
+            "name": "DONGSHENG",
+            "lat": 39.8333,
+            "lon": 109.9833
+          },
+          "CHM00053614": {
+            "name": "YINCHUAN",
+            "lat": 38.4667,
+            "lon": 106.2
+          },
+          "CHM00053772": {
+            "name": "TAIYUAN (53772-0)",
+            "lat": 37.6167,
+            "lon": 112.5833
+          },
+          "CHM00053845": {
+            "name": "YAN AN",
+            "lat": 36.5667,
+            "lon": 109.45
+          },
+          "CHM00053915": {
+            "name": "PINGLIANG",
+            "lat": 35.5333,
+            "lon": 106.6667
+          },
+          "CHM00054102": {
+            "name": "XILIN HOT",
+            "lat": 43.95,
+            "lon": 116.1167
+          },
+          "CHM00054135": {
+            "name": "TONGLIAO",
+            "lat": 43.66,
+            "lon": 122.35
+          },
+          "CHM00054161": {
+            "name": "CHANGCHUN",
+            "lat": 43.9,
+            "lon": 125.2167
+          },
+          "CHM00054218": {
+            "name": "CHIFENG (54218-0)",
+            "lat": 42.3,
+            "lon": 118.8333
+          },
+          "CHM00054292": {
+            "name": "YANJI",
+            "lat": 42.8667,
+            "lon": 129.5
+          },
+          "CHM00054340": {
+            "name": "SHENYANG",
+            "lat": 41.543,
+            "lon": 123.61
+          },
+          "CHM00054374": {
+            "name": "LINJIANG",
+            "lat": 41.8,
+            "lon": 126.8833
+          },
+          "CHM00054511": {
+            "name": "BEIJING",
+            "lat": 39.9333,
+            "lon": 116.2833
+          },
+          "CHM00054662": {
+            "name": "DALIAN",
+            "lat": 38.9,
+            "lon": 121.6333
+          },
+          "CHM00054727": {
+            "name": "ZHANGQIU",
+            "lat": 36.65,
+            "lon": 117.5
+          },
+          "CHM00054857": {
+            "name": "QINGDAO",
+            "lat": 36.0667,
+            "lon": 120.3333
+          },
+          "CHM00055299": {
+            "name": "NAGQU",
+            "lat": 31.4833,
+            "lon": 92.0667
+          },
+          "CHM00055591": {
+            "name": "LHASA",
+            "lat": 29.6667,
+            "lon": 91.1333
+          },
+          "CHM00056029": {
+            "name": "YUSHU (56029-0)",
+            "lat": 33.0,
+            "lon": 96.9667
+          },
+          "CHM00056046": {
+            "name": "DARLAG",
+            "lat": 33.75,
+            "lon": 99.65
+          },
+          "CHM00056080": {
+            "name": "HEZUO",
+            "lat": 35.0,
+            "lon": 102.9
+          },
+          "CHM00056137": {
+            "name": "QAMDO (56137-0)",
+            "lat": 31.15,
+            "lon": 97.1667
+          },
+          "CHM00056187": {
+            "name": "WENJIANG (56187-0)",
+            "lat": 30.75,
+            "lon": 103.8667
+          },
+          "CHM00056492": {
+            "name": "YIBIN",
+            "lat": 28.7667,
+            "lon": 104.6
+          },
+          "CHM00056571": {
+            "name": "XICHANG",
+            "lat": 27.9,
+            "lon": 102.2667
+          },
+          "CHM00056651": {
+            "name": "LIJING",
+            "lat": 26.8333,
+            "lon": 100.2167
+          },
+          "CHM00056691": {
+            "name": "WEINING",
+            "lat": 26.8667,
+            "lon": 104.2833
+          },
+          "CHM00056739": {
+            "name": "TENGCHONG",
+            "lat": 24.9844,
+            "lon": 98.5056
+          },
+          "CHM00056778": {
+            "name": "KUNMING",
+            "lat": 25.0167,
+            "lon": 102.6833
+          },
+          "CHM00056964": {
+            "name": "SIMAO",
+            "lat": 22.8161,
+            "lon": 100.9911
+          },
+          "CHM00056985": {
+            "name": "MENGZI",
+            "lat": 23.4444,
+            "lon": 103.3278
+          },
+          "CHM00057083": {
+            "name": "ZHENGZHOU",
+            "lat": 34.7167,
+            "lon": 113.65
+          },
+          "CHM00057127": {
+            "name": "HANZHONG",
+            "lat": 33.0667,
+            "lon": 107.0333
+          },
+          "CHM00057131": {
+            "name": "JINGHE (57131-0)",
+            "lat": 34.4333,
+            "lon": 108.9667
+          },
+          "CHM00057178": {
+            "name": "NANYANG",
+            "lat": 33.1,
+            "lon": 112.4833
+          },
+          "CHM00057245": {
+            "name": "ANKANG",
+            "lat": 32.7167,
+            "lon": 109.0333
+          },
+          "CHM00057461": {
+            "name": "YICHANG",
+            "lat": 30.7333,
+            "lon": 111.3667
+          },
+          "CHM00057494": {
+            "name": "WUHAN",
+            "lat": 30.6,
+            "lon": 114.05
+          },
+          "CHM00057516": {
+            "name": "CHONGQING (57516-0)",
+            "lat": 29.5833,
+            "lon": 106.4667
+          },
+          "CHM00057541": {
+            "name": "XUAN' EN",
+            "lat": 29.99,
+            "lon": 109.47
+          },
+          "CHM00057687": {
+            "name": "CHANGSHA (57687-0)",
+            "lat": 28.1167,
+            "lon": 112.7833
+          },
+          "CHM00057816": {
+            "name": "GUIYANG (57816-0)",
+            "lat": 26.5833,
+            "lon": 106.7333
+          },
+          "CHM00057957": {
+            "name": "GUILIN",
+            "lat": 25.3333,
+            "lon": 110.3
+          },
+          "CHM00057972": {
+            "name": "CHENZHOU",
+            "lat": 25.7353,
+            "lon": 112.9739
+          },
+          "CHM00058027": {
+            "name": "XUZHOU",
+            "lat": 34.2,
+            "lon": 117.4
+          },
+          "CHM00058150": {
+            "name": "SHEYANG",
+            "lat": 33.75,
+            "lon": 120.3
+          },
+          "CHM00058203": {
+            "name": "FUYANG",
+            "lat": 32.8667,
+            "lon": 115.7333
+          },
+          "CHM00058238": {
+            "name": "NANJING",
+            "lat": 31.9333,
+            "lon": 118.9
+          },
+          "CHM00058362": {
+            "name": "SHANGHAI (BAOSHAN)",
+            "lat": 31.4167,
+            "lon": 121.45
+          },
+          "CHM00058424": {
+            "name": "ANQING",
+            "lat": 30.6167,
+            "lon": 116.9667
+          },
+          "CHM00058457": {
+            "name": "HANGZHOU",
+            "lat": 30.2333,
+            "lon": 120.1667
+          },
+          "CHM00058606": {
+            "name": "NANCHANG",
+            "lat": 28.6,
+            "lon": 115.9167
+          },
+          "CHM00058633": {
+            "name": "QU XIAN",
+            "lat": 28.9667,
+            "lon": 118.8667
+          },
+          "CHM00058665": {
+            "name": "HONGJIA",
+            "lat": 28.6167,
+            "lon": 121.4167
+          },
+          "CHM00058725": {
+            "name": "SHAOWU",
+            "lat": 27.3333,
+            "lon": 117.5111
+          },
+          "CHM00058847": {
+            "name": "FUZHOU",
+            "lat": 26.0833,
+            "lon": 119.2833
+          },
+          "CHM00059023": {
+            "name": "HECHI",
+            "lat": 24.7,
+            "lon": 108.0333
+          },
+          "CHM00059134": {
+            "name": "XIAMEN",
+            "lat": 24.4833,
+            "lon": 118.0833
+          },
+          "CHM00059211": {
+            "name": "BAISE",
+            "lat": 23.9,
+            "lon": 106.6
+          },
+          "CHM00059265": {
+            "name": "WUZHOU",
+            "lat": 23.4833,
+            "lon": 111.3
+          },
+          "CHM00059280": {
+            "name": "QINGYUAN (59280-0)",
+            "lat": 23.7167,
+            "lon": 113.0833
+          },
+          "CHM00059293": {
+            "name": "HEYUAN",
+            "lat": 23.78,
+            "lon": 114.77
+          },
+          "CHM00059316": {
+            "name": "SHANTOU (59316-0)",
+            "lat": 23.4,
+            "lon": 116.6833
+          },
+          "CIM00085442": {
+            "name": "ANTOFAGASTA",
+            "lat": -23.4536,
+            "lon": -70.4453
+          },
+          "CIM00085586": {
+            "name": "SANTO DOMINGO AD.",
+            "lat": -33.655,
+            "lon": -71.6142
+          },
+          "CIM00085799": {
+            "name": "PUERTO MONTT",
+            "lat": -41.435,
+            "lon": -73.0978
+          },
+          "CIM00085934": {
+            "name": "PUNTA ARENAS",
+            "lat": -53.0016,
+            "lon": -70.8386
+          },
+          "CJM00078384": {
+            "name": "OWEN ROBERTS AIRPORT GRAND CAY",
+            "lat": 19.2944,
+            "lon": -81.3632
+          },
+          "CKM00096996": {
+            "name": "COCOS ISLAND AERO",
+            "lat": -12.1892,
+            "lon": 96.8344
+          },
+          "CMM00064870": {
+            "name": "NGAOUNDERE",
+            "lat": 7.35,
+            "lon": 13.5667
+          },
+          "COM00080001": {
+            "name": "SAN ANDRES",
+            "lat": 12.5833,
+            "lon": -81.7
+          },
+          "COM00080028": {
+            "name": "BARRANQUILLA/ERNESTO CORTISSOZ",
+            "lat": 10.8833,
+            "lon": -74.7833
+          },
+          "COM00080094": {
+            "name": "BUCARAMANGA/PALONEGRO",
+            "lat": 7.1,
+            "lon": -73.2
+          },
+          "COM00080222": {
+            "name": "BOGOTA/ELDORADO",
+            "lat": 4.7,
+            "lon": -74.15
+          },
+          "COM00080259": {
+            "name": "CALI/ALFONSO BONILLA ARAGON",
+            "lat": 3.55,
+            "lon": -76.3833
+          },
+          "COM00080398": {
+            "name": "LETICIA/VASQUEZ COBO",
+            "lat": -4.1667,
+            "lon": -69.95
+          },
+          "CTM00064650": {
+            "name": "BANGUI",
+            "lat": 4.4,
+            "lon": 18.5167
+          },
+          "CWM00091843": {
+            "name": "RAROTONGA (91843-0)",
+            "lat": -21.2,
+            "lon": -159.8166
+          },
+          "CYM00017600": {
+            "name": "PAPHOS AP",
+            "lat": 34.7194,
+            "lon": 32.4847
+          },
+          "CYM00017607": {
+            "name": "ATHALASSA",
+            "lat": 35.1408,
+            "lon": 33.3964
+          },
+          "CYM00017609": {
+            "name": "LARNACA AIRPORT",
+            "lat": 34.8733,
+            "lon": 33.6172
+          },
+          "DRM00078486": {
+            "name": "SANTO DOMINGO (78486-0)",
+            "lat": 18.4734,
+            "lon": -69.8705
+          },
+          "EGM00062306": {
+            "name": "MERSA MATRUH",
+            "lat": 31.3253,
+            "lon": 27.2217
+          },
+          "EGM00062378": {
+            "name": "HELWAN",
+            "lat": 29.8628,
+            "lon": 31.3492
+          },
+          "EGM00062403": {
+            "name": "SOUTH OF VALLEY UNIVERSITY",
+            "lat": 26.2003,
+            "lon": 32.7467
+          },
+          "EGM00062414": {
+            "name": "ASSWAN",
+            "lat": 23.9644,
+            "lon": 32.82
+          },
+          "EIM00003953": {
+            "name": "VALENTIA OBSERVATORY (3953-0)",
+            "lat": 51.9381,
+            "lon": -10.2433
+          },
+          "ENM00026038": {
+            "name": "TALLINN-HARKU",
+            "lat": 59.3981,
+            "lon": 24.6028
+          },
+          "EZM00011520": {
+            "name": "PRAHA-LIBUS",
+            "lat": 50.0078,
+            "lon": 14.4469
+          },
+          "EZM00011747": {
+            "name": "PROSTEJOV",
+            "lat": 49.4525,
+            "lon": 17.1347
+          },
+          "FGM00081405": {
+            "name": "CAYENNE MATOURY",
+            "lat": 4.8222,
+            "lon": -52.3653
+          },
+          "FIM00002836": {
+            "name": "SODANKYLA ARCTIC RESEARCH CENT",
+            "lat": 67.3666,
+            "lon": 26.629
+          },
+          "FIM00002963": {
+            "name": "JOKIOINEN OBSERVATORY",
+            "lat": 60.814,
+            "lon": 23.4982
+          },
+          "FJM00091680": {
+            "name": "NADI AIRPORT",
+            "lat": -17.7597,
+            "lon": 177.4447
+          },
+          "FKM00088889": {
+            "name": "MOUNT PLEASANT AIRPORT",
+            "lat": -51.82,
+            "lon": -58.4481
+          },
+          "FMM00091334": {
+            "name": "TRUK/CAROLINE IS.",
+            "lat": 7.45,
+            "lon": 151.8333
+          },
+          "FMM00091348": {
+            "name": "PONAPE/CAROLINE IS.",
+            "lat": 6.95,
+            "lon": 158.2
+          },
+          "FMM00091413": {
+            "name": "YAP/CAROLINE IS.",
+            "lat": 9.4833,
+            "lon": 138.0667
+          },
+          "FOM00006011": {
+            "name": "TORSHAVN",
+            "lat": 62.0231,
+            "lon": -6.7647
+          },
+          "FPM00091925": {
+            "name": "HIVA-OA",
+            "lat": -9.8061,
+            "lon": -139.0355
+          },
+          "FPM00091938": {
+            "name": "TAHITI-FAAA",
+            "lat": -17.5553,
+            "lon": -149.6144
+          },
+          "FPM00091948": {
+            "name": "MANGAREVA",
+            "lat": -23.1303,
+            "lon": -134.9652
+          },
+          "FPM00091958": {
+            "name": "RAPA",
+            "lat": -27.6183,
+            "lon": -144.3347
+          },
+          "FRM00007110": {
+            "name": "BREST-GUIPAVAS",
+            "lat": 48.4538,
+            "lon": -4.3912
+          },
+          "FRM00007145": {
+            "name": "TRAPPES",
+            "lat": 48.7744,
+            "lon": 2.0097
+          },
+          "FRM00007510": {
+            "name": "BORDEAUX MERIGNAC",
+            "lat": 44.8306,
+            "lon": -0.6914
+          },
+          "FRM00007645": {
+            "name": "NIMES-COURBESSAC",
+            "lat": 43.8569,
+            "lon": 4.4064
+          },
+          "FRM00007761": {
+            "name": "AJACCIO",
+            "lat": 41.9181,
+            "lon": 8.7928
+          },
+          "FSM00061998": {
+            "name": "PORT-AUX-FRANCAIS",
+            "lat": -49.3522,
+            "lon": 70.2433
+          },
+          "GLM00004220": {
+            "name": "AASIAAT",
+            "lat": 68.7081,
+            "lon": -52.8517
+          },
+          "GLM00004270": {
+            "name": "MITTARFIK NARSARSUAQ",
+            "lat": 61.1667,
+            "lon": -45.4167
+          },
+          "GLM00004320": {
+            "name": "DANMARKSHAVN",
+            "lat": 76.7694,
+            "lon": -18.6681
+          },
+          "GLM00004339": {
+            "name": "ITTOQQORTOORMIIT",
+            "lat": 70.4844,
+            "lon": -21.9511
+          },
+          "GLM00004360": {
+            "name": "TASIILAQ",
+            "lat": 65.6111,
+            "lon": -37.6367
+          },
+          "GMM00010035": {
+            "name": "SCHLESWIG",
+            "lat": 54.5275,
+            "lon": 9.5487
+          },
+          "GMM00010113": {
+            "name": "NORDERNEY",
+            "lat": 53.7123,
+            "lon": 7.1519
+          },
+          "GMM00010184": {
+            "name": "GREIFSWALD",
+            "lat": 54.0967,
+            "lon": 13.4056
+          },
+          "GMM00010238": {
+            "name": "BERGEN",
+            "lat": 52.8152,
+            "lon": 9.9248
+          },
+          "GMM00010304": {
+            "name": "MEPPEN",
+            "lat": 52.7155,
+            "lon": 7.3176
+          },
+          "GMM00010393": {
+            "name": "LINDENBERG",
+            "lat": 52.2085,
+            "lon": 14.118
+          },
+          "GMM00010410": {
+            "name": "ESSEN-BREDENEY",
+            "lat": 51.4041,
+            "lon": 6.9677
+          },
+          "GMM00010548": {
+            "name": "MEININGEN",
+            "lat": 50.5611,
+            "lon": 10.3771
+          },
+          "GMM00010618": {
+            "name": "IDAR-OBERSTEIN",
+            "lat": 49.6927,
+            "lon": 7.3263
+          },
+          "GMM00010739": {
+            "name": "STUTTGART/SCHNARRENBERG",
+            "lat": 48.8281,
+            "lon": 9.2
+          },
+          "GMM00010771": {
+            "name": "KUEMMERSBRUCK",
+            "lat": 49.4283,
+            "lon": 11.9016
+          },
+          "GMM00010868": {
+            "name": "OBERSCHLEIA HEIM (AEROLOGY)",
+            "lat": 48.2446,
+            "lon": 11.5525
+          },
+          "GMM00010954": {
+            "name": "ALTENSTADT",
+            "lat": 47.8342,
+            "lon": 10.8667
+          },
+          "GMM00010962": {
+            "name": "HOHENPEISSENBERG",
+            "lat": 47.8009,
+            "lon": 11.0108
+          },
+          "GPM00078897": {
+            "name": "LE RAIZET AERO",
+            "lat": 16.2639,
+            "lon": -61.5164
+          },
+          "GQM00091212": {
+            "name": "WEATHER FORECAST OFFICE; GUAM;",
+            "lat": 13.4767,
+            "lon": 144.7944
+          },
+          "GRM00016622": {
+            "name": "THESSALONIKI (AIRPORT)",
+            "lat": 40.529,
+            "lon": 22.9703
+          },
+          "GRM00016716": {
+            "name": "ATHINAI HELLINIKON",
+            "lat": 37.8897,
+            "lon": 23.7417
+          },
+          "GRM00016754": {
+            "name": "HERAKLEION (AIRPORT)",
+            "lat": 35.3353,
+            "lon": 25.1819
+          },
+          "HKM00045004": {
+            "name": "KOWLOON (45004-0)",
+            "lat": 22.3119,
+            "lon": 114.1728
+          },
+          "HRM00014240": {
+            "name": "ZAGREB/MAKSIMIR",
+            "lat": 45.8219,
+            "lon": 16.0336
+          },
+          "HUM00012843": {
+            "name": "BUDAPEST/PESTSZENTLORINC",
+            "lat": 47.4333,
+            "lon": 19.1833
+          },
+          "HUM00012982": {
+            "name": "SZEGED",
+            "lat": 46.25,
+            "lon": 20.1
+          },
+          "IDM00096035": {
+            "name": "DELI SERDANG/KUALANAMU",
+            "lat": 3.6403,
+            "lon": 98.8786
+          },
+          "IDM00096509": {
+            "name": "TARAKAN/JUWATA",
+            "lat": 3.3333,
+            "lon": 117.5667
+          },
+          "IDM00096749": {
+            "name": "TANGERANG/SOEKARNO-HATTA",
+            "lat": -6.1221,
+            "lon": 106.6547
+          },
+          "IDM00096935": {
+            "name": "SIDOARJO / JUANDA",
+            "lat": -7.3726,
+            "lon": 112.7799
+          },
+          "IDM00097180": {
+            "name": "MAROS/SULTAN HASANUDDIN",
+            "lat": -5.071,
+            "lon": 119.5522
+          },
+          "IDM00097230": {
+            "name": "BADUNG/I GUSTI NGURAH RAI",
+            "lat": -8.7499,
+            "lon": 115.1766
+          },
+          "IDM00097372": {
+            "name": "KUPANG/ELTARI",
+            "lat": -10.1676,
+            "lon": 123.6701
+          },
+          "IDM00097502": {
+            "name": "SORONG/DOMINE EDUARD OSOK",
+            "lat": -0.8911,
+            "lon": 131.2858
+          },
+          "INM00042027": {
+            "name": "SRINAGAR (42027-0)",
+            "lat": 34.0833,
+            "lon": 74.8333
+          },
+          "INM00042056": {
+            "name": "JAMMU",
+            "lat": 32.6667,
+            "lon": 74.8333
+          },
+          "INM00042079": {
+            "name": "SUNDERNAGAR",
+            "lat": 31.5333,
+            "lon": 76.9
+          },
+          "INM00042101": {
+            "name": "PATIALA",
+            "lat": 30.3333,
+            "lon": 76.4667
+          },
+          "INM00042111": {
+            "name": "DEHRADUN",
+            "lat": 30.2833,
+            "lon": 78.0833
+          },
+          "INM00042123": {
+            "name": "GANGANAGAR",
+            "lat": 29.9167,
+            "lon": 73.8833
+          },
+          "INM00042170": {
+            "name": "CHURU",
+            "lat": 28.25,
+            "lon": 74.9167
+          },
+          "INM00042182": {
+            "name": "NEW DELHI/SAFDARJUNG",
+            "lat": 28.5833,
+            "lon": 77.2
+          },
+          "INM00042189": {
+            "name": "BAREILLY",
+            "lat": 28.3667,
+            "lon": 79.4
+          },
+          "INM00042220": {
+            "name": "PASIGHAT",
+            "lat": 28.1,
+            "lon": 95.3833
+          },
+          "INM00042273": {
+            "name": "BAHRAICH",
+            "lat": 27.5678,
+            "lon": 81.5939
+          },
+          "INM00042299": {
+            "name": "GANGTOK",
+            "lat": 27.3333,
+            "lon": 88.6167
+          },
+          "INM00042314": {
+            "name": "DIBRUGARH /MOHANBARI",
+            "lat": 27.4833,
+            "lon": 95.0167
+          },
+          "INM00042328": {
+            "name": "JAISALMER",
+            "lat": 26.9,
+            "lon": 70.9167
+          },
+          "INM00042339": {
+            "name": "JODHPUR",
+            "lat": 26.3,
+            "lon": 73.0167
+          },
+          "INM00042348": {
+            "name": "JAIPUR / SANGANER",
+            "lat": 26.8167,
+            "lon": 75.8
+          },
+          "INM00042361": {
+            "name": "GWALIOR",
+            "lat": 26.2333,
+            "lon": 78.25
+          },
+          "INM00042369": {
+            "name": "LUCKNOW/AMAUSI",
+            "lat": 26.75,
+            "lon": 80.8833
+          },
+          "INM00042379": {
+            "name": "GORAKHPUR",
+            "lat": 26.75,
+            "lon": 83.3667
+          },
+          "INM00042399": {
+            "name": "JALPAIGURI",
+            "lat": 26.5333,
+            "lon": 88.7167
+          },
+          "INM00042410": {
+            "name": "GUWAHATI",
+            "lat": 26.1,
+            "lon": 91.5833
+          },
+          "INM00042435": {
+            "name": "BARMER",
+            "lat": 25.75,
+            "lon": 71.3833
+          },
+          "INM00042452": {
+            "name": "KOTA AERODROME",
+            "lat": 25.15,
+            "lon": 75.85
+          },
+          "INM00042474": {
+            "name": "ALLAHABAD/GHOORPUR",
+            "lat": 25.3093,
+            "lon": 81.8081
+          },
+          "INM00042492": {
+            "name": "PATNA",
+            "lat": 25.6,
+            "lon": 85.1667
+          },
+          "INM00042516": {
+            "name": "SHILLONG",
+            "lat": 25.5667,
+            "lon": 91.8833
+          },
+          "INM00042542": {
+            "name": "UDAIPUR DABOK",
+            "lat": 24.6167,
+            "lon": 73.8833
+          },
+          "INM00042623": {
+            "name": "IMPHAL/TULIHAL",
+            "lat": 24.7667,
+            "lon": 93.9
+          },
+          "INM00042634": {
+            "name": "BHUJ-RUDRAMATA",
+            "lat": 23.25,
+            "lon": 69.8
+          },
+          "INM00042647": {
+            "name": "AHMADABAD",
+            "lat": 23.0667,
+            "lon": 72.6333
+          },
+          "INM00042667": {
+            "name": "BHOPAL/BAIRAGHAR",
+            "lat": 23.2833,
+            "lon": 77.35
+          },
+          "INM00042675": {
+            "name": "JABALPUR",
+            "lat": 23.2,
+            "lon": 79.95
+          },
+          "INM00042701": {
+            "name": "M.O. RANCHI",
+            "lat": 23.3167,
+            "lon": 85.3167
+          },
+          "INM00042706": {
+            "name": "BANKURA",
+            "lat": 23.3833,
+            "lon": 87.0833
+          },
+          "INM00042724": {
+            "name": "AGARTALA",
+            "lat": 23.8833,
+            "lon": 91.25
+          },
+          "INM00042726": {
+            "name": "LENGPUI",
+            "lat": 23.8333,
+            "lon": 92.6167
+          },
+          "INM00042809": {
+            "name": "KOLKATA/DUM DUM",
+            "lat": 22.65,
+            "lon": 88.45
+          },
+          "INM00042867": {
+            "name": "NAGPUR SONEGAON",
+            "lat": 21.1,
+            "lon": 79.05
+          },
+          "INM00042874": {
+            "name": "PBO RAIPUR",
+            "lat": 21.2333,
+            "lon": 81.65
+          },
+          "INM00042886": {
+            "name": "JHARSIGUDA",
+            "lat": 21.9167,
+            "lon": 84.0833
+          },
+          "INM00042971": {
+            "name": "BHUBANESHWAR",
+            "lat": 20.25,
+            "lon": 85.8333
+          },
+          "INM00043003": {
+            "name": "BOMBAY / SANTACRUZ",
+            "lat": 19.1167,
+            "lon": 72.85
+          },
+          "INM00043041": {
+            "name": "JAGDALPUR",
+            "lat": 19.0833,
+            "lon": 82.0333
+          },
+          "INM00043049": {
+            "name": "GOPALPUR",
+            "lat": 19.2667,
+            "lon": 84.8833
+          },
+          "INM00043063": {
+            "name": "PUNE",
+            "lat": 18.5333,
+            "lon": 73.85
+          },
+          "INM00043086": {
+            "name": "RAMGUNDAM",
+            "lat": 18.7667,
+            "lon": 79.4333
+          },
+          "INM00043110": {
+            "name": "RATNAGIRI",
+            "lat": 16.9833,
+            "lon": 73.3333
+          },
+          "INM00043128": {
+            "name": "HYDERABAD AIRPORT",
+            "lat": 17.45,
+            "lon": 78.4667
+          },
+          "INM00043150": {
+            "name": "VISHAKHAPATNAM/WALTAIR",
+            "lat": 17.6833,
+            "lon": 83.3
+          },
+          "INM00043185": {
+            "name": "MACHILIPATNAM/FRANCHPET",
+            "lat": 16.2,
+            "lon": 81.15
+          },
+          "INM00043192": {
+            "name": "GOA/PANJIM",
+            "lat": 15.4833,
+            "lon": 73.8167
+          },
+          "INM00043201": {
+            "name": "GADAG",
+            "lat": 15.4167,
+            "lon": 75.6333
+          },
+          "INM00043285": {
+            "name": "MANGALORE/PANAMBUR",
+            "lat": 12.95,
+            "lon": 74.8333
+          },
+          "INM00043295": {
+            "name": "BENGALURU",
+            "lat": 12.9667,
+            "lon": 77.5833
+          },
+          "INM00043311": {
+            "name": "AMINIDIVI",
+            "lat": 11.1167,
+            "lon": 72.7333
+          },
+          "INM00043333": {
+            "name": "PORT BLAIR",
+            "lat": 11.6667,
+            "lon": 92.7167
+          },
+          "INM00043346": {
+            "name": "KARAIKAL",
+            "lat": 10.9167,
+            "lon": 79.8333
+          },
+          "INM00043353": {
+            "name": "COCHIN/WILLINGDON",
+            "lat": 9.95,
+            "lon": 76.2667
+          },
+          "INM00043369": {
+            "name": "MINICOY",
+            "lat": 8.2813,
+            "lon": 73.0581
+          },
+          "INM00043371": {
+            "name": "THIRUVANANTHAPURAM (43371-0)",
+            "lat": 8.4833,
+            "lon": 76.95
+          },
+          "IRM00040706": {
+            "name": "TABRIZ",
+            "lat": 38.1222,
+            "lon": 46.2425
+          },
+          "IRM00040738": {
+            "name": "GORGAN",
+            "lat": 36.905,
+            "lon": 54.4136
+          },
+          "IRM00040745": {
+            "name": "MASHHAD",
+            "lat": 36.2363,
+            "lon": 59.6311
+          },
+          "IRM00040766": {
+            "name": "KERMANSHAH",
+            "lat": 34.3522,
+            "lon": 47.1533
+          },
+          "IRM00040800": {
+            "name": "ESFAHAN",
+            "lat": 32.5175,
+            "lon": 51.7061
+          },
+          "IRM00040809": {
+            "name": "BIRJAND",
+            "lat": 32.8905,
+            "lon": 59.2836
+          },
+          "IRM00040811": {
+            "name": "AHWAZ",
+            "lat": 31.3447,
+            "lon": 48.7441
+          },
+          "IRM00040841": {
+            "name": "KERMAN",
+            "lat": 30.25,
+            "lon": 56.9667
+          },
+          "IRM00040848": {
+            "name": "SHIRAZ",
+            "lat": 29.5613,
+            "lon": 52.6025
+          },
+          "IRM00040856": {
+            "name": "ZAHEDAN",
+            "lat": 29.4722,
+            "lon": 60.9002
+          },
+          "ISM00040186": {
+            "name": "ASHDOD NORTH",
+            "lat": 31.8667,
+            "lon": 34.6833
+          },
+          "ITM00016045": {
+            "name": "UDINE/RIVOLTO",
+            "lat": 45.9756,
+            "lon": 13.0492
+          },
+          "ITM00016064": {
+            "name": "NOVARA/CAMERI",
+            "lat": 45.53,
+            "lon": 8.6667
+          },
+          "ITM00016113": {
+            "name": "CUNEO-LEVALDIGI RDS",
+            "lat": 44.5392,
+            "lon": 7.6125
+          },
+          "ITM00016144": {
+            "name": "S. PIETRO CAPOFIUME RDS",
+            "lat": 44.6539,
+            "lon": 11.6225
+          },
+          "ITM00016245": {
+            "name": "PRATICA DI MARE",
+            "lat": 41.6556,
+            "lon": 12.4481
+          },
+          "ITM00016332": {
+            "name": "LECCE (16332-0)",
+            "lat": 40.2383,
+            "lon": 18.1389
+          },
+          "ITM00016429": {
+            "name": "TRAPANI BIRGI",
+            "lat": 37.9142,
+            "lon": 12.4914
+          },
+          "ITM00016546": {
+            "name": "DECIMOMANNU",
+            "lat": 39.3461,
+            "lon": 8.9675
+          },
+          "IVM00065548": {
+            "name": "MAN",
+            "lat": 7.2708,
+            "lon": -7.5888
+          },
+          "JAM00047401": {
+            "name": "WAKKANAI",
+            "lat": 45.4153,
+            "lon": 141.6786
+          },
+          "JAM00047412": {
+            "name": "SAPPORO",
+            "lat": 43.06,
+            "lon": 141.3286
+          },
+          "JAM00047418": {
+            "name": "KUSHIRO (47418-0)",
+            "lat": 42.9861,
+            "lon": 144.3772
+          },
+          "JAM00047582": {
+            "name": "AKITA (47582-0)",
+            "lat": 39.7172,
+            "lon": 140.0994
+          },
+          "JAM00047600": {
+            "name": "WAJIMA",
+            "lat": 37.3914,
+            "lon": 136.8953
+          },
+          "JAM00047646": {
+            "name": "TATENO",
+            "lat": 36.0581,
+            "lon": 140.1258
+          },
+          "JAM00047678": {
+            "name": "HACHIJOJIMA",
+            "lat": 33.1217,
+            "lon": 139.7792
+          },
+          "JAM00047741": {
+            "name": "MATSUE",
+            "lat": 35.4572,
+            "lon": 133.0656
+          },
+          "JAM00047778": {
+            "name": "SHIONOMISAKI (47778-0)",
+            "lat": 33.4503,
+            "lon": 135.7572
+          },
+          "JAM00047807": {
+            "name": "FUKUOKA",
+            "lat": 33.5822,
+            "lon": 130.3764
+          },
+          "JAM00047827": {
+            "name": "KAGOSHIMA",
+            "lat": 31.555,
+            "lon": 130.548
+          },
+          "JAM00047909": {
+            "name": "NAZE",
+            "lat": 28.385,
+            "lon": 129.4947
+          },
+          "JAM00047918": {
+            "name": "ISHIGAKIJIMA",
+            "lat": 24.3367,
+            "lon": 124.1644
+          },
+          "JAM00047945": {
+            "name": "MINAMIDAITOJIMA",
+            "lat": 25.8289,
+            "lon": 131.2286
+          },
+          "JAM00047971": {
+            "name": "CHICHIJIMA",
+            "lat": 27.0922,
+            "lon": 142.1914
+          },
+          "JAM00047991": {
+            "name": "MINAMITORISHIMA",
+            "lat": 24.2883,
+            "lon": 153.9833
+          },
+          "JMM00078397": {
+            "name": "KINGSTON/PALISADOES",
+            "lat": 17.9333,
+            "lon": -76.7833
+          },
+          "JNM00001001": {
+            "name": "JAN MAYEN (1001-1)",
+            "lat": 70.9397,
+            "lon": -8.6678
+          },
+          "KNM00047041": {
+            "name": "HAMHEUNG",
+            "lat": 39.9333,
+            "lon": 127.55
+          },
+          "KNM00047058": {
+            "name": "PYONGYANG",
+            "lat": 39.0333,
+            "lon": 125.7833
+          },
+          "KRM00091610": {
+            "name": "TARAWA",
+            "lat": 1.35,
+            "lon": 172.9167
+          },
+          "KSM00047135": {
+            "name": "CHUPUNGNYEONG",
+            "lat": 36.2202,
+            "lon": 127.9946
+          },
+          "KSM00047138": {
+            "name": "POHANG",
+            "lat": 36.032,
+            "lon": 129.38
+          },
+          "KSM00047155": {
+            "name": "CHANGWON",
+            "lat": 35.1702,
+            "lon": 128.5728
+          },
+          "KSM00047169": {
+            "name": "HEUKSANDO",
+            "lat": 34.6872,
+            "lon": 125.451
+          },
+          "KSM00047186": {
+            "name": "NATIONAL TYPHOON CENTER",
+            "lat": 33.3315,
+            "lon": 126.6784
+          },
+          "KSM00047230": {
+            "name": "DEOKJEOKBUKRI",
+            "lat": 37.2645,
+            "lon": 126.103
+          },
+          "KSM00047269": {
+            "name": "ANMADO",
+            "lat": 35.3469,
+            "lon": 126.0305
+          },
+          "KZM00028951": {
+            "name": "KOSTANAI AS",
+            "lat": 53.2993,
+            "lon": 63.6104
+          },
+          "KZM00035229": {
+            "name": "AKTOBE",
+            "lat": 50.2579,
+            "lon": 57.2235
+          },
+          "KZM00035394": {
+            "name": "KARAGANDA",
+            "lat": 49.8,
+            "lon": 73.15
+          },
+          "KZM00035671": {
+            "name": "ZHEZKAZGAN",
+            "lat": 47.8,
+            "lon": 67.7167
+          },
+          "KZM00035700": {
+            "name": "ATYRAU",
+            "lat": 47.1161,
+            "lon": 51.8836
+          },
+          "KZM00036003": {
+            "name": "PAVLODAR",
+            "lat": 52.2003,
+            "lon": 77.0702
+          },
+          "KZM00036872": {
+            "name": "ALMATY AS",
+            "lat": 43.3636,
+            "lon": 77.0042
+          },
+          "KZM00038064": {
+            "name": "AMS TASBOGET/KYZYLORDA AS",
+            "lat": 44.7688,
+            "lon": 65.5265
+          },
+          "KZM00038341": {
+            "name": "TARAZ",
+            "lat": 42.85,
+            "lon": 71.3
+          },
+          "LGM00026435": {
+            "name": "SKRIVERI",
+            "lat": 56.6425,
+            "lon": 25.1283
+          },
+          "LHM00026629": {
+            "name": "KAUNAS (26629-0)",
+            "lat": 54.8839,
+            "lon": 23.8358
+          },
+          "LOM00011952": {
+            "name": "POPRAD-GANOVCE",
+            "lat": 49.0347,
+            "lon": 20.3233
+          },
+          "MAM00067083": {
+            "name": "ANTANANARIVO/IVATO",
+            "lat": -18.8,
+            "lon": 47.4833
+          },
+          "MAM00067095": {
+            "name": "TOAMASINA",
+            "lat": -18.1167,
+            "lon": 49.4
+          },
+          "MGM00044212": {
+            "name": "ULAANGOM",
+            "lat": 49.9714,
+            "lon": 92.0778
+          },
+          "MGM00044231": {
+            "name": "MURUN",
+            "lat": 49.6384,
+            "lon": 100.167
+          },
+          "MGM00044277": {
+            "name": "ALTAI",
+            "lat": 46.3762,
+            "lon": 96.2387
+          },
+          "MGM00044288": {
+            "name": "ARVAIHEER",
+            "lat": 46.2591,
+            "lon": 102.789
+          },
+          "MGM00044292": {
+            "name": "ULAANBAATAR",
+            "lat": 47.9184,
+            "lon": 106.8479
+          },
+          "MGM00044373": {
+            "name": "DALANZADGAD",
+            "lat": 43.5772,
+            "lon": 104.4181
+          },
+          "MLM00048811": {
+            "name": "DIEN BIEN",
+            "lat": 21.3572,
+            "lon": 0.0103
+          },
+          "MLM00061265": {
+            "name": "MOPTI",
+            "lat": 14.5167,
+            "lon": -4.1
+          },
+          "MLM00061291": {
+            "name": "BAMAKO/SENOU",
+            "lat": 12.5333,
+            "lon": -7.95
+          },
+          "MOM00060155": {
+            "name": "CASABLANCA",
+            "lat": 33.5667,
+            "lon": -7.6667
+          },
+          "MOM00060191": {
+            "name": "BENI MELLAL SIDI JABER",
+            "lat": 32.3667,
+            "lon": -6.4
+          },
+          "MOM00060253": {
+            "name": "TAROUDANT",
+            "lat": 30.5,
+            "lon": -8.8167
+          },
+          "MPM00061995": {
+            "name": "VACOAS (MAURITIUS)",
+            "lat": -20.2975,
+            "lon": 57.4947
+          },
+          "MUM00041256": {
+            "name": "MUSCAT INT'L AIRPORT",
+            "lat": 23.6087,
+            "lon": 58.2615
+          },
+          "MUM00041316": {
+            "name": "SALALAH AIRPORT",
+            "lat": 17.0346,
+            "lon": 54.0737
+          },
+          "MXM00076256": {
+            "name": "EMPALME; SON.",
+            "lat": 27.9573,
+            "lon": -110.7973
+          },
+          "MXM00076394": {
+            "name": "AEROP.INTERNACIONAL MONTERREY;",
+            "lat": 25.8667,
+            "lon": -100.2333
+          },
+          "MXM00076405": {
+            "name": "LA PAZ; BCS",
+            "lat": 24.1288,
+            "lon": -110.3206
+          },
+          "MXM00076458": {
+            "name": "COLONIA JUAN CARRASCO MAZATLAN",
+            "lat": 23.2173,
+            "lon": -106.4111
+          },
+          "MXM00076526": {
+            "name": "ZACATECAS SONDEO",
+            "lat": 22.7465,
+            "lon": -102.5066
+          },
+          "MXM00076595": {
+            "name": "CANCUN",
+            "lat": 21.029,
+            "lon": -86.8521
+          },
+          "MXM00076612": {
+            "name": "GUADALAJARA; JAL.",
+            "lat": 20.7065,
+            "lon": -103.3923
+          },
+          "MXM00076644": {
+            "name": "AEROP.INTERNACIONAL MERIDA; YU",
+            "lat": 20.9468,
+            "lon": -89.6521
+          },
+          "MXM00076654": {
+            "name": "MANZANILLO; COL.",
+            "lat": 19.0445,
+            "lon": -104.3185
+          },
+          "MXM00076679": {
+            "name": "AEROP. INTERNACIONAL MEXICO; D",
+            "lat": 19.4037,
+            "lon": -99.1966
+          },
+          "MXM00076692": {
+            "name": "HACIENDA YLANG YLANG VERACRUZ;",
+            "lat": 19.143,
+            "lon": -96.1113
+          },
+          "MXM00076743": {
+            "name": "VILLAHERMOSA; TAB.",
+            "lat": 17.981,
+            "lon": -92.9215
+          },
+          "MXM00076805": {
+            "name": "ACAPULCO; GRO.",
+            "lat": 16.7629,
+            "lon": -99.7494
+          },
+          "MXM00076903": {
+            "name": "TAPACHULA; CHIS",
+            "lat": 14.8872,
+            "lon": -92.2964
+          },
+          "MYM00048601": {
+            "name": "PENANG/BAYAN LEPAS",
+            "lat": 5.3,
+            "lon": 100.2667
+          },
+          "MYM00048615": {
+            "name": "KOTA BHARU",
+            "lat": 6.1667,
+            "lon": 102.3006
+          },
+          "MYM00048650": {
+            "name": "KUALA LUMPUR INTERNATIONAL AIR",
+            "lat": 2.7308,
+            "lon": 101.7031
+          },
+          "MYM00048657": {
+            "name": "KUANTAN",
+            "lat": 3.7722,
+            "lon": 103.2119
+          },
+          "MYM00096413": {
+            "name": "KUCHING",
+            "lat": 1.4903,
+            "lon": 110.3525
+          },
+          "MYM00096441": {
+            "name": "BINTULU",
+            "lat": 3.12,
+            "lon": 113.0246
+          },
+          "MYM00096471": {
+            "name": "KOTA KINABALU",
+            "lat": 5.9333,
+            "lon": 116.05
+          },
+          "MYM00096481": {
+            "name": "TAWAU",
+            "lat": 4.2667,
+            "lon": 117.8833
+          },
+          "NCM00091592": {
+            "name": "NOUMEA (NLLE-CALEDONIE)",
+            "lat": -22.2761,
+            "lon": 166.4528
+          },
+          "NFM00094996": {
+            "name": "NORFOLK ISLAND AERO",
+            "lat": -29.0389,
+            "lon": 167.9408
+          },
+          "NGM00061024": {
+            "name": "AGADEZ",
+            "lat": 16.9667,
+            "lon": 7.9833
+          },
+          "NGM00061052": {
+            "name": "NIAMEY-AERO",
+            "lat": 13.2841,
+            "lon": 2.1147
+          },
+          "NGM00061090": {
+            "name": "ZINDER",
+            "lat": 13.7833,
+            "lon": 8.9833
+          },
+          "NHM00091557": {
+            "name": "BAUERFIELD (EFATE)",
+            "lat": -17.6947,
+            "lon": 168.3129
+          },
+          "NLM00006260": {
+            "name": "DE BILT",
+            "lat": 52.1,
+            "lon": 5.1833
+          },
+          "NNM00078866": {
+            "name": "JULIANA AIRPORT; ST. MAARTEN",
+            "lat": 18.0385,
+            "lon": -63.1192
+          },
+          "NOM00001010": {
+            "name": "ANDOYA",
+            "lat": 69.3073,
+            "lon": 16.1312
+          },
+          "NOM00001241": {
+            "name": "ORLAND III",
+            "lat": 63.7045,
+            "lon": 9.6105
+          },
+          "NOM00001400": {
+            "name": "EKOFISK",
+            "lat": 56.5422,
+            "lon": 3.2236
+          },
+          "NOM00001415": {
+            "name": "STAVANGER/SOLA",
+            "lat": 58.8725,
+            "lon": 5.6645
+          },
+          "NOM00001492": {
+            "name": "OSLO-BLINDERN",
+            "lat": 59.9422,
+            "lon": 10.72
+          },
+          "NZM00093112": {
+            "name": "WHENUAPAI",
+            "lat": -36.7928,
+            "lon": 174.6214
+          },
+          "NZM00093417": {
+            "name": "PARAPARAUMU AERODROME",
+            "lat": -40.9044,
+            "lon": 174.9839
+          },
+          "NZM00093817": {
+            "name": "LAUDER OBSERVATORY",
+            "lat": -45.0385,
+            "lon": 169.6843
+          },
+          "NZM00093844": {
+            "name": "INVERCARGILL AIRPORT",
+            "lat": -46.4173,
+            "lon": 168.3304
+          },
+          "PAM00086218": {
+            "name": "AEROPUERTO SILVIO PETTIROSSI;",
+            "lat": -25.2358,
+            "lon": -57.5147
+          },
+          "PEM00084372": {
+            "name": "RS IQUITOS",
+            "lat": -3.7642,
+            "lon": -73.2547
+          },
+          "PEM00084516": {
+            "name": "RS TRUJILLO",
+            "lat": -8.0439,
+            "lon": -79.0593
+          },
+          "PEM00084622": {
+            "name": "RS JUNIN",
+            "lat": -11.9162,
+            "lon": -75.3218
+          },
+          "PEM00084754": {
+            "name": "RS AREQUIPA",
+            "lat": -16.4042,
+            "lon": -71.5515
+          },
+          "PFM00059981": {
+            "name": "XISHA DAO",
+            "lat": 16.8333,
+            "lon": 112.3333
+          },
+          "PKM00041598": {
+            "name": "JHELUM",
+            "lat": 32.9333,
+            "lon": 73.7167
+          },
+          "PKM00041624": {
+            "name": "DERA ISMAIL KHAN",
+            "lat": 31.8167,
+            "lon": 70.9167
+          },
+          "PKM00041640": {
+            "name": "LAHORE CITY",
+            "lat": 31.55,
+            "lon": 74.3333
+          },
+          "PKM00041675": {
+            "name": "MULTAN",
+            "lat": 30.2,
+            "lon": 71.4333
+          },
+          "PKM00041715": {
+            "name": "JACOBABAD",
+            "lat": 28.3,
+            "lon": 68.4667
+          },
+          "PKM00041718": {
+            "name": "KHANPUR",
+            "lat": 28.65,
+            "lon": 70.6833
+          },
+          "PKM00041780": {
+            "name": "KARACHI AIRPORT",
+            "lat": 24.9,
+            "lon": 67.1333
+          },
+          "PLM00012120": {
+            "name": "LEBA",
+            "lat": 54.7536,
+            "lon": 17.5347
+          },
+          "PLM00012374": {
+            "name": "LEGIONOWO",
+            "lat": 52.4078,
+            "lon": 20.9564
+          },
+          "PLM00012425": {
+            "name": "WROCLAW-STRACHOWICE",
+            "lat": 51.1131,
+            "lon": 16.8811
+          },
+          "PLM00012575": {
+            "name": "TARNOW",
+            "lat": 50.03,
+            "lon": 20.9844
+          },
+          "PMM00078807": {
+            "name": "COROZAL OESTE",
+            "lat": 8.9667,
+            "lon": -79.5667
+          },
+          "POM00008508": {
+            "name": "LAJES (ACORES) (8508-0)",
+            "lat": 38.7678,
+            "lon": -27.0872
+          },
+          "POM00008522": {
+            "name": "FUNCHAL",
+            "lat": 32.6475,
+            "lon": -16.8925
+          },
+          "POM00008536": {
+            "name": "LISBOA/PORTELA",
+            "lat": 38.7892,
+            "lon": -9.1352
+          },
+          "PSM00091408": {
+            "name": "KOROR/CAROLINE IS.",
+            "lat": 7.3333,
+            "lon": 134.4833
+          },
+          "QAM00041169": {
+            "name": "HAMAD INTERNATIONAL AIRPORT",
+            "lat": 25.2731,
+            "lon": 51.6081
+          },
+          "REM00061980": {
+            "name": "SAINT-DENIS/GILLOT (REUNION)",
+            "lat": -20.8925,
+            "lon": 55.5286
+          },
+          "RIM00013275": {
+            "name": "BEOGRAD/KO艩UTNJAK",
+            "lat": 44.7714,
+            "lon": 20.4244
+          },
+          "RIM00013295": {
+            "name": "NEGOTIN",
+            "lat": 44.2392,
+            "lon": 22.5365
+          },
+          "RIM00013369": {
+            "name": "SJENICA",
+            "lat": 43.2685,
+            "lon": 19.995
+          },
+          "RIM00013388": {
+            "name": "NI艩",
+            "lat": 43.3264,
+            "lon": 21.8975
+          },
+          "RMM00091366": {
+            "name": "KWAJALEIN/BUCHOLZ AAF; MARSHAL",
+            "lat": 8.7333,
+            "lon": 167.7333
+          },
+          "RMM00091376": {
+            "name": "MAJURO/MARSHALL IS. INTNL.",
+            "lat": 7.0683,
+            "lon": 171.2942
+          },
+          "ROM00015420": {
+            "name": "BUCURESTI BANEASA",
+            "lat": 44.5104,
+            "lon": 26.0782
+          },
+          "RPM00098223": {
+            "name": "LAOAG",
+            "lat": 18.1831,
+            "lon": 120.5348
+          },
+          "RPM00098233": {
+            "name": "TUGUEGARAO",
+            "lat": 17.6478,
+            "lon": 121.7584
+          },
+          "RPM00098433": {
+            "name": "TANAY",
+            "lat": 14.5812,
+            "lon": 121.3693
+          },
+          "RPM00098444": {
+            "name": "LEGASPI",
+            "lat": 13.1508,
+            "lon": 123.7283
+          },
+          "RPM00098558": {
+            "name": "GUIUAN",
+            "lat": 11.0456,
+            "lon": 125.7555
+          },
+          "RPM00098618": {
+            "name": "PUERTO PRINCESA",
+            "lat": 9.7401,
+            "lon": 118.7586
+          },
+          "RPM00098646": {
+            "name": "MACTAN",
+            "lat": 10.3167,
+            "lon": 123.9833
+          },
+          "RPM00098753": {
+            "name": "DAVAO AIRPORT",
+            "lat": 7.128,
+            "lon": 125.6548
+          },
+          "RQM00078526": {
+            "name": "SAN JUAN/INT.; PUERTO RICO",
+            "lat": 18.4317,
+            "lon": -65.9919
+          },
+          "RSM00020046": {
+            "name": "POLARGMO IM. E.T. KRENKELJA",
+            "lat": 80.6264,
+            "lon": 58.0589
+          },
+          "RSM00020292": {
+            "name": "GMO IM.E.K. FEDOROVA",
+            "lat": 77.7131,
+            "lon": 104.2919
+          },
+          "RSM00020674": {
+            "name": "OSTROV DIKSON",
+            "lat": 73.5136,
+            "lon": 80.4064
+          },
+          "RSM00020744": {
+            "name": "MALYE KARMAKULY (20744-0)",
+            "lat": 72.3744,
+            "lon": 52.7161
+          },
+          "RSM00021824": {
+            "name": "TIKSI",
+            "lat": 71.5833,
+            "lon": 128.9167
+          },
+          "RSM00021946": {
+            "name": "CHOKURDAH",
+            "lat": 70.6167,
+            "lon": 147.8833
+          },
+          "RSM00022008": {
+            "name": "MURMANSK (RS)",
+            "lat": 68.9833,
+            "lon": 33.1167
+          },
+          "RSM00022217": {
+            "name": "KANDALAKSHA",
+            "lat": 67.1692,
+            "lon": 32.3542
+          },
+          "RSM00022271": {
+            "name": "SHOJNA",
+            "lat": 67.8767,
+            "lon": 44.1742
+          },
+          "RSM00022522": {
+            "name": "KEM",
+            "lat": 64.95,
+            "lon": 34.65
+          },
+          "RSM00022543": {
+            "name": "ARHANGEL'SK (22543-0)",
+            "lat": 64.6247,
+            "lon": 40.5114
+          },
+          "RSM00022820": {
+            "name": "PETROZAVODSK",
+            "lat": 61.8167,
+            "lon": 34.2667
+          },
+          "RSM00022845": {
+            "name": "KARGOPOL",
+            "lat": 61.5067,
+            "lon": 38.9347
+          },
+          "RSM00023078": {
+            "name": "NORIL'SK",
+            "lat": 69.3472,
+            "lon": 88.2639
+          },
+          "RSM00023205": {
+            "name": "NAR'JAN-MAR",
+            "lat": 67.625,
+            "lon": 53.0175
+          },
+          "RSM00023330": {
+            "name": "SALEHARD",
+            "lat": 66.5319,
+            "lon": 66.6744
+          },
+          "RSM00023415": {
+            "name": "PECHORA (23415-0)",
+            "lat": 65.1167,
+            "lon": 57.1
+          },
+          "RSM00023472": {
+            "name": "TURUHANSK",
+            "lat": 65.7944,
+            "lon": 87.9889
+          },
+          "RSM00023802": {
+            "name": "SYKTYVKAR (23802-0)",
+            "lat": 61.6767,
+            "lon": 50.7806
+          },
+          "RSM00023884": {
+            "name": "BOR",
+            "lat": 61.5806,
+            "lon": 90.0306
+          },
+          "RSM00023921": {
+            "name": "IVDEL",
+            "lat": 60.6833,
+            "lon": 60.45
+          },
+          "RSM00023933": {
+            "name": "HANTY-MANSIJSK",
+            "lat": 61.0278,
+            "lon": 69.1189
+          },
+          "RSM00023955": {
+            "name": "ALEKSANDROVSKOE",
+            "lat": 60.4333,
+            "lon": 77.8667
+          },
+          "RSM00024122": {
+            "name": "OLENEK (RS)",
+            "lat": 68.5,
+            "lon": 112.4333
+          },
+          "RSM00024266": {
+            "name": "VERHOJANSK",
+            "lat": 67.5667,
+            "lon": 133.4
+          },
+          "RSM00024343": {
+            "name": "ZHIGANSK",
+            "lat": 66.7667,
+            "lon": 123.4
+          },
+          "RSM00024507": {
+            "name": "TURA (24507-0)",
+            "lat": 64.2694,
+            "lon": 100.2167
+          },
+          "RSM00024641": {
+            "name": "VILJUJSK",
+            "lat": 63.7833,
+            "lon": 121.6167
+          },
+          "RSM00024688": {
+            "name": "OJMJAKON",
+            "lat": 63.25,
+            "lon": 143.15
+          },
+          "RSM00024726": {
+            "name": "MIRNVY",
+            "lat": 62.5333,
+            "lon": 113.8667
+          },
+          "RSM00024908": {
+            "name": "VANAVARA",
+            "lat": 60.3361,
+            "lon": 102.2944
+          },
+          "RSM00024947": {
+            "name": "OLEKMINSK (RS)",
+            "lat": 60.3667,
+            "lon": 120.4167
+          },
+          "RSM00024959": {
+            "name": "JAKUTSK",
+            "lat": 62.0167,
+            "lon": 129.7167
+          },
+          "RSM00025123": {
+            "name": "CHERSKIJ",
+            "lat": 68.75,
+            "lon": 161.2833
+          },
+          "RSM00025403": {
+            "name": "ZYRYANKA (RS)",
+            "lat": 65.7333,
+            "lon": 150.9
+          },
+          "RSM00025703": {
+            "name": "SEJMCHAN",
+            "lat": 62.9167,
+            "lon": 152.4167
+          },
+          "RSM00025913": {
+            "name": "MAGADAN",
+            "lat": 59.55,
+            "lon": 150.7833
+          },
+          "RSM00026075": {
+            "name": "ST.PETERSBURG (VOEJKOVO) (RS)",
+            "lat": 59.95,
+            "lon": 30.7
+          },
+          "RSM00026298": {
+            "name": "BOLOGOE",
+            "lat": 57.8833,
+            "lon": 34.0333
+          },
+          "RSM00026477": {
+            "name": "VELIKIE LUKI",
+            "lat": 56.35,
+            "lon": 30.6167
+          },
+          "RSM00026708": {
+            "name": "KALININGRAD (NIZOV'E)",
+            "lat": 54.6964,
+            "lon": 20.7658
+          },
+          "RSM00026781": {
+            "name": "SMOLENSK",
+            "lat": 54.75,
+            "lon": 32.0667
+          },
+          "RSM00027038": {
+            "name": "VOLOGDA (27038-0)",
+            "lat": 59.3183,
+            "lon": 39.9256
+          },
+          "RSM00027199": {
+            "name": "KIROV (27199-0)",
+            "lat": 58.5667,
+            "lon": 49.5667
+          },
+          "RSM00027594": {
+            "name": "KAZAN'(VYAZOVYE)",
+            "lat": 55.8153,
+            "lon": 48.5106
+          },
+          "RSM00027707": {
+            "name": "SUHINICHI",
+            "lat": 54.1,
+            "lon": 35.35
+          },
+          "RSM00027713": {
+            "name": "MOSKVA (DOLGOPRUDNYJ) (RS)",
+            "lat": 55.93,
+            "lon": 37.5183
+          },
+          "RSM00027730": {
+            "name": "RYAZAN",
+            "lat": 54.6333,
+            "lon": 39.7
+          },
+          "RSM00027962": {
+            "name": "PENZA",
+            "lat": 53.1228,
+            "lon": 45.0189
+          },
+          "RSM00027995": {
+            "name": "SAMARA (BEZENCHUK)",
+            "lat": 52.9833,
+            "lon": 49.4333
+          },
+          "RSM00028225": {
+            "name": "PERM' (28225-1)",
+            "lat": 57.9583,
+            "lon": 56.1972
+          },
+          "RSM00028275": {
+            "name": "TOBOL'SK",
+            "lat": 58.15,
+            "lon": 68.25
+          },
+          "RSM00028445": {
+            "name": "EKATERINBURG (VERHNEE DUBROVO)",
+            "lat": 56.7333,
+            "lon": 61.0667
+          },
+          "RSM00028661": {
+            "name": "KURGAN",
+            "lat": 55.4567,
+            "lon": 65.4011
+          },
+          "RSM00028695": {
+            "name": "OMSK (RS)",
+            "lat": 54.9333,
+            "lon": 73.4
+          },
+          "RSM00028722": {
+            "name": "UFA-DIOMA",
+            "lat": 54.7106,
+            "lon": 55.815
+          },
+          "RSM00029231": {
+            "name": "KOLPASEVO",
+            "lat": 58.3167,
+            "lon": 82.95
+          },
+          "RSM00029263": {
+            "name": "ENISEJSK",
+            "lat": 58.4528,
+            "lon": 92.2028
+          },
+          "RSM00029282": {
+            "name": "BOGUCANY",
+            "lat": 58.3833,
+            "lon": 97.45
+          },
+          "RSM00029572": {
+            "name": "EMEL' YANOVO",
+            "lat": 56.1806,
+            "lon": 92.6056
+          },
+          "RSM00029612": {
+            "name": "BARABINSK",
+            "lat": 55.3544,
+            "lon": 78.3083
+          },
+          "RSM00029634": {
+            "name": "NOVOSIBIRSK",
+            "lat": 54.9667,
+            "lon": 82.95
+          },
+          "RSM00029698": {
+            "name": "NIZHNEUDINSK",
+            "lat": 54.8833,
+            "lon": 99.0333
+          },
+          "RSM00029839": {
+            "name": "BARNAUL (29839-0)",
+            "lat": 53.5,
+            "lon": 83.8333
+          },
+          "RSM00029862": {
+            "name": "ABAKAN",
+            "lat": 53.7667,
+            "lon": 91.3167
+          },
+          "RSM00030054": {
+            "name": "VITIM",
+            "lat": 59.45,
+            "lon": 112.5833
+          },
+          "RSM00030230": {
+            "name": "KIRENSK",
+            "lat": 57.7667,
+            "lon": 108.0667
+          },
+          "RSM00030309": {
+            "name": "BRATSK",
+            "lat": 56.2833,
+            "lon": 101.75
+          },
+          "RSM00030372": {
+            "name": "CHARA",
+            "lat": 56.9,
+            "lon": 118.2667
+          },
+          "RSM00030557": {
+            "name": "BAGDARIN (RS)",
+            "lat": 54.4667,
+            "lon": 113.5833
+          },
+          "RSM00030635": {
+            "name": "UST'-BARGUZIN",
+            "lat": 53.4167,
+            "lon": 109.0167
+          },
+          "RSM00030673": {
+            "name": "MOGOCHA",
+            "lat": 53.75,
+            "lon": 119.7333
+          },
+          "RSM00030715": {
+            "name": "ANGARSK",
+            "lat": 52.4833,
+            "lon": 103.85
+          },
+          "RSM00030758": {
+            "name": "CHITA",
+            "lat": 52.0833,
+            "lon": 113.4833
+          },
+          "RSM00030935": {
+            "name": "KRASNYJ CHIKOJ",
+            "lat": 50.3667,
+            "lon": 108.75
+          },
+          "RSM00030965": {
+            "name": "BORZYA",
+            "lat": 50.4,
+            "lon": 116.5167
+          },
+          "RSM00031004": {
+            "name": "ALDAN",
+            "lat": 58.6167,
+            "lon": 125.3667
+          },
+          "RSM00031088": {
+            "name": "OHOTSK",
+            "lat": 59.3667,
+            "lon": 143.2
+          },
+          "RSM00031300": {
+            "name": "ZEJA",
+            "lat": 53.7414,
+            "lon": 127.2764
+          },
+          "RSM00031369": {
+            "name": "NIKOLAEVSK-NA-AMURE",
+            "lat": 53.1475,
+            "lon": 140.6939
+          },
+          "RSM00031510": {
+            "name": "BLAGOVESCETNSK",
+            "lat": 50.2803,
+            "lon": 127.4783
+          },
+          "RSM00031538": {
+            "name": "SUTUR",
+            "lat": 50.0667,
+            "lon": 132.1333
+          },
+          "RSM00031736": {
+            "name": "HABAROVSK (31736-0)",
+            "lat": 48.5333,
+            "lon": 135.2333
+          },
+          "RSM00031770": {
+            "name": "SOVETSKAYA GAVAN",
+            "lat": 49.0,
+            "lon": 140.3
+          },
+          "RSM00031873": {
+            "name": "DAL'NERECHENSK",
+            "lat": 45.8667,
+            "lon": 133.7333
+          },
+          "RSM00031977": {
+            "name": "VLADIVOSTOK (SAD GOROD)",
+            "lat": 43.2667,
+            "lon": 132.05
+          },
+          "RSM00032061": {
+            "name": "ALEKSANDROVSK-SAHALINSKIJ",
+            "lat": 50.9,
+            "lon": 142.1667
+          },
+          "RSM00032098": {
+            "name": "PORONAJSK",
+            "lat": 49.2167,
+            "lon": 143.1
+          },
+          "RSM00032215": {
+            "name": "SEVERO-KURIL'SK",
+            "lat": 50.6833,
+            "lon": 156.1333
+          },
+          "RSM00032389": {
+            "name": "KLJUCHI",
+            "lat": 56.3167,
+            "lon": 160.8333
+          },
+          "RSM00032477": {
+            "name": "SOBOLEVO",
+            "lat": 54.3,
+            "lon": 155.9167
+          },
+          "RSM00032540": {
+            "name": "PETROPAVLOVSK-KAMCHATSKIJ",
+            "lat": 53.0833,
+            "lon": 158.5833
+          },
+          "RSM00032618": {
+            "name": "OSTROV BERINGA",
+            "lat": 55.2,
+            "lon": 165.9833
+          },
+          "RSM00034009": {
+            "name": "KURSK",
+            "lat": 51.7667,
+            "lon": 36.1667
+          },
+          "RSM00034122": {
+            "name": "VORONEZ (34122-0)",
+            "lat": 51.65,
+            "lon": 39.25
+          },
+          "RSM00034172": {
+            "name": "SARATOV (34170-1)",
+            "lat": 51.5567,
+            "lon": 46.0394
+          },
+          "RSM00034247": {
+            "name": "KALACH",
+            "lat": 50.4167,
+            "lon": 41.05
+          },
+          "RSM00034467": {
+            "name": "VOLGOGRAD (34467-1)",
+            "lat": 48.7833,
+            "lon": 44.3333
+          },
+          "RSM00034731": {
+            "name": "ROSTOV-NA-DONU (34731-1)",
+            "lat": 47.25,
+            "lon": 39.8167
+          },
+          "RSM00034858": {
+            "name": "DIVNOE",
+            "lat": 45.9167,
+            "lon": 43.35
+          },
+          "RSM00034882": {
+            "name": "ASTRAHAN' (34882-1)",
+            "lat": 46.2833,
+            "lon": 47.9833
+          },
+          "RSM00035121": {
+            "name": "ORENBURG",
+            "lat": 51.6925,
+            "lon": 55.0783
+          },
+          "RSM00036096": {
+            "name": "KYZYL",
+            "lat": 51.7167,
+            "lon": 94.5
+          },
+          "RSM00037011": {
+            "name": "TUAPSE (37011-1)",
+            "lat": 44.1,
+            "lon": 39.0333
+          },
+          "RSM00037055": {
+            "name": "MINERAL'NYE VODY (37055-1)",
+            "lat": 44.2167,
+            "lon": 43.1
+          },
+          "SAM00040373": {
+            "name": "AL QAISUMAH AIRPORT",
+            "lat": 28.3306,
+            "lon": 46.1234
+          },
+          "SAM00040375": {
+            "name": "TABUK AIRPORT",
+            "lat": 28.3672,
+            "lon": 36.6043
+          },
+          "SAM00040394": {
+            "name": "HAIL AIRPORT",
+            "lat": 27.435,
+            "lon": 41.6902
+          },
+          "SAM00040417": {
+            "name": "KING FAHD AIRPORT",
+            "lat": 26.4461,
+            "lon": 49.8097
+          },
+          "SAM00040430": {
+            "name": "AL MADINA AIRPORT",
+            "lat": 24.5588,
+            "lon": 39.6999
+          },
+          "SAM00041024": {
+            "name": "KING ABDULAZIZ AIRPORT",
+            "lat": 21.6576,
+            "lon": 39.1857
+          },
+          "SAM00041112": {
+            "name": "ABHA",
+            "lat": 18.2333,
+            "lon": 42.65
+          },
+          "SFM00068263": {
+            "name": "PRETORIA (IRENE)",
+            "lat": -25.9105,
+            "lon": 28.2106
+          },
+          "SFM00068424": {
+            "name": "UPINGTON",
+            "lat": -28.4111,
+            "lon": 21.2641
+          },
+          "SFM00068442": {
+            "name": "BLOEMFONTEIN AIRPORT",
+            "lat": -29.1039,
+            "lon": 26.2981
+          },
+          "SFM00068512": {
+            "name": "SPRINGBOK",
+            "lat": -29.6694,
+            "lon": 17.8788
+          },
+          "SFM00068592": {
+            "name": "KING SHAKA INT'L AIRPORT",
+            "lat": -29.6018,
+            "lon": 31.1239
+          },
+          "SFM00068816": {
+            "name": "CAPE TOWN INTNL. AIRPORT",
+            "lat": -33.9631,
+            "lon": 18.6023
+          },
+          "SFM00068842": {
+            "name": "PORT ELIZABETH",
+            "lat": -33.9864,
+            "lon": 25.6164
+          },
+          "SHM00061901": {
+            "name": "ST. HELENA IS.",
+            "lat": -15.9419,
+            "lon": -5.6672
+          },
+          "SHM00068906": {
+            "name": "GOUGH ISLAND",
+            "lat": -40.3495,
+            "lon": -9.8804
+          },
+          "SIM00014015": {
+            "name": "LJUBLJANA/BEZIGRAD",
+            "lat": 46.0655,
+            "lon": 14.5124
+          },
+          "SNM00048698": {
+            "name": "SINGAPORE/CHANGI AIRPORT",
+            "lat": 1.3679,
+            "lon": 103.9824
+          },
+          "SPM00008001": {
+            "name": "LA CORUNA",
+            "lat": 43.3658,
+            "lon": -8.4214
+          },
+          "SPM00008023": {
+            "name": "SANTANDER",
+            "lat": 43.4911,
+            "lon": -3.8006
+          },
+          "SPM00008190": {
+            "name": "BARCELONA SERVEI",
+            "lat": 41.3844,
+            "lon": 2.1181
+          },
+          "SPM00008221": {
+            "name": "MADRID/BARAJAS",
+            "lat": 40.4667,
+            "lon": -3.5556
+          },
+          "SPM00008302": {
+            "name": "MALLORCA-SON BONET",
+            "lat": 39.6058,
+            "lon": 2.7067
+          },
+          "SPM00008383": {
+            "name": "HUELVA",
+            "lat": 37.2783,
+            "lon": -6.9117
+          },
+          "SPM00008430": {
+            "name": "MURCIA",
+            "lat": 38.0019,
+            "lon": -1.1708
+          },
+          "SPM00060018": {
+            "name": "TENERIFE-GUIMAR",
+            "lat": 28.3183,
+            "lon": -16.3822
+          },
+          "SVM00001004": {
+            "name": "NY-ALESUND II",
+            "lat": 78.9233,
+            "lon": 11.9222
+          },
+          "SVM00001028": {
+            "name": "BJORNOYA",
+            "lat": 74.5167,
+            "lon": 19.0047
+          },
+          "SWM00002185": {
+            "name": "LULEA-KALLAX (2185-0)",
+            "lat": 65.5433,
+            "lon": 22.1144
+          },
+          "SWM00002365": {
+            "name": "SUNDSVALL HARNOSAND (2365-0)",
+            "lat": 62.5317,
+            "lon": 17.4361
+          },
+          "SWM00002591": {
+            "name": "VISBY AEROLOGISKA STATION",
+            "lat": 57.65,
+            "lon": 18.35
+          },
+          "SZM00006610": {
+            "name": "PAYERNE (6610-0)",
+            "lat": 46.8116,
+            "lon": 6.9425
+          },
+          "TDM00078970": {
+            "name": "PIARCO INT. AIRPORT; TRINIDAD",
+            "lat": 10.5917,
+            "lon": -61.3432
+          },
+          "THM00048327": {
+            "name": "CHIANG MAI",
+            "lat": 18.7706,
+            "lon": 98.9683
+          },
+          "THM00048378": {
+            "name": "PHITSANULOK",
+            "lat": 16.7961,
+            "lon": 100.2758
+          },
+          "THM00048381": {
+            "name": "KHON KAEN",
+            "lat": 16.4608,
+            "lon": 102.7894
+          },
+          "THM00048407": {
+            "name": "UBON RATCHATHANI",
+            "lat": 15.25,
+            "lon": 104.8667
+          },
+          "THM00048431": {
+            "name": "NAKHON RATCHASIMA",
+            "lat": 14.9681,
+            "lon": 102.0858
+          },
+          "THM00048453": {
+            "name": "BANGNA AGROMET",
+            "lat": 13.6664,
+            "lon": 100.6061
+          },
+          "THM00048477": {
+            "name": "SATTAHIP",
+            "lat": 12.6914,
+            "lon": 100.9853
+          },
+          "THM00048480": {
+            "name": "CHANTHA BURI",
+            "lat": 12.6094,
+            "lon": 102.1039
+          },
+          "THM00048500": {
+            "name": "PRACHUAP KHIRIKHAN",
+            "lat": 11.835,
+            "lon": 99.8103
+          },
+          "THM00048551": {
+            "name": "SURAT THANI",
+            "lat": 9.1342,
+            "lon": 99.1519
+          },
+          "THM00048565": {
+            "name": "PHUKET AIRPORT",
+            "lat": 8.145,
+            "lon": 98.3144
+          },
+          "THM00048568": {
+            "name": "SONGKHLA",
+            "lat": 7.1819,
+            "lon": 100.6075
+          },
+          "TOM00065387": {
+            "name": "LOME",
+            "lat": 6.1667,
+            "lon": 1.25
+          },
+          "TSM00060715": {
+            "name": "TUNIS-CARTHAGE",
+            "lat": 36.8507,
+            "lon": 10.2147
+          },
+          "TSM00060760": {
+            "name": "TOZEUR",
+            "lat": 33.9167,
+            "lon": 8.1667
+          },
+          "TUM00017030": {
+            "name": "SAMSUN BOLGE",
+            "lat": 41.3443,
+            "lon": 36.2558
+          },
+          "TUM00017064": {
+            "name": "ISTANBUL BOLGE",
+            "lat": 40.9113,
+            "lon": 29.1558
+          },
+          "TUM00017095": {
+            "name": "ERZURUM BOLGE",
+            "lat": 39.9058,
+            "lon": 41.2544
+          },
+          "TUM00017130": {
+            "name": "ANKARA BOLGE",
+            "lat": 39.9724,
+            "lon": 32.864
+          },
+          "TUM00017196": {
+            "name": "KAYSERI BOLGE",
+            "lat": 38.6895,
+            "lon": 35.5
+          },
+          "TUM00017220": {
+            "name": "IZMIR BOLGE",
+            "lat": 38.3949,
+            "lon": 27.0819
+          },
+          "TUM00017240": {
+            "name": "ISPARTA",
+            "lat": 37.7851,
+            "lon": 30.5667
+          },
+          "TUM00017351": {
+            "name": "ADANA BOLGE",
+            "lat": 37.0041,
+            "lon": 35.3443
+          },
+          "UCM00078988": {
+            "name": "HATO AIRPORT; CURACAO",
+            "lat": 12.2,
+            "lon": -68.9667
+          },
+          "UKM00003005": {
+            "name": "LERWICK",
+            "lat": 60.1392,
+            "lon": -1.1847
+          },
+          "UKM00003023": {
+            "name": "SOUTH UIST RANGE",
+            "lat": 57.3575,
+            "lon": -7.385
+          },
+          "UKM00003238": {
+            "name": "ALBEMARLE",
+            "lat": 55.0197,
+            "lon": -1.8817
+          },
+          "UKM00003354": {
+            "name": "NOTTINGHAM",
+            "lat": 53.0056,
+            "lon": -1.2511
+          },
+          "UKM00003502": {
+            "name": "ABERPORTH",
+            "lat": 52.1394,
+            "lon": -4.5711
+          },
+          "UKM00003743": {
+            "name": "LARKHILL",
+            "lat": 51.2017,
+            "lon": -1.8058
+          },
+          "UKM00003808": {
+            "name": "CAMBORNE",
+            "lat": 50.2183,
+            "lon": -5.3275
+          },
+          "UKM00003882": {
+            "name": "HERSTMONCEUX",
+            "lat": 50.8994,
+            "lon": 0.3169
+          },
+          "UKM00003918": {
+            "name": "CASTOR BAY",
+            "lat": 54.502,
+            "lon": -6.3429
+          },
+          "USM00070026": {
+            "name": "BARROW/W. POST W. ROGERS",
+            "lat": 71.2889,
+            "lon": -156.7833
+          },
+          "USM00070133": {
+            "name": "KOTZEBUE; RALPH WIEN",
+            "lat": 66.8864,
+            "lon": -162.6133
+          },
+          "USM00070200": {
+            "name": "NOME; AK",
+            "lat": 64.5072,
+            "lon": -165.4347
+          },
+          "USM00070219": {
+            "name": "BETHEL/BETHEL AIRPORT; AK",
+            "lat": 60.785,
+            "lon": -161.84
+          },
+          "USM00070231": {
+            "name": "MCGRATH; AK",
+            "lat": 62.9583,
+            "lon": -155.5977
+          },
+          "USM00070261": {
+            "name": "FAIRBANKS/INT.; AK",
+            "lat": 64.8161,
+            "lon": -147.8766
+          },
+          "USM00070273": {
+            "name": "ANCHORAGE/INT.; AK",
+            "lat": 61.1567,
+            "lon": -149.9863
+          },
+          "USM00070316": {
+            "name": "COLD BAY; AK",
+            "lat": 55.2011,
+            "lon": -162.7163
+          },
+          "USM00070326": {
+            "name": "KING SALMON; AK",
+            "lat": 58.6794,
+            "lon": -156.6683
+          },
+          "USM00070350": {
+            "name": "KODIAK; AK",
+            "lat": 57.7431,
+            "lon": -152.4866
+          },
+          "USM00070361": {
+            "name": "YAKUTAT; AK",
+            "lat": 59.5167,
+            "lon": -139.6666
+          },
+          "USM00070398": {
+            "name": "ANNETTE ISLAND; AK",
+            "lat": 55.0389,
+            "lon": -131.5777
+          },
+          "USM00070414": {
+            "name": "SHEMYA AFB",
+            "lat": 52.7167,
+            "lon": 174.1
+          },
+          "USM00072201": {
+            "name": "KEY WEST/INT.; FL",
+            "lat": 24.5531,
+            "lon": -81.7886
+          },
+          "USM00072202": {
+            "name": "MIAMI; FL (72202-0)",
+            "lat": 25.75,
+            "lon": -80.3833
+          },
+          "USM00072206": {
+            "name": "JACKSONVILLE/INTNL.; FL.",
+            "lat": 30.4839,
+            "lon": -81.7011
+          },
+          "USM00072208": {
+            "name": "CHARLESTON/MUN.; SC.",
+            "lat": 32.895,
+            "lon": -80.0275
+          },
+          "USM00072210": {
+            "name": "TAMPA BAY AREA; FL.",
+            "lat": 27.7053,
+            "lon": -82.4006
+          },
+          "USM00072215": {
+            "name": "PEACHTREE CITY; GA.",
+            "lat": 33.3558,
+            "lon": -84.5672
+          },
+          "USM00072221": {
+            "name": "VALPARAISO/EGLIN AFB; FL.",
+            "lat": 30.4833,
+            "lon": -86.5167
+          },
+          "USM00072230": {
+            "name": "BIRMINGHAM; AL",
+            "lat": 33.1789,
+            "lon": -86.7822
+          },
+          "USM00072233": {
+            "name": "SLIDELL/MUN. LA",
+            "lat": 30.3369,
+            "lon": -89.825
+          },
+          "USM00072235": {
+            "name": "JACKSON/ALLEN C. THOMPSON FIEL",
+            "lat": 32.3189,
+            "lon": -90.08
+          },
+          "USM00072240": {
+            "name": "LAKE CHARLES/MUN.; LA.",
+            "lat": 30.1253,
+            "lon": -93.2161
+          },
+          "USM00072248": {
+            "name": "SHREVEPORT/REG.; LA.",
+            "lat": 32.4511,
+            "lon": -93.8414
+          },
+          "USM00072249": {
+            "name": "FORT WORTH; TX.",
+            "lat": 32.835,
+            "lon": -97.2986
+          },
+          "USM00072250": {
+            "name": "BROWNSVILLE/INT.; TX",
+            "lat": 25.9167,
+            "lon": -97.4192
+          },
+          "USM00072251": {
+            "name": "CORPUS CHRISTI/INT.; TX.",
+            "lat": 27.7789,
+            "lon": -97.5055
+          },
+          "USM00072261": {
+            "name": "DEL RIO/INT.; TX.",
+            "lat": 29.3744,
+            "lon": -100.9183
+          },
+          "USM00072265": {
+            "name": "MIDLAND/MIDLAND REG. AIRTERM",
+            "lat": 31.9425,
+            "lon": -102.1891
+          },
+          "USM00072274": {
+            "name": "TUCSON; AZ",
+            "lat": 32.2278,
+            "lon": -110.9558
+          },
+          "USM00072293": {
+            "name": "SAN DIEGO/MIRAMAR; NAS; CA.",
+            "lat": 32.8333,
+            "lon": -117.1166
+          },
+          "USM00072305": {
+            "name": "NEWPORT; NC.",
+            "lat": 34.7761,
+            "lon": -76.8767
+          },
+          "USM00072317": {
+            "name": "GREENSBORO/G.-HIGH PT.; NC.",
+            "lat": 36.0981,
+            "lon": -79.9428
+          },
+          "USM00072318": {
+            "name": "BLACKSBURG; VA.",
+            "lat": 37.2039,
+            "lon": -80.4142
+          },
+          "USM00072327": {
+            "name": "NASHVILLE/METROPOLITAN; TN.",
+            "lat": 36.2333,
+            "lon": -86.55
+          },
+          "USM00072340": {
+            "name": "LITTLE ROCK/ADAMS FLD; AR.",
+            "lat": 34.835,
+            "lon": -92.2594
+          },
+          "USM00072357": {
+            "name": "NORMAN/MAX WESTHEIMER A; OK.",
+            "lat": 35.1808,
+            "lon": -97.4378
+          },
+          "USM00072363": {
+            "name": "AMARILLO/INTL.; TX.",
+            "lat": 35.2331,
+            "lon": -101.7091
+          },
+          "USM00072364": {
+            "name": "SANTA TERESA; NM.",
+            "lat": 31.8728,
+            "lon": -106.698
+          },
+          "USM00072365": {
+            "name": "ALBUQUERQUE/INT.; NM.",
+            "lat": 35.0378,
+            "lon": -106.6219
+          },
+          "USM00072376": {
+            "name": "FLAGSTAFF; AZ",
+            "lat": 35.23,
+            "lon": -111.8216
+          },
+          "USM00072381": {
+            "name": "EDWARDS AFB; CA.",
+            "lat": 34.9167,
+            "lon": -117.9
+          },
+          "USM00072388": {
+            "name": "LAS VEGAS",
+            "lat": 36.0471,
+            "lon": -115.1846
+          },
+          "USM00072393": {
+            "name": "VANDENBERG AFB; CA. (72393-0)",
+            "lat": 34.75,
+            "lon": -120.5666
+          },
+          "USM00072403": {
+            "name": "WASHINGTON/DULLES INT.; VA.",
+            "lat": 38.95,
+            "lon": -77.45
+          },
+          "USM00072426": {
+            "name": "WILMINGTON; OH.",
+            "lat": 39.4214,
+            "lon": -83.8217
+          },
+          "USM00072440": {
+            "name": "SPRINGFIELD/MUN.; MO.",
+            "lat": 37.2347,
+            "lon": -93.4014
+          },
+          "USM00072451": {
+            "name": "DODGE CITY/MUN.; KS.",
+            "lat": 37.7614,
+            "lon": -99.9686
+          },
+          "USM00072456": {
+            "name": "TOPEKA/MUN.; KS.",
+            "lat": 39.0722,
+            "lon": -95.6305
+          },
+          "USM00072476": {
+            "name": "GRAND JUNCTION/WALKER FIELD; C",
+            "lat": 39.12,
+            "lon": -108.525
+          },
+          "USM00072489": {
+            "name": "RENO; NV.",
+            "lat": 39.5681,
+            "lon": -119.7966
+          },
+          "USM00072493": {
+            "name": "OAKLAND/METROP. OAKLAND INT.;",
+            "lat": 37.7444,
+            "lon": -122.2236
+          },
+          "USM00072501": {
+            "name": "UPTON; NY.",
+            "lat": 40.865,
+            "lon": -72.8628
+          },
+          "USM00072518": {
+            "name": "ALBANY COUNTY AIRPORT; NY.",
+            "lat": 42.75,
+            "lon": -73.8
+          },
+          "USM00072520": {
+            "name": "PITTSBURGH/GREATER PITTSBURGH",
+            "lat": 40.5167,
+            "lon": -80.2167
+          },
+          "USM00072528": {
+            "name": "BUFFALO/GREATER BUFFALO INT.;",
+            "lat": 42.9411,
+            "lon": -78.7189
+          },
+          "USM00072558": {
+            "name": "VALLEY; NE.",
+            "lat": 41.32,
+            "lon": -96.3669
+          },
+          "USM00072562": {
+            "name": "NORTH PLATTE/LEE BIRD; NE.",
+            "lat": 41.1328,
+            "lon": -100.7
+          },
+          "USM00072572": {
+            "name": "SALT LAKE CITY/INTNL UT.",
+            "lat": 40.7722,
+            "lon": -111.9552
+          },
+          "USM00072582": {
+            "name": "ELKO; NV.",
+            "lat": 40.86,
+            "lon": -115.7422
+          },
+          "USM00072597": {
+            "name": "MEDFORD/MEDFORD-JACKSON COUNTY",
+            "lat": 42.3769,
+            "lon": -122.8822
+          },
+          "USM00072632": {
+            "name": "WHITE LAKE; MI.",
+            "lat": 42.6989,
+            "lon": -83.4714
+          },
+          "USM00072634": {
+            "name": "GAYLORD; MI.",
+            "lat": 44.9075,
+            "lon": -84.7189
+          },
+          "USM00072645": {
+            "name": "GREEN BAY/A.-STRAUBEL; WI.",
+            "lat": 44.4986,
+            "lon": -88.1119
+          },
+          "USM00072649": {
+            "name": "CHANHASSEN; MN.",
+            "lat": 44.8497,
+            "lon": -93.5647
+          },
+          "USM00072659": {
+            "name": "ABERDEEN/REG.; SD.",
+            "lat": 45.4556,
+            "lon": -98.4133
+          },
+          "USM00072662": {
+            "name": "RAPID CITY/REGIONAL AIRPORT; S",
+            "lat": 44.0453,
+            "lon": -103.0569
+          },
+          "USM00072672": {
+            "name": "RIVERTON; WY.",
+            "lat": 43.0647,
+            "lon": -108.4766
+          },
+          "USM00072681": {
+            "name": "BOISE/MUN.; ID.",
+            "lat": 43.5672,
+            "lon": -116.2113
+          },
+          "USM00072694": {
+            "name": "SALEM/MCNARY; OR.",
+            "lat": 44.9092,
+            "lon": -123.0083
+          },
+          "USM00072712": {
+            "name": "CARIBOU/MUN.; ME.",
+            "lat": 46.8683,
+            "lon": -68.0136
+          },
+          "USM00072747": {
+            "name": "INT.FALLS/FALLS INT. MN.",
+            "lat": 48.5647,
+            "lon": -93.3975
+          },
+          "USM00072764": {
+            "name": "BISMARCK/MUN.; ND.",
+            "lat": 46.7717,
+            "lon": -100.7594
+          },
+          "USM00072768": {
+            "name": "GLASGOW/INT.; MT.",
+            "lat": 48.2067,
+            "lon": -106.6255
+          },
+          "USM00072776": {
+            "name": "GREAT FALLS; MT.",
+            "lat": 47.4614,
+            "lon": -111.3847
+          },
+          "USM00072786": {
+            "name": "SPOKANE; WA.",
+            "lat": 47.6806,
+            "lon": -117.6266
+          },
+          "USM00072797": {
+            "name": "QUILLAYUTE; WA.",
+            "lat": 47.9339,
+            "lon": -124.5602
+          },
+          "USM00074003": {
+            "name": "DUGWAY PRVGR",
+            "lat": 40.1667,
+            "lon": -112.9333
+          },
+          "USM00074004": {
+            "name": "YUMA PROVING GROUNDS AZ",
+            "lat": 32.8356,
+            "lon": -114.4
+          },
+          "USM00074005": {
+            "name": "YUMA PRVGR",
+            "lat": 32.8636,
+            "lon": -114.033
+          },
+          "USM00074389": {
+            "name": "GRAY; ME.",
+            "lat": 43.8925,
+            "lon": -70.2572
+          },
+          "USM00074455": {
+            "name": "QUAD CITY; IA.",
+            "lat": 41.6114,
+            "lon": -90.5817
+          },
+          "USM00074560": {
+            "name": "LINCOLN; IL.",
+            "lat": 40.1517,
+            "lon": -89.3383
+          },
+          "USM00074612": {
+            "name": "CHINA LAKE; NAF; CA.",
+            "lat": 35.6833,
+            "lon": -117.6833
+          },
+          "USM00074626": {
+            "name": "WFO PHOENIX;",
+            "lat": 33.45,
+            "lon": -111.95
+          },
+          "USM00074646": {
+            "name": "LAMONT",
+            "lat": 36.6,
+            "lon": -97.5
+          },
+          "USM00074794": {
+            "name": "CAPE KENNEDY",
+            "lat": 28.4667,
+            "lon": -80.55
+          },
+          "USM00091165": {
+            "name": "LIHUE; KAUAI; HAWAII",
+            "lat": 21.9933,
+            "lon": -159.3466
+          },
+          "USM00091285": {
+            "name": "HILO HI; HAWAII",
+            "lat": 19.7183,
+            "lon": -155.0583
+          },
+          "UVM00043243": {
+            "name": "KAVALI",
+            "lat": 14.9167,
+            "lon": 0.008
+          },
+          "UVM00065503": {
+            "name": "OUAGADOUGOU",
+            "lat": 12.35,
+            "lon": -1.5167
+          },
+          "VMM00048820": {
+            "name": "HA NOI",
+            "lat": 21.0333,
+            "lon": 105.8
+          },
+          "VMM00048839": {
+            "name": "BACH LONG VI (RADIOSONDE)",
+            "lat": 20.1294,
+            "lon": 107.7226
+          },
+          "VMM00048845": {
+            "name": "VINH",
+            "lat": 18.6667,
+            "lon": 105.6833
+          },
+          "VMM00048855": {
+            "name": "DA NANG",
+            "lat": 16.0667,
+            "lon": 108.35
+          },
+          "VMM00048870": {
+            "name": "QUY NHON",
+            "lat": 13.7667,
+            "lon": 109.2167
+          },
+          "VMM00048877": {
+            "name": "NHA TRANG",
+            "lat": 12.2167,
+            "lon": 109.2167
+          },
+          "VMM00048887": {
+            "name": "PHAN THIET",
+            "lat": 10.9333,
+            "lon": 108.1
+          },
+          "VMM00048900": {
+            "name": "TAN SON HOA",
+            "lat": 10.8167,
+            "lon": 106.6667
+          },
+          "VMM00048914": {
+            "name": "CA MAU",
+            "lat": 9.1833,
+            "lon": 105.15
+          },
+          "WIM00060096": {
+            "name": "DAKHLA",
+            "lat": 23.7111,
+            "lon": -15.9308
+          },
+          "XXM00084629": {
+            "name": "LAS PALMAS",
+            "lat": -12.15,
+            "lon": -0.0077
+          },
+          "ZZV0000JPBN": {
+            "name": "KEIFU MARU",
+            "lat": null,
+            "lon": null
+          },
+          "ZZV0000SMLQ": {
+            "name": "ODEN",
+            "lat": null,
+            "lon": null
+          },
+          "ZZV000DSQL7": {
+            "name": "ARAON",
+            "lat": null,
+            "lon": null
+          },
+          "ZZV00ASDE09": {
+            "name": "ASDE09",
+            "lat": null,
+            "lon": null
+          }
+        },
+        "metadata": "https://www.ncei.noaa.gov/pub/data/igra/igra2-station-list.txt"
+      },
+      "license": "unknown; check provider terms before operational use",
+      "provenance": {
+        "source_url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-y2d/",
+        "retrieved": "2026-12-20",
+        "verified": "partial",
+        "notes": "Official catalog HTTP 200; availability varies by time, location and level."
+      },
+      "id": "d-0001",
+      "status": "active",
+      "added": "2026-12-20",
+      "updated": "2026-12-20"
+    },
+    {
+      "category": "dataset",
+      "title": "Open-Meteo Ensemble API",
+      "url": "https://open-meteo.com/en/docs/ensemble-api",
+      "fields": {
+        "models": {
+          "dwd_icon_seamless_eps": "DWD ICON EPS Seamless",
+          "dwd_icon_global_eps": "DWD ICON EPS Global",
+          "dwd_icon_global_eps_native": "DWD ICON EPS Global Native",
+          "dwd_icon_eu_eps": "DWD ICON EPS EU",
+          "dwd_icon_eu_eps_native": "DWD ICON EPS EU Native",
+          "dwd_icon_d2_eps": "DWD ICON EPS D2",
+          "dwd_icon_d2_eps_native": "DWD ICON EPS D2 Native",
+          "ncep_gefs_seamless": "GFS Ensemble Seamless",
+          "ncep_gefs025": "GFS Ensemble 0.25°",
+          "ncep_gefs05": "GFS Ensemble 0.5°",
+          "ncep_aigefs025": "AIGEFS 0.25°",
+          "ncep_rrfs_conus_ensemble": "RRFS CONUS",
+          "ecmwf_ifs025_ensemble": "ECMWF IFS 0.25° Ensemble",
+          "ecmwf_ifs_europe_ensemble": "ECMWF IFS 9 km (O1280) Europe Ensemble",
+          "ecmwf_aifs025_ensemble": "ECMWF AIFS 0.25° Ensemble",
+          "ecmwf_aifs_europe_ensemble": "ECMWF AIFS 31 km (N320) Europe Ensemble",
+          "ukmo_global_ensemble_20km": "UK MetOffice Global 20km",
+          "ukmo_uk_ensemble_2km": "UK MetOffice UK 2km",
+          "gem_global_ensemble": "GEM Global Ensemble",
+          "meteoswiss_icon_ch1_ensemble": "MeteoSwiss ICON CH1",
+          "meteoswiss_icon_ch2_ensemble": "MeteoSwiss ICON CH2",
+          "google_weathernext2_ensemble": "Google WeatherNext 2 Ensemble"
+        },
+        "endpoint": "https://ensemble-api.open-meteo.com/v1/ensemble",
+        "pressures": [
+          1000,
+          925,
+          850,
+          700,
+          600,
+          500,
+          400,
+          300,
+          250,
+          200,
+          150,
+          100,
+          50
+        ]
+      },
+      "license": "unknown; check provider terms before operational use",
+      "provenance": {
+        "source_url": "https://open-meteo.com/en/docs/ensemble-api",
+        "retrieved": "2026-12-20",
+        "verified": "partial",
+        "notes": "Official catalog HTTP 200; availability varies by time, location and level."
+      },
+      "id": "d-0002",
+      "status": "active",
+      "added": "2026-12-20",
+      "updated": "2026-12-20"
+    }
+  ]
+}

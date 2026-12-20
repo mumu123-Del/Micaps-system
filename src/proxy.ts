@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sessionAccount, sessionCookie } from '@/lib/webAccounts';
 
 const publicPaths = new Set(['/account', '/api/account', '/favicon.ico']);
-const sharedApi = new Set(['/api/live/grid', '/api/live/field', '/api/live/stations', '/api/live/sounding', '/api/live/observations', '/api/live/cross-section', '/api/live/radar', '/api/live/cloud', '/api/live/cloud-base', '/api/live/nexrad', '/api/idv/source', '/api/idv/volume', '/api/idv/catalog']);
+const sharedApi = new Set(['/api/live/grid', '/api/live/field', '/api/live/stations', '/api/live/sounding', '/api/live/observations', '/api/live/ensemble', '/api/live/cross-section', '/api/live/radar', '/api/live/cloud', '/api/live/cloud-base', '/api/live/nexrad', '/api/idv/source', '/api/idv/volume', '/api/idv/catalog']);
 
 export async function proxy(request: NextRequest) {
   if (process.env.MICAPS_WEB_MODE !== '1') return NextResponse.next();

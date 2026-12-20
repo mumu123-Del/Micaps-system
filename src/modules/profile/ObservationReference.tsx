@@ -1,6 +1,7 @@
+import { EnsembleVerification } from './EnsembleVerification';
 import { useState } from 'react';
 import type { ObservedProfile } from './observations';
-import { observedStations } from './observations';
+import { aliases, observedStations } from './observations';
 import { csvHeader, utc } from './reference';
 type Payload = {
   source: string;
@@ -23,11 +24,25 @@ export function ObservationReference({
     [busy, setBusy] = useState(false),
     [data, setData] = useState<Payload | null>(null),
     [error, setError] = useState('');
+  const [query, search] = useState('');
+  const matches = Object.entries(observedStations).filter(([id, s]) =>
+    `${id} ${s.name} ${aliases[id] ?? ''}`.toUpperCase().includes(query.trim().toUpperCase()),
+  );
   const p = data?.profile;
   const matched =
     p && utc(p.time) === utc(time) && Math.abs(p.lat - lat) <= 0.00001 && Math.abs(p.lon - lon) <= 0.00001;
   return (
     <div className="profile-strip">
+      <input
+        aria-label="搜索探空站"
+        placeholder="站号或站名"
+        disabled={busy}
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
+      <span>
+        匹配 {matches.length}/{Object.keys(observedStations).length}
+      </span>
       <label>
         延迟实测探空站
         <select
@@ -40,9 +55,10 @@ export function ObservationReference({
             setError('');
           }}
         >
-          {Object.entries(observedStations).map(([id, s]) => (
+          {!matches.some(([id]) => id === station) && <option value={station}>当前：{station}</option>}
+          {matches.map(([id, s]) => (
             <option key={id} value={id}>
-              {s.name} · {s.lat}, {s.lon}
+              {id} · {aliases[id]} {s.name} · {s.lat === null ? '移动站' : `${s.lat}, ${s.lon}`}
             </option>
           ))}
         </select>
@@ -59,6 +75,7 @@ export function ObservationReference({
             });
             const payload = await response.json();
             if (!response.ok) throw Error(payload.error ?? '不可用');
+            if (!payload.profile) throw Error('该站暂无完整探空报文');
             setData(payload);
           } catch (e) {
             setError(e instanceof Error ? e.message : '读取失败');
@@ -105,7 +122,8 @@ export function ObservationReference({
           同点同时自动配对
         </button>
       )}
-      {p && !matched && <strong>测站或有效时次不一致，不用于当前检验。日更新归档不是即时实况。</strong>}
+      {p && !matched && <strong>与当前剖面不匹配。下方独立检验使用站点报文坐标及 UTC，不改变当前剖面。</strong>}
+      {p && <EnsembleVerification key={station + p.time} lat={p.lat} lon={p.lon} time={p.time} reference={p.levels} station={station} />}
     </div>
   );
 }

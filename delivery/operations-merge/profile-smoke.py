@@ -35,6 +35,26 @@ with sync_playwright() as p:
     profile.locator('input[type=file]').set_input_files({'name':'fixture.csv','mimeType':'text/csv','buffer':text.encode()})
     profile.locator('tbody tr').first.wait_for()
     assert profile.locator('tbody tr').count()==1
+    search=profile.get_by_label('搜索探空站')
+    search.fill('usm00072357')
+    station=profile.get_by_label('实测探空站',exact=True)
+    station.select_option('USM00072357')
+    assert 'NORMAN' in station.locator('option:checked').inner_text()
+    search.fill('')
+    assert station.locator('option').count()>=814
+    profile.locator('summary').filter(has_text='集合温度检验').click()
+    models=profile.get_by_label('集合模式',exact=True)
+    assert models.locator('option').count()>=22
+    page.route('**/api/live/ensemble?*',lambda route: route.fulfill(json=[{'pressure':500,'members':[14,16]}]))
+    calculate=profile.get_by_role('button',name='计算集合误差')
+    calculate.click()
+    row=profile.locator('[aria-label="集合温度统计"] tbody tr')
+    row.wait_for()
+    assert row.locator('td').all_inner_texts()==['2','15.00','1.00','0.00','0.50']
+    models.select_option('ncep_gefs05')
+    assert not row.count()
+    page.unroute('**/api/live/ensemble?*')
+    print('PASS station search and synthetic ensemble statistics, reset on switch')
     profile.get_by_role('button',name='三模式同层检验',exact=True).click()
     cached=profile.get_by_role('button',name='使用过期缓存复核')
     stats=profile.locator('[aria-label="三模式统计"] tbody tr')

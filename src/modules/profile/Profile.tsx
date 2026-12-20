@@ -7,6 +7,7 @@ import { SkewTChart } from './components/SkewTChart';
 import { HodographChart } from './components/HodographChart';
 import { VerticalErrorChart } from './components/VerticalErrorChart';
 import { computeConvectiveIndices, computeLayerVerification } from './utils/thermo';
+import {EnsembleVerification} from './EnsembleVerification';
 import { Comparison } from './ModelComparison';
 import { ObservationReference } from './ObservationReference';
 import { HeightSection } from './HeightSection';
@@ -309,6 +310,7 @@ function Diagnostics({
               </button>
             </div>
           )}
+          {paired && <EnsembleVerification key={`${lat}/${lon}/${time}/${revision}`} lat={lat} lon={lon} time={time} reference={reference}/>}
           {comparing ? (
             <Comparison
               primary={model}

@@ -1,10 +1,13 @@
 import type { SoundingLevel } from './types/sounding';
-export const observedStations = {
-  CHM00058457: { name: '杭州', lat: 30.2333, lon: 120.1667 },
-  CHM00057494: { name: '武汉', lat: 30.6, lon: 114.05 },
-  CHM00058362: { name: '上海宝山', lat: 31.4167, lon: 121.45 },
-  CHM00054511: { name: '北京', lat: 39.9333, lon: 116.2833 },
-} as const;
+import registry from './catalog/registry.json';
+export const observedStations: Record<string, { name: string; lat: number | null; lon: number | null }> =
+  registry.entries.find((e) => e.fields.stations)!.fields.stations!;
+export const aliases: Record<string, string> = {
+  CHM00058457: '杭州',
+  CHM00057494: '武汉',
+  CHM00058362: '上海宝山',
+  CHM00054511: '北京',
+};
 export type ObservedProfile = { time: string; lat: number; lon: number; levels: SoundingLevel[] };
 /** NOAA IGRA 2.2 fixed-column format. No substitution for removed/missing values. */
 export function parseIgra(text: string, station: string): ObservedProfile[] {

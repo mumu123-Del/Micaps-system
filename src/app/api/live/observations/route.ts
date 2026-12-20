@@ -70,6 +70,7 @@ export async function GET(request: Request) {
       }
       const profiles = await pending.get(station)!;
       item = { at: Date.now(), profiles };
+      if(cache.size>=64)cache.delete(cache.keys().next().value!);
       cache.set(station, item);
     }
     const selected = q.get('time');
