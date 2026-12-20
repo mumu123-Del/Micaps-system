@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {wetBulb,heightProfile,atHeight,crossing,snowLine,phasePotential} from '../../src/modules/profile/winter';
+import {sample} from '../../src/lib/archiveGrid';
+assert.ok(Math.abs(wetBulb(0,100,1000)!)<1e-8);
+assert.ok(wetBulb(10,50,1000)!<10);
+assert.equal(wetBulb(10,null,1000),null);
+const surface={temp:2,rh:100,pressure:1000,precipitation:1,snowfall:0,snowDepth:0};
+const rows=heightProfile([{height:100,pressure:990,temp:1,dewpoint:1,rh:100,windSpeed:1,windDir:0},{height:1100,pressure:890,temp:-4,dewpoint:-4,rh:100,windSpeed:5,windDir:90}],0,surface);
+assert.equal(crossing(rows,'temp'),300);
+assert.equal(atHeight(rows,600)?.temp,-1.5);
+assert.equal(atHeight(rows,-10),null);
+assert.equal(snowLine(rows,{...surface,precipitation:0},0),null);
+assert.equal(snowLine(rows,{...surface,temp:-2},0),0);
+assert.equal(phasePotential(rows,surface),null);
+const regional={field:'test',valid:'',lat:0,lon:10,dx:1,dy:1,width:2,height:2,wrap:false,values:[1,2,3,4]};
+assert.equal(sample(regional,0,11),2);assert.equal(sample(regional,0,15),null);assert.equal(sample(regional,0,-349),2);
+console.log('PASS wet bulb, crossings, no extrapolation, snow missing/precipitation, phase coverage, regional grid bounds');

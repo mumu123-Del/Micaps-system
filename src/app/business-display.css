@@ -1,0 +1,5 @@
+/* Shared desktop chrome around business pages; maps/charts retain their own palettes. */
+.idv-business>nav{background:linear-gradient(#f7f9fc,#d2dce7);color:#1f3d59;border:2px ridge #bdccdb}
+.idv-business>nav :is(a,label,span){color:#254660}.idv-business>nav select{background:white;color:#254660;border:1px inset #a6b8ca}
+.idv-business .ops-business{color:#243e56;background:#edf2f7;border:2px ridge #bbc9d7;min-height:calc(100vh - 50px)}
+.idv-business .ops-business :is(p,a){color:#335978}.idv-business .ops-business article{background:linear-gradient(#fff,#e4edf5);border:2px ridge #b5c6d6}

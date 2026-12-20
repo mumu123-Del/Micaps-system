@@ -1,0 +1,155 @@
+/* Classic desktop chrome; keep the meteorological displays on dark backgrounds. */
+.idv-shell {
+  --micaps-border: #617990;
+  --micaps-border-strong: #8495a5;
+  --micaps-panel: #243544;
+  --micaps-panel-elevated: #30475c;
+  --micaps-panel-hover: #425b71;
+  --micaps-void: #151c25;
+  font-family: Tahoma, 'Microsoft YaHei UI', sans-serif;
+}
+.idv-shell > header,
+.idv-shell > header + div,
+.idv-shell aside > div:first-child,
+.grid-selector,
+.profile-strip {
+  background: linear-gradient(#f7f8fa, #d4dce5);
+  color: #182e45;
+  border: 1px outset #e7edf3;
+}
+.idv-shell > header :is(span, button, svg, input):not([role='menu'] *),
+.idv-shell > header + div :is(button, span, svg),
+.idv-shell aside > div:first-child button {
+  color: #20374e;
+}
+.idv-shell > header :is(button, input):hover,
+.idv-shell > header + div button:hover,
+.idv-shell aside > div:first-child button:hover {
+  background: #b7d1ed;
+}
+.idv-shell > header input,
+.idv-shell > header + div :is(input, select),
+.grid-selector select,
+.profile-strip select {
+  background: #fff;
+  color: #1d3349;
+  border: 1px inset #9caabc;
+  padding: 2px 4px;
+}
+.idv-shell > header + div .active,
+.profile-strip button[aria-pressed='true'],
+.idv-shell aside > div:first-child button[class*='border-sky'] {
+  background: #a9cbe9;
+  border: 1px inset #7f96a9;
+  color: #112f59;
+}
+.idv-shell :is(.tool-icon-btn, .tool-pill-btn),
+.profile-strip button,
+.grid-selector button {
+  background: linear-gradient(#fff, #d6e0e9);
+  border: 1px outset #b9c5d1;
+  border-radius: 2px;
+  color: #1e3a52;
+  cursor: pointer;
+}
+.idv-shell > header .absolute.top-full {
+  background: #edf2f7;
+  color: #1a3145;
+}
+.idv-shell > header .absolute.top-full :is(div, p) {
+  color: #2b4150;
+}
+.idv-shell > header .menu-trigger.open {
+  background: #b9d6f2;
+}
+.idv-shell aside {
+  border: 2px ridge #a6b7c9;
+}
+.grid-selector {
+  padding: 6px 8px;
+  font-size: 11px;
+}
+.grid-selector summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.grid-selector label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-block: 5px;
+}
+.grid-selector select {
+  width: 144px;
+}
+.grid-selector button,
+.profile-strip button {
+  padding: 4px 9px;
+}
+.profile-view {
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+  background: #101c29;
+  color: #edf4fc;
+  overflow: auto;
+  font:
+    12px/1.6 Tahoma,
+    'Microsoft YaHei UI',
+    sans-serif;
+}
+.profile-strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 9px;
+  color: #1b3855;
+}
+.profile-strip strong {
+  color: #873600;
+}
+.profile-strip button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.profile-view table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+.profile-view :is(td, th) {
+  text-align: right;
+  padding: 3px 6px;
+  border: 1px solid #33485d;
+  white-space: nowrap;
+}
+.profile-view th {
+  background: #294762;
+}
+.profile-view p {
+  padding: 6px 10px;
+}
+.profile-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  padding: 10px;
+  gap: 10px;
+}
+.profile-pair > div {
+  min-width: 0;
+  overflow: auto;
+}
+@container (max-width:700px) {
+  .profile-pair {
+    grid-template-columns: 100%;
+  }
+}
+
+/* Account desktop panel shares the IDV-style chrome, with accessible mobile layout. */
+.account-shell{min-height:100vh;display:grid;grid-template-columns:minmax(250px,1fr) minmax(320px,480px);gap:40px;align-items:center;padding:48px max(24px,calc((100vw - 1040px)/2));background:linear-gradient(125deg,#233e5c,#152d47 45%,#d7dfe8 45%);font:14px/1.6 Tahoma,'Microsoft YaHei UI',sans-serif;color:#20374e}
+.account-brand{color:#eff5ff;padding:24px;align-self:center}.account-brand h1{font-size:32px;font-weight:bold;margin:18px 0 6px}.account-subtitle{opacity:.75}.account-brand a{text-decoration:underline}.account-note{display:flex;gap:12px;align-items:flex-start;margin:30px 0;max-width:360px;font-size:12px}.account-note svg{flex-shrink:0}
+.account-panel{background:linear-gradient(#fafcff,#eef2f7);border:2px ridge #c4d1df;padding:28px;box-shadow:0 10px 35px #122d4750}.account-panel h2{font-size:22px;font-weight:bold;margin:18px 0 5px}.account-panel form{margin-top:18px}.account-panel fieldset{display:grid;gap:12px}.account-panel label{display:block}.account-input{display:block;width:100%;background:white;border:1px inset #aabccc;padding:9px 12px;color:#163650}.account-input:focus{outline:2px solid #197fc0;outline-offset:2px}.account-panel small,.account-footer{font-size:12px;color:#51697d}.account-panel details summary{cursor:pointer}.account-panel details label{margin-top:8px}
+.account-password{position:relative}.account-password input{padding-right:44px}.account-password button{position:absolute;right:8px;top:10px}.account-tabs{display:flex;border-bottom:1px solid #9fb1c5}.account-tabs button{flex:1;padding:8px;border:1px outset #b6c5d4;background:#e2e9f1}.account-tabs button[aria-pressed=true]{background:#b8d8f0;border-style:inset}.account-submit{padding:10px;background:#195480;color:white;border:1px outset #8fbada;cursor:pointer}.account-panel button:disabled{opacity:.6;cursor:wait}.account-error{color:#9b203b;margin:12px 0}.account-success{color:#176645;margin:12px 0}.account-footer{margin-top:24px}
+@media(max-width:700px){.account-shell{grid-template-columns:100%;padding:20px;background:linear-gradient(#193c5e 0 240px,#d7dfe8 240px);gap:12px}.account-brand{padding:6px}.account-brand h1{font-size:25px}.account-note{display:none}.account-panel{padding:20px}}

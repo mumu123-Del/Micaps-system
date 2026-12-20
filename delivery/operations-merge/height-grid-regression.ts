@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { onHeight } from '../../src/lib/threddsVolume';
+import { selection } from '../../src/lib/ucarProducts';
+const field={field:'T',projection:'test',valid:'2026-12-20T00:00Z',width:2,height:2,levels:[1000,900,800],levelUnit:'hPa',unit:'K',values:[280,280,280,280,270,270,null,270,260,260,260,260]};
+const z={...field,unit:'gpm',values:[100,100,100,100,600,600,600,600,1100,1100,1100,1100]};
+const p={...field,unit:'Pa',levels:[0],values:[101000,95000,101000,null]};
+const result=onHeight(field,z,p);
+assert.deepEqual(result.values.slice(0,8),[null,null,null,null,277,null,null,null]);
+assert.deepEqual(result.values.slice(12,16),[267,267,null,null]);
+assert.ok(result.values.slice(20).every(v=>v===null));
+assert.throws(()=>onHeight(field,{...z,valid:'other'},p));
+assert.throws(()=>onHeight(field,{...z,levels:[1000,950,800]},p));
+for(const q of ['lead=1','field=unknown','field=u&field=v','url=https://example.org','run=invalid'])assert.equal(selection(new URLSearchParams(q)),null);
+console.log('PASS physical height interpolation, terrain mask, no extrapolation, missing layers and strict selection');

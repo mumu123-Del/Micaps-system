@@ -1,0 +1,155 @@
+{
+  "origin": "http://127.0.0.1:3522",
+  "results": [
+    {
+      "test": "workstation74-controls-toggle",
+      "result": "passed; synthetic fixture only"
+    },
+    {
+      "test": "full-map-language",
+      "language": "zh",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "en",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "ja",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "ko",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "fr",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "de",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "es",
+      "cards": 74
+    },
+    {
+      "test": "full-map-language",
+      "language": "ru",
+      "cards": 74
+    },
+    {
+      "test": "module-smoke",
+      "module": "map",
+      "language": "zh"
+    },
+    {
+      "test": "module-smoke",
+      "module": "point",
+      "language": "en"
+    },
+    {
+      "test": "module-smoke",
+      "module": "outlooks",
+      "language": "ja"
+    },
+    {
+      "test": "module-smoke",
+      "module": "regions",
+      "language": "ko"
+    },
+    {
+      "test": "module-smoke",
+      "module": "space",
+      "language": "fr"
+    },
+    {
+      "test": "module-smoke",
+      "module": "labs",
+      "language": "de"
+    },
+    {
+      "test": "module-smoke",
+      "module": "interactive-map",
+      "language": "es"
+    },
+    {
+      "test": "module-smoke",
+      "module": "compact-map",
+      "language": "ru"
+    },
+    {
+      "test": "module-smoke",
+      "module": "classic-forecast",
+      "language": "zh"
+    },
+    {
+      "test": "module-smoke",
+      "module": "classic-storm",
+      "language": "en"
+    },
+    {
+      "test": "module-smoke",
+      "module": "hazard-console",
+      "language": "ja"
+    },
+    {
+      "test": "module-smoke",
+      "module": "assistant",
+      "language": "ko"
+    },
+    {
+      "test": "module-smoke",
+      "module": "forecast",
+      "language": "fr"
+    },
+    {
+      "test": "module-smoke",
+      "module": "spot",
+      "language": "de"
+    },
+    {
+      "test": "module-smoke",
+      "module": "china",
+      "language": "es"
+    },
+    {
+      "test": "module-smoke",
+      "module": "geohazard",
+      "language": "ru"
+    },
+    {
+      "test": "module-smoke",
+      "module": "simulations",
+      "language": "zh"
+    },
+    {
+      "test": "module-smoke",
+      "module": "storm-center",
+      "language": "en"
+    },
+    {
+      "test": "module-smoke",
+      "module": "developers",
+      "language": "ja"
+    },
+    {
+      "test": "module-smoke",
+      "module": "satellite",
+      "language": "ko"
+    },
+    {
+      "test": "scroll-and-legacy-redirect",
+      "result": "passed"
+    }
+  ],
+  "pageerrors": [],
+  "limits": "UI tests; not all upstream products, algorithms or native Electron"
+}

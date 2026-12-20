@@ -1,0 +1,56 @@
+"""Run against a local production build; CSV is a synthetic test fixture, not observations."""
+import os
+from playwright.sync_api import sync_playwright
+origin = os.environ.get('MICAPS_TEST_ORIGIN','http://127.0.0.1:3507')
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='msedge',headless=True)
+    page=browser.new_page(viewport={'width':1600,'height':950})
+    errors=[]
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.set_default_timeout(65000)
+    page.goto(origin,wait_until='domcontentloaded')
+    page.wait_for_timeout(4000)
+    page.locator('.grid-selector summary').first.click()
+    source=page.get_by_label('格点档案')
+    source.select_option('gfs')
+    page.locator('canvas.leaflet-tile').first.wait_for()
+    page.locator('.grid-selector select').nth(4).select_option('1')
+    page.locator('.leaflet-overlay-pane canvas').first.wait_for()
+    source.select_option('')
+    page.locator('[title*="Hodograph (T)"]').first.click()
+    profile=page.locator('.profile-view')
+    page.locator('.profile-view').get_by_role('button',name='时间–气压剖面',exact=True).click()
+    page.locator('[aria-label="冬季时间—高度探高"]').wait_for()
+    print('PASS winter height section')
+    page.locator('.profile-view').get_by_role('button',name='Skew-T / Hodograph',exact=True).click()
+    profile.locator('svg').nth(1).wait_for()
+    coord=profile.locator('b').first.inner_text().replace(' ','')
+    time=page.get_by_label('剖面有效时次').input_value().removesuffix('Z')+'Z'
+    profile.get_by_role('button',name='时间–气压剖面',exact=True).click()
+    pressure='500'
+    assert profile.locator('tbody tr').filter(has_text='500').count()
+    profile.get_by_role('button',name='误差检验',exact=True).click()
+    assert not profile.locator('table').count()
+    text=f'utc,lat,lon,pressure,height,temp,dewpoint,windDir,windSpeed\n{time},{coord},{pressure},100,15,10,90,5'
+    profile.locator('input[type=file]').set_input_files({'name':'fixture.csv','mimeType':'text/csv','buffer':text.encode()})
+    profile.locator('tbody tr').first.wait_for()
+    assert profile.locator('tbody tr').count()==1
+    profile.get_by_role('button',name='三模式同层检验',exact=True).click()
+    profile.locator('[aria-label="三模式统计"] tbody tr').nth(2).wait_for()
+    matrix=profile.locator('[aria-label="三模式逐层误差"] tbody')
+    assert matrix.locator('td').count()==3
+    profile.get_by_label('矩阵误差要素').select_option('vectorWindError')
+    assert all(float(v)>=0 for v in matrix.locator('td').all_inner_texts())
+    profile.get_by_role('button',name='单模式',exact=False).click()
+    assert profile.locator('[aria-label="误差矩阵"] tbody tr').count()==1
+    print('PASS archive, charts, section, single and three-model CSV verification')
+    for route in ['interactive-map','compact-map']:
+        page.goto(origin+'/operations/'+route,wait_until='domcontentloaded')
+        page.locator('.wd-picker-btn').first.click()
+        page.locator('.wd-meteo-tab').nth(4).click()
+        profile.wait_for()
+        page.get_by_label('剖面模式').select_option('OBS')
+        profile.locator('svg').first.wait_for()
+        print('PASS',route)
+    assert not errors,errors
+    browser.close()

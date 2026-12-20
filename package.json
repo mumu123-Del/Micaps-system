@@ -1,0 +1,53 @@
+{
+  "name": "nextjs-postgresql-template",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "panel:start": "node deploy/panel.cjs",
+    "panel:check": "node deploy/panel.cjs --check",
+    "web:start": "node desktop/web.cjs",
+    "db:push": "drizzle-kit push --config drizzle.config.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@types/leaflet": "^1.9.23",
+    "clsx": "^2.1.1",
+    "d3-geo": "^3.1.2",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.2",
+    "jszip": "^3.10.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.89.0",
+    "next": "16.4.6",
+    "pg": "8.20.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "recharts": "^3.11.3",
+    "seek-bzip": "^2.0.0",
+    "tailwind-merge": "^3.7.3",
+    "topojson-client": "^3.1.0",
+    "undici": "^7.30.5",
+    "world-atlas": "^2.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  }
+}

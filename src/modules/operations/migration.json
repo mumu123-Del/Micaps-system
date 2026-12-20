@@ -1,0 +1,14 @@
+{
+  "inputs": [
+    "vision3",
+    "vision2",
+    "carbon",
+    "carbon last secend",
+    "carbon third",
+    "ds1"
+  ],
+  "namespace": "src/modules/operations",
+  "apiNamespace": "/api/operations",
+  "dsAlias": "ds1",
+  "standaloneShells": false
+}

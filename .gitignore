@@ -1,0 +1,14 @@
+node_modules/
+.next/
+*.tsbuildinfo
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.onnx
+*.grib2
+postgres-data/
+web-tls/
+.env*
+!.env.example

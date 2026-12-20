@@ -1,0 +1,14 @@
+{
+  "type": "offline machine-translated static UI; reports/data not translated",
+  "labels": 1487,
+  "counts": {
+    "zh": 1565,
+    "en": 1565,
+    "ja": 1565,
+    "ko": 1565,
+    "fr": 1565,
+    "de": 1565,
+    "es": 1565,
+    "ru": 1565
+  }
+}
