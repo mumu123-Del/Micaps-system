@@ -4,6 +4,16 @@
 @import "./display.css";
 @import "./business-display.css";
 
+.account-shell,.micaps-notice{height:100dvh;overflow:auto;overflow-wrap:anywhere}
+.account-panel,.account-panel fieldset{min-width:0}
+.account-tabs a{flex:1;padding:10px;text-align:center;background:#e1ebf4}
+.account-tabs a[aria-current]{background:#184c77;color:white}
+.account-switch,.account-panel label a,.micaps-notice a{color:#07578a;text-decoration:underline}
+.micaps-notice{padding:clamp(20px,6vw,86px) max(20px,calc((100vw - 760px)/2));background:#f4f8fc;color:#193751;font:16px/1.85 system-ui,sans-serif}
+.micaps-notice h1{font-size:26px;font-weight:700}
+.micaps-notice h2{font-size:19px;margin:24px 0 8px;font-weight:600}
+.micaps-notice p{margin:12px 0}
+
 :root {
   --micaps-void: #060a12;
   --micaps-bg: #080d18;

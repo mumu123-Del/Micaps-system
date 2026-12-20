@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sessionAccount, sessionCookie } from '@/lib/webAccounts';
 
-const publicPaths = new Set(['/account', '/api/account', '/favicon.ico']);
+const publicPaths = new Set(['/account','/account/register','/legal','/api/account','/favicon.ico','/robots.txt']);
 const sharedApi = new Set(['/api/live/grid', '/api/live/field', '/api/live/stations', '/api/live/sounding', '/api/live/observations', '/api/live/ensemble', '/api/live/cross-section', '/api/live/radar', '/api/live/cloud', '/api/live/cloud-base', '/api/live/nexrad', '/api/idv/source', '/api/idv/volume', '/api/idv/catalog']);
 
 export async function proxy(request: NextRequest) {
@@ -17,6 +17,8 @@ export async function proxy(request: NextRequest) {
     response.headers.set('Cache-Control', 'private, no-store');
     return response;
   };
+  const publicMode = process.env.MICAPS_WEB_PUBLIC === '1';
+  if(path==='/account/admin'||path==='/account/admin-register')return publicMode?error(404,'此入口仅限本机。'):next();
   if (publicPaths.has(path)) return next();
   let account;
   try { account = await sessionAccount(request.cookies.get(sessionCookie)?.value); }
@@ -26,11 +28,11 @@ export async function proxy(request: NextRequest) {
     const login = new URL('/account', origin);
     return NextResponse.redirect(login);
   }
-  const publicMode = process.env.MICAPS_WEB_PUBLIC === '1';
+  if (account.role !== 'viewer' && account.role !== 'admin') return error(403,'账号未授权。');
   if (publicMode && account.role !== 'viewer') return error(403, '管理员账号仅限本机使用。');
   const force = request.nextUrl.searchParams.get('force');
-  if (publicMode && sharedApi.has(path) && (force === '1' || force === 'true')) {
-    return error(403, '公网入口不允许绕过气象数据缓存。');
+  if ((publicMode||account.role==='viewer') && sharedApi.has(path) && (force === '1' || force === 'true')) {
+    return error(403, '查看入口不允许绕过气象数据缓存。');
   }
   // The public listener is for weather viewing. Keep privileged operations local.
   if (path.startsWith('/api/') && !(read && sharedApi.has(path))) {

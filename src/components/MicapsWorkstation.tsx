@@ -1456,6 +1456,9 @@ export default function MicapsWorkstation({ webMode = false }: { webMode?: boole
         case 'open-account':
           if (webMode) router.push('/account');
           break;
+        case 'open-legal':
+          router.push('/legal');
+          break;
         case 'open-help':
           setHelpOpen(true);
           break;

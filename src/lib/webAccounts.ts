@@ -10,7 +10,7 @@ function derive(password: string, salt: Buffer) {
     scrypt(password, salt, 64, { N: 65536, r: 8, p: 2, maxmem: 96 * 1024 * 1024 }, (error, result) => error ? reject(error) : resolve(result));
   });
 }
-export type Profile = { username: string; displayName: string; organization: string; address: string };
+export type Profile = { username: string; displayName: string; organization: string; address: string; school?: string; email?: string };
 
 function key(purpose: string) {
   const secret = process.env.MICAPS_ACCOUNT_KEY ?? '';

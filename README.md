@@ -1,17 +1,27 @@
-# Micaps system4.0
+# MICAPS System 4.0
+
+**Chengwen 是此项目唯一拥有者。** 此声明适用于本项目自有成果，不改变第三方代码、商标、资料、模型及其许可证的权属。
+
+> 使用前请阅读[法律与隐私说明](src/app/legal/page.tsx)（运行后访问 `/legal`）。《气象法》第22条涉及公众气象预报、灾害性天气警报统一发布；本工具仅供分析，不代替官方预警。依《个人信息保护法》第6、17、19、44–47条及《数据安全法》第27条实行最小收集、事先告知、限期保留、权利响应与安全管理。禁止未授权采集、转发个人资料或干扰服务。[现行法律原文](https://flk.npc.gov.cn/)。部署方上线前应评估第三方验证、跨境处理、单独同意及数据源许可，本文不是合规认证。
+
+### 按身份选择入口
+
+- **普通用户**：`/account/register` 注册，`/account` 登录 → `/viewer` 查看中心。仅开放白名单气象查询；不能写业务记录、访问内部档案或自行提权。
+- **管理员**：仅部署机回环 HTTPS 的 `/account/admin-register` 和 `/account/admin`。须使用唯一指定邮箱收码，填写学校、工作地址，完成注册后显示 UUID。账号权限由服务端判定，公网 DMZ 不提供管理入口，两个资料库不互通。
+- **开发和桌面**：本地预览没有网页身份保护，禁止对外发布。网页部署见 [面板说明](deploy/PANEL.md)。
 
 Micaps system4.0 是用于天气监测、诊断分析、格点订正和预警制作的气象工作台。项目以 `micaps5.0` 为基础，吸收 `micaps5.1` 的导出功能，保留单/双/四窗、MICAPS Diamond 文件交换及原有业务流程。原 `micaps5.1` 工程不在本仓库中。
 
 ## 快速开始
 
-安装 Node.js 22 LTS 或更新的 LTS 版本，在仓库根目录执行：
+安装 Node.js 24 LTS 或更新的 LTS 版本，先设置 `DATABASE_URL`（数据库模块在加载时需要连接串），在仓库根目录执行：
 
 ```bash
 npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:3000>。没有配置 PostgreSQL 时可浏览工作台，但不能保存分析方案、收藏、预警或公报。生产构建可用 `npm run build`，之后用 `npm run start -- --hostname 127.0.0.1` 本地预览。桌面端、独立 HTTPS 网页和完整业务依赖见下文；仓库包含源代码，不包含本机数据库、证书、账号凭据、Electron运行或模型权重。
+打开 <http://127.0.0.1:3000>。没有配置 PostgreSQL 时可浏览工作台，但不能保存分析方案、收藏、预警或公报。生产构建可用 `npm run build`，之后用 `npm run start -- --hostname 127.0.0.1` 本地预览。桌面端、独立 HTTPS 网页和完整业务依赖见下文；仓库包含源代码，不包含本机数据库、证书、账号凭据、Electron 运行时或模型权重。
 
 ## 当前数据与验收范围
 
@@ -65,7 +75,7 @@ npm run dev -- --hostname 127.0.0.1
 - Open-Meteo 429 共享退避；真实时效依赖上游和本机缓存，限额时不换源、不伪造。此次 GFS 七天剖面取数成功，随后上游日额度耗尽；不能据此宣称三个模式全部实时可用。
 - 「垂直剖面 → 误差检验」可按站号或站名搜索，读取 IGRA 后可直接按报文位置和时次做独立集合温度检验；也可导入同点同时 CSV。逐产品显示成员数、均值、总体标准差、均值减参考偏差及经验 CRPS。请求限当前前后 8 天的 UTC 整点，13 个候选等压层中只统计有参考和至少两个有效成员的层；格点不是站址，同有效时间不保证同一起报。原三模式矩阵独立保留。
 - [目录快照](src/modules/profile/catalog/index.md)（2026-12-20）：NOAA 当年 814 个站档案（含 4 个移动站），Open-Meteo 22 个集合产品（含区域和分辨率变体）。非实时目录；更新时按年度 ZIP 站号关联 IGRA 站表，核对 Ensemble API 模式选择器和温度层，更新 catalog/registry.json 后用 render_index.py 重建索引并重新构建。500/850 hPa 代表点抽测 9 个产品返回有效成员，其余 13 个本次不足；不保证所有站、时次或变量有资料。
-- NOAA IGRA 采用日更新档案，本次杭州最新观测为 2026-12-18 00 UTC、119 个完整层；当前约延迟 58 h，不是实时实况。可配置 `MICAPS_OBS_HTTP_PROXY`（本机默认 `http://127.0.0.1:7890`，公网默认直连），缓存目录只保留最近 30 条内存记录。测站固定白名单，不接任意外部网址。
+- NOAA IGRA 采用日更新档案，本次杭州最新观测为 2026-12-18 00 UTC、119 个完整层；当前约延迟 58 h，不是实时实况。可配置 `MICAPS_OBS_HTTP_PROXY`（本机默认 `http://127.0.0.1:7890`，公网默认直连），缓存最多 64 站，每站仅保留最近 30 份剖面。测站固定白名单，不接任意外部网址。
 - `/account` 完善登录/注册、确认密码、密码显隐、请求超时与状态反馈、移动布局及退出。真实账号仍仅在已配置的 HTTPS 网页部署使用；本机桌面不开启账号接口，测试的注册成功反馈为明确标注的模拟响应。
 
 用户参考来源未核验；NOAA IGRA 为日更新实测归档，不等同即时数据。
@@ -107,10 +117,12 @@ npm run dev -- --hostname 127.0.0.1
 
 ## HTTPS 网页端与账号隐私
 
-- 本机入口：`https://localhost:3443/account`。确保本机 PostgreSQL 已启动（可先打开桌面版），在项目目录执行 `npm run db:push`、`npm run build`、`npm run web:start`。桌面快捷方式照常使用，不需要注册。网页进程仅监听回环地址，不开放局域网或公网端口。
+- 本机网页入口：`https://localhost:3443/account`。先准备回环 PostgreSQL 16+、TLS 证书与下列配置，再执行 `npm run build`、`npm run web:start`。完整本机业务表需另行审核并执行 `npm run db:push`。桌面快捷方式照常使用，不需要注册。网页进程仅监听回环地址，不开放局域网或公网端口。
 - `MICAPS_WEB_ORIGIN` 指定 HTTPS 来源，如 `https://localhost:3443`（无末尾斜杠）；`MICAPS_WEB_TLS_CERT`、`MICAPS_WEB_TLS_KEY` 分别指向证书和私钥，默认 `%LOCALAPPDATA%\MicapsDesktop\web-tls\localhost.crt` 与 `localhost.key`。本机自签名证书需要先在受控设备上验证并受信任；不要绕过浏览器证书警告，也不要分发私钥。公网部署需另行配置域名、可信证书和限流，且不得把桌面 HTTP 端口或数据库转发出去。
-- 账号、密码必填（密码至少 12 位）；显示名、单位、地址均选填。不建议填写家庭住址。密码存带独立的 scrypt 哈希；账号查找用带密钥的 HMAC，账号原文及选填字段在 PostgreSQL 中以 AES-256-GCM 加密；不会通过接口返回资料。登录会话采用 HTTPS 专用、安全且禁止脚本读取的 Cookie，8 小时后过期，退出时服务端撤销。
-- 自助注册只能得到 `viewer`：可访问已开放的实时数据和 AIFS 下载，不能读取或写入业务记录、内部台风归档和 IDV 本地档案。管理员独立授权，不设默认管理员、不允许网页自助提权。只有经授权的数据库运维人员才能把已核验的账户由 `viewer` 提升为 `admin`；授权前先撤销该账号的现有会话。管理员个人注册资料使用同样的加密方式，不随业务接口下发；管理员仍应避免在共享业务字段中填写私人信息。
+- 注册密码至少 12 位；普通用户显示名和单位选填。管理员学校、工作地址和指定邮箱必填，切勿填写家庭住址。密码使用独立盐的 scrypt 哈希；账号查找用带密钥的 HMAC，账号原文及选填字段在 PostgreSQL 中以 AES-256-GCM 加密；不会通过接口返回资料。登录会话采用 HTTPS 专用、安全且禁止脚本读取的 Cookie，8 小时后过期，退出时服务端撤销。
+- 本机初始化：在独立部署进程设置 `MICAPS_PROVISION_URL`（本机 PostgreSQL 有建库权限的所有者连接串），执行 `node deploy/accounts.cjs`，按需创建 `micaps` 库、账号表和会话表，可重复执行，并仅列出本机管理员 ID。随后清除建库凭据。为运行角色配置 `DATABASE_URL`，指向该库。本机 `web:start` 自动补建账号表，启动角色需有相应建表权限；建议以非超级用户持有本机账号表，勿把建库凭据交给服务。管理员 ID 可由授权运维用 `SELECT id FROM public.web_accounts WHERE role='admin';` 查看。禁止公开数据库、备份及密钥。
+- 所有 HTTPS 实例须配置 `MICAPS_PRIVACY_CONTACT`（运营主体和联系方式）、`MICAPS_TURNSTILE_SITE_KEY` 和 `MICAPS_TURNSTILE_SECRET`，在 Cloudflare 配置精确主机名，放行 `challenges.cloudflare.com:443`。登录、注册和验证码申请由服务端核验主机与动作，失败不放行。直连 IP 每分钟账号请求 8 次、其他 API 180 次、非静态页面 90 次，另有单进程账号总额与并发限制。浏览器禁止索引指令不是授权机制；多实例部署另需共享限流和边缘防护。
+- 仅本机管理员注册需要 `MICAPS_ADMIN_EMAIL`（项目指定唯一验证邮箱，仓库仅存校验摘要）、`MICAPS_SMTP_HOST`、`MICAPS_SMTP_USER`（发件邮箱）、`MICAPS_SMTP_PASSWORD`（服务授权密钥）。使用 SMTP TLS 465，单进程验证码绑定账号，5 分钟内一次有效、最多 5 次尝试，60 秒发送间隔；重启失效。不要在公网实例注入这些配置。
 - `MICAPS_ACCOUNT_KEY` 是单独保管的 32 字节密钥（64 位十六进制），只配置在服务端。限制 `.env.local` 与 TLS 私钥访问权限，不提交到版本库，不记录表单、请求体或 Cookie。密钥与数据库备份分开保管；不要直接更换密钥，否则既有账号将无法查找及解密。本入口使用回环 PostgreSQL；若未来拆分到不同主机，数据库链路也必须启用可验证的 TLS。加密不能防止已控制运行中应用或同时取得密钥的人员；仍需做好主机和备份访问控制。
 
 ## 公网发布：独立 DMZ（域名须先获授权）
@@ -126,38 +138,42 @@ npm run dev -- --hostname 127.0.0.1
 
 1. 确认有 `szsza.cn` DNS 管理权限。阅读 [Let's Encrypt 当前服务条款](https://letsencrypt.org/repository/)，从项目目录运行 `& .\desktop\issue-public-cert.ps1 -ContactEmail '你的运维邮箱' -AcceptLetsEncryptTerms`，根据 lego 输出，在 DNS 控制台创建 `_acme-challenge.micaps.szsza.cn` 的 TXT。不要用示例值，不要把 DNS 登录信息、API 密钥、证书私钥发到聊天或写进仓库。先以公共 DNS 核对 TXT 再继续。DNS-01 不需要任何入站端口。
 2. 确认公网 A 记录确实指向**你控制的出口**；若没有可控公网 IPv4（例如处于运营商 CGNAT），先部署到受控的公网主机或 HTTPS 网关，不可盲目添加路由器转发。不要发布未配置的 AAAA。现有脚本只支持直连 IPv4、单机 PostgreSQL。
-3. 保持桌面 HTTP 和两区 PostgreSQL 仅回环。正式证书签出之后，仅在 DMZ 主机上、仅注入专用 `DATABASE_URL` 和 `MICAPS_ACCOUNT_KEY`，在独立 PowerShell 启动 `& .\desktop\start-public-web.ps1 -BindIPv4 'DMZ网卡IPv4'`。默认本机入口不变。公网模式要求域名匹配、证书链检查通过和 TLS 1.3；启用 HSTS、请求头/连接限制及按直连客户端 IP 限流；拒绝管理员登录和内部业务 API，禁止从公网强制绕过气象缓存。不要将该限流配置直接用于代理/CDN，未验证的转发头不会被信任。
+3. 保持桌面 HTTP 和两区 PostgreSQL 仅回环。正式证书签出之后，仅在 DMZ 主机上、注入专用 `DATABASE_URL`、`MICAPS_ACCOUNT_KEY`、上述 Turnstile 和隐私联系配置，在独立 PowerShell 启动 `& .\desktop\start-public-web.ps1 -BindIPv4 'DMZ网卡IPv4'`。默认本机入口不变。公网模式要求域名匹配、证书链检查通过和 TLS 1.3；启用 HSTS、请求头/连接限制及按直连客户端 IP 限流；拒绝管理员登录和内部业务 API，禁止从公网强制绕过气象缓存。不要将该限流配置直接用于代理/CDN，未验证的转发头不会被信任。
 4. 经可信证书的本地校验通过后，才在 Windows 防火墙为业务网卡地址开放入站 TCP 443（绑定进程和本机地址），如果有 NAT，再只转发 TCP 443 到该地址。不要开放 80、3443、55432、FPAI 或桌面随机端口。用不同网络验收域名、证书链、TLS 1.3、未登录门禁和限流；从 DMZ 验证内网业务 IP、数据库和管理端口不可达，从内网验证原桌面业务不受影响。若是长期公开服务，建议在受控网关增加抗 DDoS/WAF，保持系统及框架更新，并将公网服务与业务工作站隔离。现有应用级限制不是抗 DDoS 保证。
 5. 手动 DNS-01 不会无人值守续签；应安排到期告警、提前重复签发并重启公网监听以加载新证书。可改用仅允许修改挑战记录的专用 DNS API 凭据或挑战子域委派，并安排安全的自动续签及部署。不要把正式证书与开发测试证书混用。
 
 ## Windows 桌面启动
 
-在此电脑双击桌面的 `Micaps system4.0` 快捷方式。Electron 打开独立窗口并自动启动仅监听 `127.0.0.1` 的本地服务；关闭全部 MICAPS 窗口会停止该服务。无需先打开浏览器或 PowerShell。快捷方式和窗口使用项目 `src/app/favicon.ico`，由用户提供的 JPG 转换。
+仓库包含 [Electron 原生菜单](desktop/native.cjs)、[IDV 网页工作台](src/app/idv/page.tsx)、[Java 适配与联动脚本](scripts/) 和 [安装检查器](scripts/check-workbenches.cjs)。另行按许可安装 Electron、JDK 17+、Unidata IDV 7.1 与可选 McIDAS-V；设置 `MICAPS_IDV_HOME` 和 `MICAPS_MCV_HOME` 为绝对路径。执行 `npm run workbench:check` 检查依赖文件，`npm run build` 后用已安装的 `electron desktop/main.cjs` 启动。检查器不执行外部软件，不能代替原生功能验收。外部安装包、JRE、原始 FPAI 平台和个人资料不随源码发布。
 
-这台电脑已配置 PostgreSQL 17.12，监听 `127.0.0.1:55432`，数据库为 `micaps`。通过 `.env.local` 设置 `DATABASE_URL` 与 `MICAPS_DESKTOP_LOCAL_POSTGRES=1`；桌面启动时在需要时拉起本机数据库。应用退出后数据库保持运行，供下次启动或本机客户端使用。凭据不得提交。新数据库或 schema 变化时，在数据库运行后执行 `npm run db:push`，先确认目标是正确的数据库。数据和数据库日志分别在 `%LOCALAPPDATA%\MicapsDesktop\postgres-data`、`%LOCALAPPDATA%\MicapsDesktop\postgres.log`。
+如已创建快捷方式，可双击启动。Electron 打开独立窗口并自动启动仅监听 `127.0.0.1` 的本地服务；关闭全部 MICAPS 窗口会停止该服务。无需先打开浏览器或 PowerShell。快捷方式和窗口使用项目 `src/app/favicon.ico`，由用户提供的 JPG 转换。
+
+本机配置示例：PostgreSQL 17.12，监听 `127.0.0.1:55432`，数据库为 `micaps`。通过 `.env.local` 设置 `DATABASE_URL` 与 `MICAPS_DESKTOP_LOCAL_POSTGRES=1`；桌面启动时在需要时拉起本机数据库。应用退出后数据库保持运行，供下次启动或本机客户端使用。凭据不得提交。新数据库或 schema 变化时，在数据库运行后执行 `npm run db:push`，先确认目标是正确的数据库。数据和数据库日志分别在 `%LOCALAPPDATA%\MicapsDesktop\postgres-data`、`%LOCALAPPDATA%\MicapsDesktop\postgres.log`。
 
 没有配置 PostgreSQL 时，可以打开工作台和内嵌产品预览，但分析保存、收藏、预警和公报等业务记录不可用。配置可写入项目 `.env.local`，修改后重启桌面程序。IDV 历史产品不依赖 PostgreSQL；FPAI 路径档案仍需要单独运行原服务。桌面程序需要项目的 `node_modules`、最新 `.next` 生产构建以及本机 Electron 运行时，不能只复制快捷方式到另一台电脑。日志见 `%LOCALAPPDATA%\MicapsDesktop\server.log`。
 
-## 本机启动（Windows PowerShell，开发用）以下是示例，需根据自身文件储存路径确定。
+## 本机开发示例（Windows PowerShell）
+
+先将 `FPAI_HOME` 和 `MICAPS_HOME` 环境变量指向各自的工程目录。
 
 终端 1，保持原 FPAI 工程目录和运行依赖。需要发起新预报时，先在独立终端启动推理服务；只查看档案不需要推理服务：
 
 ```powershell
-Set-Location 'E:\Fibonacci-Physical-AI Fusion Method\FPAI-CFBT_V82'
+Set-Location $env:FPAI_HOME
 python remote_ai_server.py --host 127.0.0.1 --port 5000
 ```
 
 再启动档案与原业务页面：
 
 ```powershell
-Set-Location 'E:\Fibonacci-Physical-AI Fusion Method\FPAI-CFBT_V82'
+Set-Location $env:FPAI_HOME
 python webapp/app.py --host 127.0.0.1 --port 8080
 ```
 
 终端 2：
 
 ```powershell
-Set-Location 'D:\Users\ssau2013\Desktop\micaps system\Micaps system4.0'
+Set-Location $env:MICAPS_HOME
 npm ci
 # 在当前终端设置真实 DATABASE_URL，或在此项目的 .env.local 配置（勿提交凭据）
 npm run dev -- --hostname 127.0.0.1

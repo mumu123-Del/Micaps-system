@@ -23,7 +23,9 @@ with sync_playwright() as p:
         assert ('temp',step) in requests
     print('PASS four grid resolutions, new request and dimension changes')
     page.goto(origin+'/account',wait_until='domcontentloaded')
-    page.get_by_role('button',name='注册',exact=True).click()
+    page.get_by_role('link',name='注册普通用户账号 →').click()
+    page.wait_for_url('**/account/register')
+    page.locator('[name=consent]').check()
     page.locator('[name=username]').fill('fixture_user')
     page.locator('[name=password]').fill('longpassword123')
     page.locator('[name=confirmPassword]').fill('differentpass123')

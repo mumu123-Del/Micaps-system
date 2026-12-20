@@ -1,5 +1,9 @@
 # MICAPS 面板部署（独立 HTTPS 查看服务）
 
+必须注入 `MICAPS_TURNSTILE_SITE_KEY`、`MICAPS_TURNSTILE_SECRET` 和 `MICAPS_PRIVACY_CONTACT`（运营主体和联系渠道），验证服务需能访问 `challenges.cloudflare.com:443`。禁止在 DMZ 设置管理员邮箱与 SMTP 凭据。普通用户登录 `/account`、注册 `/account/register`、条款 `/legal`；本机管理入口在公网关闭。
+
+可选自动建库：先按下文创建受限应用角色；在独立初始化进程设置 `MICAPS_WEB_PUBLIC=1`、`MICAPS_PROVISION_URL`（回环 PostgreSQL 部署所有者连接串），执行 `node deploy/accounts.cjs` 代替手动建库和执行 SQL。清除初始化凭据后再启动服务。
+
 适合能管理 Node 进程、独立网卡和 PostgreSQL 的 Linux/Windows 主机。不是静态站点或 PHP 插件。面板仅管理进程；此版本沿用固定域名 `micaps.szsza.cn`、直接 TLS 和专用回环数据库，不能直接套用 Nginx 默认 HTTP 反代、共享主机、任意域名或跨容器数据库。若 443 已被面板占用，需要独立绑定 IP。不要用 `next start` 对外监听。
 
 ## 安装与更新

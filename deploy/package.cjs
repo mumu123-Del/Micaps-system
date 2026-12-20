@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 process.chdir(path.resolve(__dirname, '..'));
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const revision = git('rev-parse', 'HEAD');
-const files = ['deploy', 'desktop/web.cjs', 'desktop/dmz-postgres.sql', 'package.json','package-lock.json', 'next.config.ts', 'next-env.d.ts', 'postcss.config.mjs', 'tsconfig.json','public','src'];
+const files = ['deploy','desktop/accounts.sql','README.md', 'desktop/web.cjs', 'desktop/dmz-postgres.sql', 'package.json','package-lock.json', 'next.config.ts', 'next-env.d.ts', 'postcss.config.mjs', 'tsconfig.json','public','src'];
 const entries = git('ls-tree','-r','--name-only',revision,'--',...files).split('\n');
 if(entries.some(name=>/(^|\/)\.env|\.(pem|key|pfx|sqlitedb|nc|grib2|zip)$/i.test(name))) throw Error('Unexpected file in deployment tree');
 const target = `micaps-panel-${revision.slice(0,10)}.zip`;

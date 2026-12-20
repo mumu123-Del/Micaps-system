@@ -205,6 +205,7 @@ export default function MenuBar({
     ],
     '帮助与反馈': [
       ...(webMode ? [{ id: 'open-account', label: '账号 / 退出登录' }] : []),
+      { id: 'open-legal', label: '使用条款与隐私 / Legal' },
       { id: 'open-help', label: '用户手册 / User Manual' },
     ],
   };

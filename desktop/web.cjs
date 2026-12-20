@@ -38,6 +38,14 @@ async function start() {
     if (!isIPv4(host ?? '') || !Object.values(networkInterfaces()).flat().some(n => n && !n.internal && n.address === host)) throw new Error('Set MICAPS_WEB_BIND_IPV4 to an assigned non-loopback IPv4 address.');
     checkPublicCertificate(tls.cert, origin.hostname);
   }
+  if (!process.env.MICAPS_TURNSTILE_SITE_KEY || !process.env.MICAPS_TURNSTILE_SECRET || !process.env.MICAPS_PRIVACY_CONTACT?.trim()) throw Error('Configure Turnstile keys and MICAPS_PRIVACY_CONTACT.');
+  if (!publicMode && !process.argv.includes('--check')) {
+    const client = new (require('pg').Client)({connectionString:process.env.DATABASE_URL,connectionTimeoutMillis:5000});
+    try {
+      await client.connect();
+      await client.query(readFileSync(path.join(__dirname,'accounts.sql'),'utf8'));
+    } finally { await client.end(); }
+  }
   if (process.argv.includes('--check')) {
     if (!publicMode) throw Error('Deployment checks require public mode.');
     require('node:tls').createSecureContext(tls);
@@ -61,18 +69,22 @@ async function start() {
   const limits = new Map();
   const server = createServer({ ...tls, maxHeaderSize: 8192, headersTimeout: 10_000, requestTimeout: 20_000, keepAliveTimeout: 5_000 }, (req, res) => {
     if (req.headers.host !== origin.host) { res.writeHead(421).end(); return; }
+    res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive, nosnippet');
+    let route;
+    try { route = new URL(`https://${origin.host}${req.url?.startsWith('/') ? req.url : '/'}`).pathname; }
+    catch { res.writeHead(400).end(); return; }
+    if (!route.startsWith('/_next/static/')) {
+      const client = req.socket.remoteAddress;
+      const auth = route === '/api/account' && !req.url?.endsWith('?action=logout');
+      const group = auth ? 'auth' : route.startsWith('/api/') ? 'api' : 'page';
+      if (!client || !allow(limits, `${group}:${client}`, Date.now(), auth ? 8 : group === 'api' ? 180 : 90)) {
+        res.writeHead(429, { 'Retry-After': '60', 'Cache-Control': 'no-store' }).end(); return;
+      }
+    }
     if (publicMode) {
       res.setHeader('Strict-Transport-Security', 'max-age=31536000');
       for (const name of ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-port', 'x-forwarded-proto', 'x-real-ip']) delete req.headers[name];
-      const url = new URL(`https://${origin.host}${req.url?.startsWith('/') ? req.url : '/'}`);
-      if (url.pathname.startsWith('/api/')) {
-        const auth = url.pathname === '/api/account' && url.searchParams.get('action') !== 'logout';
-        const client = req.socket.remoteAddress;
-        const now = Date.now();
-        if (!client || !allow(limits, `${auth ? 'auth' : 'api'}:${client}`, now, auth ? 8 : 180)) {
-          res.writeHead(429, { 'Retry-After': '60', 'Cache-Control': 'no-store' }).end(); return;
-        }
-      }
+
     }
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     res.setHeader('Referrer-Policy', 'no-referrer');
