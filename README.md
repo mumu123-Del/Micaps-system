@@ -70,6 +70,8 @@ npm run dev -- --hostname 127.0.0.1
 
 ## 三维资料与原生工作空间
 
+- 原生 IDV 7.1 完整工作空间重开验收：设置 `MICAPS_IDV_HOME`、`MICAPS_TEST_ORIGIN` 指向本机 IDV 和可信本机工作台，运行 `python delivery/operations-merge/workspace-smoke.py`（需 javac、NumPy、SciPy、Playwright 和 Edge）。仅在临时目录生成两个合成 NetCDF 格点源，IDV 保存 XIDV，浏览器切换两层可见性，检查 XML 只改变预期布尔值，再用独立 IDV 进程重开，核对源文件、变量、控件初始化、可见性与阈值；原生改回、重存、网页重新读取。验收范围为单视图双等值面可见性，不含其他属性编辑、实时同步或视觉一致性。勿用外部 XIDV 替换测试文件。
+
 - 「XIDV 单等值面模板 / 多图层工作空间」支持独立编辑 ThreeDSurfaceControl 的 DisplayVisibility（省略时默认显示）。不要求成功加载数据，勾选只影响导出，不改变单层预览。`delivery/operations-merge/native-visibility-smoke.py` 用 IDV 生成两个未挂接工作台的控件，验证网页编辑与重读；不代表完整原生工作空间重开。
 
 - 「经度分块 → 连续球体」按 3.75° 抽样（96×49），经度周期连接，径向夸大，非全分辨率全球同时绘制。局部仍可选 0.25°。三维视图中的格点分析按输入场计算本层偏差、水平五点平滑或等位势高度中心差分；保存场景写入当前结果。
