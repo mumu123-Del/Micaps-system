@@ -9,7 +9,7 @@ import javax.swing.*;
 
 /** Local, opt-in adapter. No file, URL or XML input over HTTP. */
 public final class MicapsLive {
-    private static Object call(Object target,String name,Object... args)throws Exception {
+    static Object call(Object target,String name,Object... args)throws Exception {
         for(var m:target.getClass().getMethods()) if(m.getName().equals(name)&&m.getParameterCount()==args.length){
             try{return m.invoke(target,args);}catch(IllegalArgumentException ignored){}
         }
@@ -48,13 +48,15 @@ public final class MicapsLive {
             String id=(String)call(c,"getUniqueId");
             if(id==null||id.isBlank()||id.length()>256||id.contains("\n")||controls.put(id,c)!=null)throw new IllegalStateException();
         }
-        String[] lines=request.split("\n",-1);
+        String[] parts=request.split("\n",2);
+        String[] lines=parts[1].split("\n",-1);
         if(controls.isEmpty()||controls.size()>64||lines.length!=controls.size())throw new IllegalArgumentException();
         var seen=new HashSet<String>();
         for(String line:lines){
             String id=line.substring(1);
             if(!controls.containsKey(id)||!seen.add(id)||"?01".indexOf(line.charAt(0))<0)throw new IllegalArgumentException();
         }
+        String properties=LiveProperties.edit(v,Arrays.stream(lines).map(s->controls.get(s.substring(1))).toList(),parts[0]);
         StringBuilder flags=new StringBuilder();
         for(String line:lines){
             Object c=controls.get(line.substring(1));
@@ -62,7 +64,7 @@ public final class MicapsLive {
             flags.append((boolean)call(c,"getDisplayVisibility")?'1':'0');
         }
         int current=(int)call(animation,"getCurrent");
-        return flags+"\n"+(current>=0&&current<times.length?Long.toString(times[current]):"");
+        return flags+"\n"+(current>=0&&current<times.length?Long.toString(times[current]):"")+"\n"+properties;
     }
     public static HttpServer start(Object idv,String origin,java.util.function.Consumer<String> pair)throws Exception {
         if(!origin.matches("http://127\\.0\\.0\\.1:[0-9]{1,5}"))throw new IllegalArgumentException();
@@ -98,6 +100,8 @@ public final class MicapsLive {
             var field=new JTextField(code);field.setEditable(false);
             JOptionPane.showMessageDialog(null,field,"复制配对码到本机 MICAPS；仅本次会话有效",JOptionPane.INFORMATION_MESSAGE);
         }));
+        Object active=view(idv);
+        SwingUtilities.invokeLater(()->{try{LiveProperties.showOrder(active);}catch(Exception e){e.printStackTrace();}});
         Runtime.getRuntime().addShutdownHook(new Thread(()->server.stop(0)));
     }
 }

@@ -77,6 +77,7 @@ public class WorkspaceProbe {
         Files.writeString(dir.resolve(reopen?"returned.xidv":"original.xidv"),xml);
         if(!reopen){
             var bridge=MicapsLive.start(idv,args[3],code->{try{Files.writeString(dir.resolve("pair"),code);}catch(Exception e){throw new RuntimeException(e);}});
+            double[] base=((double[])call(projection,"getMatrix")).clone();
             Files.createFile(dir.resolve("ready"));
             long deadline=System.nanoTime()+60_000_000_000L;
             while(!Files.exists(dir.resolve("observe"))){if(System.nanoTime()>deadline)throw new Exception("Browser timeout");Thread.sleep(100);}
@@ -84,6 +85,16 @@ public class WorkspaceProbe {
             for(Object c:controls)if(c.getClass().getName().endsWith("ThreeDSurfaceControl"))
                 System.out.println("live="+call(call(c,"getDataChoice"),"getName")+":"+call(c,"getDisplayVisibility"));
             for(Object c:controls)if(c.getClass().getName().endsWith("ThreeDSurfaceControl"))call(c,"setDisplayVisibility",!(boolean)call(c,"getDisplayVisibility"));
+            var current=new ArrayList<Object>();
+            for(Object c:(List<?>)call(view,"getControlsForLegend"))if(c.getClass().getName().endsWith("ThreeDSurfaceControl"))current.add(c);
+            for(int j=0;j<2;j++)if(!names.get(j).equals(call(call(current.get(j),"getDataChoice"),"getName")))throw new AssertionError("legend");
+            Object changed=call(current.get(1),"getColorTable");
+            if(!"MICAPS-Warm".equals(call(changed,"getName"))||!Arrays.deepEquals((float[][])call(changed,"getTable"),new float[][]{{0,1,1},{0,.5f,1},{0,0,.25f}}))throw new AssertionError("warm");
+            double[] rotated=(double[])call(projection,"getMatrix");
+            if(Math.abs(rotated[0]-base[0]*Math.cos(Math.PI/12)+base[4]*Math.sin(Math.PI/12))>1e-8)throw new AssertionError("rotation");
+            call(projection,"setMatrix",base);
+            call(current.get(1),"setColorTable",Class.forName("ucar.unidata.util.ColorTable").getConstructor(String.class,String.class,float[][].class).newInstance("NativeReverse","Test",new float[][]{{1,0},{0,1},{1,1}}));
+            LiveProperties.swap(view,0);
             Files.createFile(dir.resolve("reverse"));Thread.sleep(3000);bridge.stop(0);
         }
     }

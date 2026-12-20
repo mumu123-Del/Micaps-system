@@ -38,6 +38,11 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
     [live, setLive] = useState(''),
     [utc, setUtc] = useState<number>(),
     [status, setStatus] = useState('');
+  const commands = useRef<string[]>([]);
+  const [properties, setProperties] = useState<{
+    matrix: number[];
+    rows: { index: number; name: string; colors: string[] }[];
+  }>();
   const pending = useRef(new Map<number, boolean>());
   useEffect(() => {
     if (!live || !editor) return;
@@ -47,9 +52,10 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
     const sync = async () => {
       try {
         const changes = new Map(pending.current);
-        const body = editor.layers
-          .map(({ id }, i) => (changes.has(i) ? Number(changes.get(i)) : '?') + id)
-          .join('\n');
+        const body =
+          (commands.current.shift() ?? 'read') +
+          '\n' +
+          editor.layers.map(({ id }, i) => (changes.has(i) ? Number(changes.get(i)) : '?') + id).join('\n');
         const r = await fetch(`http://127.0.0.1:${port}/sync`, {
           method: 'POST',
           headers: { 'X-Micaps-Pair': token },
@@ -59,10 +65,39 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
           signal: AbortSignal.any([abort.signal, AbortSignal.timeout(3000)]),
         });
         if (!r.ok) throw Error();
-        const [bits, time] = (await r.text()).split('\n');
+        const [bits, time, raw, ...rows] = (await r.text()).split('\n');
         if (abort.signal.aborted) return;
         if (!/^[01]+$/.test(bits) || bits.length !== editor.layers.length || !/^(-?\d{1,15})?$/.test(time))
           throw Error();
+        const matrix: number[] = JSON.parse(raw);
+        if (
+          !Array.isArray(matrix) ||
+          matrix.length !== 16 ||
+          !matrix.every(Number.isFinite) ||
+          rows.length !== bits.length
+        )
+          throw Error();
+        const seen = new Set<number>();
+        setProperties({
+          matrix,
+          rows: rows.map((row) => {
+            const [key, encoded, hex] = row.split(':');
+            const index = Number(key);
+            if (
+              !Number.isInteger(index) ||
+              !editor.layers[index] ||
+              seen.has(index) ||
+              !/^(?:[a-f0-9]{8}){1,32}$/.test(hex)
+            )
+              throw Error();
+            seen.add(index);
+            return {
+              index,
+              name: new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0))),
+              colors: hex.match(/.{8}/g)!.map((c) => '#' + c),
+            };
+          }),
+        });
         changes.forEach((v, i) => {
           if (pending.current.get(i) === v) pending.current.delete(i);
         });
@@ -338,6 +373,8 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
                   type="button"
                   onClick={() => {
                     pending.current.clear();
+                    commands.current = [];
+                    setProperties(undefined);
                     if (live) {
                       setLive('');
                       setStatus('已断开');
@@ -362,6 +399,46 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
                 <span>
                   {status} {utc !== undefined && new Date(utc).toISOString()}
                 </span>
+              </div>
+            )}
+            {live && properties && (
+              <div>
+                视角（每次 15°）
+                {['x+', 'x-', 'y+', 'y-', 'z+', 'z-'].map((axis) => (
+                  <button type="button" key={axis} onClick={() => commands.current.push(axis)}>
+                    {axis}
+                  </button>
+                ))}
+                <output data-testid="live-matrix" style={{ display: 'block', whiteSpace: 'pre-wrap' }}>
+                  {properties.matrix.map((v, i) => v.toFixed(4) + (i % 4 === 3 ? '\n' : ' ')).join('')}
+                </output>
+                原生图例顺序 · 色表
+                {properties.rows.map(({ index, name, colors }, i, rows) => (
+                  <div key={index} data-testid="live-row">
+                    {editor.layers[index].name} · {name}
+                    <div
+                      style={{
+                        height: 10,
+                        background:
+                          colors.length === 1 ? colors[0] : `linear-gradient(to right,${colors.join(',')})`,
+                      }}
+                    />
+                    <button type="button" onClick={() => commands.current.push(`warm:${index}`)}>
+                      暖色
+                    </button>
+                    <button type="button" onClick={() => commands.current.push(`cool:${index}`)}>
+                      冷色
+                    </button>
+                    {i + 1 < rows.length && (
+                      <button
+                        type="button"
+                        onClick={() => commands.current.push(`swap:${index}:${rows[i + 1].index}`)}
+                      >
+                        下移
+                      </button>
+                    )}
+                  </div>
+                ))}
               </div>
             )}
             {editor.layers.map((l, i) => (

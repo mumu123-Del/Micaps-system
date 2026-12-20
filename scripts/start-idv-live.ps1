@@ -5,7 +5,7 @@ $idv = (Resolve-Path -LiteralPath $env:MICAPS_IDV_HOME).Path
 $classes = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $classes | Out-Null
 try {
-    & javac -encoding UTF-8 -d $classes (Join-Path $PSScriptRoot 'MicapsLive.java')
+    & javac -encoding UTF-8 -d $classes (Join-Path $PSScriptRoot 'MicapsLive.java') (Join-Path $PSScriptRoot 'LiveProperties.java')
     if ($LASTEXITCODE) { throw 'Compile failed. Install JDK 17 or 21.' }
     Push-Location -LiteralPath $idv
     try {

@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=1) as 
             for name,unit,axis in [('time','hours since 2026-01-01 00:00:00',[0,6,18]),('level','hPa',[1000,850,700,500]),('lat','degrees_north',range(20,32)),('lon','degrees_east',range(100,116))]:
                 f.createDimension(name,len(axis));v=f.createVariable(name,'f',(name,));v.units=unit;v[:]=list(axis)
             v=f.createVariable(f'field{i}','f',('time','level','lat','lon'));v.units='K';v[:]=np.indices((4,12,16)).sum(axis=0)[None,:,:,:]+230+10*i+np.array([0,1,-1])[:,None,None,None]
-    subprocess.run(['javac','-encoding','UTF-8','-d',tmp,str(Path(__file__).with_name('WorkspaceProbe.java')),str(Path(__file__).resolve().parents[2]/'scripts/MicapsLive.java')],check=True)
+    subprocess.run(['javac','-encoding','UTF-8','-d',tmp,str(Path(__file__).with_name('WorkspaceProbe.java')),str(Path(__file__).resolve().parents[2]/'scripts/MicapsLive.java'),str(Path(__file__).resolve().parents[2]/'scripts/LiveProperties.java')],check=True)
     def native(mode):
         (root/mode).mkdir()
         cmd=[str(home/'jre/bin/java'),'-Xmx1536m','--add-exports','java.desktop/sun.awt=ALL-UNNAMED','--add-exports','java.desktop/sun.swing=ALL-UNNAMED','-Didv.enableStereo=false','-cp',tmp+os.pathsep+str(home/'*'),'WorkspaceProbe',tmp,mode,'gfs' if remote else 'fixture',os.environ['MICAPS_TEST_ORIGIN']]
@@ -78,6 +78,16 @@ with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=1) as 
         page.get_by_text('连接本机 IDV').click()
         page.get_by_text('已连接 IDV').wait_for()
         for i in range(2):boxes.nth(i).click()
+        rows=page.get_by_test_id('live-row');matrix=page.get_by_test_id('live-matrix')
+        initial=matrix.inner_text()
+        assert 'MICAPS1' in rows.first.inner_text()
+        page.get_by_role('button',name='z+',exact=True).click()
+        rows.first.get_by_text('下移').click()
+        from playwright.sync_api import expect
+        expect(rows.first).to_contain_text('MICAPS0')
+        rows.last.get_by_text('暖色').click()
+        expect(rows.last).to_contain_text('MICAPS-Warm')
+        assert matrix.inner_text()!=initial
         (root/'observe').touch()
         with page.expect_download() as dl:page.get_by_text('导出含可见性的工作空间副本').click()
         dl.value.save_as(root/'edited.xidv')
@@ -85,6 +95,8 @@ with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=1) as 
             if creating.done():raise RuntimeError('Native session ended early')
             page.wait_for_timeout(100)
         page.wait_for_timeout(1400)
+        assert matrix.inner_text()==initial and 'NativeReverse' in rows.first.inner_text() and 'MICAPS0' in rows.last.inner_text()
+        print('PASS live matrix, color and legend in both directions')
         assert [boxes.nth(i).is_checked() for i in range(2)]==list(map(visible,layers(original)))
         page.close()
         before_native=creating.result()

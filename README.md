@@ -72,6 +72,7 @@ npm run dev -- --hostname 127.0.0.1
 
 - 扩展验收：默认用三个不等间隔时次；设置 `MICAPS_TEST_GFS=1`（需 requests）则使用 UCAR GFS 温湿度切片转临时 NetCDF，不是 IDV 直连。检查实时双向显隐、帧恢复、矩阵、图例与 RGB 保持。
 - 本机联动（Windows，JDK 17/21）：设置 `MICAPS_IDV_HOME` 后在工程根目录运行 `./scripts/start-idv-live.ps1 -Port 3536`（改为实际工作台端口），选择自己制作或已核验的 XIDV。在 `http://127.0.0.1:3536` 的三维 / 本机资料打开同一文件，输入本次配对码，点击「连接本机 IDV」。初次连接以原生状态为准，按 UniqueId 双向更新等值面显隐。仅支持单视图，约 350 ms 轮询。退出原生进程后配对码失效。
+- `scripts/LiveProperties.java`（需同时更新网页与启动器）：配对后在网页按 X/Y/Z ±15° 旋转原生视角、切换逐层冷/暖色表或下移图例。原生端使用 IDV 视角及色表工具，排序用随启动器打开的「MICAPS · IDV 图例顺序」窗口。网页轮询回显投影矩阵、色表名称与最多 32 个采样色及图例顺序，不重绘单层预览。要求所有等值面均在图例中并有规范 RGB/RGBA 色表。排序依赖 IDV 7.1 的 displayInfos 内部结构，仅验证 getControlsForLegend 顺序，不保证三维遮挡次序。以上三项是运行时编辑，不写回网页导出的显隐副本。
 - 等待显示连接和 UTC 时间后从网页导出，副本以 XML 注释保存最后同步的有效时间。用上述适配器重开按时间精确匹配，不按帧号猜测；单独启动原版 IDV 不会读取此标记。适配器不接受网络提交的路径、URL 或工作空间。
 - 原生 IDV 7.1 完整工作空间重开验收：设置 `MICAPS_IDV_HOME`、`MICAPS_TEST_ORIGIN` 指向本机 IDV 和可信本机工作台，运行 `python delivery/operations-merge/workspace-smoke.py`（需 javac、NumPy、SciPy、Playwright 和 Edge）。默认在临时目录生成两个合成 NetCDF 格点源，IDV 保存 XIDV，浏览器切换两层可见性，检查 XML 对象树只改变预期布尔值，再用独立 IDV 进程重开，核对源文件、变量、控件初始化、可见性与阈值；原生改回、重存、网页重新读取。验收范围为单视图双等值面可见性，不含任意属性实时编辑或视觉一致性。勿用外部 XIDV 替换测试文件。
 
