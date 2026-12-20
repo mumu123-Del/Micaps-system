@@ -41,10 +41,10 @@ with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=1) as 
             for name,unit,axis in [('time','hours since 2026-01-01 00:00:00',[0,6,18]),('level','hPa',[1000,850,700,500]),('lat','degrees_north',range(20,32)),('lon','degrees_east',range(100,116))]:
                 f.createDimension(name,len(axis));v=f.createVariable(name,'f',(name,));v.units=unit;v[:]=list(axis)
             v=f.createVariable(f'field{i}','f',('time','level','lat','lon'));v.units='K';v[:]=np.indices((4,12,16)).sum(axis=0)[None,:,:,:]+230+10*i+np.array([0,1,-1])[:,None,None,None]
-    subprocess.run(['javac','-d',tmp,str(Path(__file__).with_name('WorkspaceProbe.java'))],check=True)
+    subprocess.run(['javac','-encoding','UTF-8','-d',tmp,str(Path(__file__).with_name('WorkspaceProbe.java')),str(Path(__file__).resolve().parents[2]/'scripts/MicapsLive.java')],check=True)
     def native(mode):
         (root/mode).mkdir()
-        cmd=[str(home/'jre/bin/java'),'-Xmx1536m','--add-exports','java.desktop/sun.awt=ALL-UNNAMED','--add-exports','java.desktop/sun.swing=ALL-UNNAMED','-Didv.enableStereo=false','-cp',tmp+os.pathsep+str(home/'*'),'WorkspaceProbe',tmp,mode,'gfs' if remote else 'fixture']
+        cmd=[str(home/'jre/bin/java'),'-Xmx1536m','--add-exports','java.desktop/sun.awt=ALL-UNNAMED','--add-exports','java.desktop/sun.swing=ALL-UNNAMED','-Didv.enableStereo=false','-cp',tmp+os.pathsep+str(home/'*'),'WorkspaceProbe',tmp,mode,'gfs' if remote else 'fixture',os.environ['MICAPS_TEST_ORIGIN']]
         result=subprocess.run(cmd,cwd=home,timeout=85,check=True,stdout=subprocess.PIPE)
         lines=result.stdout.decode(errors='replace').splitlines()
         print('\n'.join(lines))
@@ -74,15 +74,24 @@ with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=1) as 
             assert [boxes.nth(i).is_checked() for i in range(2)]==list(map(visible,layers(ET.parse(root/name).getroot())))
             return page,boxes
         page,boxes=load('original.xidv')
+        page.get_by_label('IDV 配对码').fill((root/'pair').read_text())
+        page.get_by_text('连接本机 IDV').click()
+        page.get_by_text('已连接 IDV').wait_for()
         for i in range(2):boxes.nth(i).click()
         (root/'observe').touch()
+        with page.expect_download() as dl:page.get_by_text('导出含可见性的工作空间副本').click()
+        dl.value.save_as(root/'edited.xidv')
+        while not (root/'reverse').exists():
+            if creating.done():raise RuntimeError('Native session ended early')
+            page.wait_for_timeout(100)
+        page.wait_for_timeout(1400)
+        assert [boxes.nth(i).is_checked() for i in range(2)]==list(map(visible,layers(original)))
+        page.close()
         before_native=creating.result()
         live=[line.split(':')[-1] for line in before_native if line.startswith('live=')]
         assert len(live)==2
         failures=[]
         if live!=['true','false']:failures.append('live visibility not synchronized after 3 seconds: '+str(live))
-        with page.expect_download() as dl:page.get_by_text('导出含可见性的工作空间副本').click()
-        dl.value.save_as(root/'edited.xidv');page.close()
         expected=copy.deepcopy(original)
         for item in layers(expected):
             before=visible(item);node=item.find('property[@name="DisplayVisibility"]/boolean')

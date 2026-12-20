@@ -70,8 +70,10 @@ npm run dev -- --hostname 127.0.0.1
 
 ## 三维资料与原生工作空间
 
-- 扩展验收：同一脚本默认用 3 个不等间隔时次测试，设置 `MICAPS_TEST_GFS=1`（需 requests）则通过本机 DAP 接口获取 UCAR GFS 温湿度切片，写入临时 NetCDF 后重开，不是 IDV 直连。检查原生旋转矩阵、自定义 RGB、逆序图例及时间轴保持。已知失败：选中帧重置、3 秒内未实时同步，脚本将返回非零；单项 PASS 不表示整套通过。
-- 原生 IDV 7.1 完整工作空间重开验收：设置 `MICAPS_IDV_HOME`、`MICAPS_TEST_ORIGIN` 指向本机 IDV 和可信本机工作台，运行 `python delivery/operations-merge/workspace-smoke.py`（需 javac、NumPy、SciPy、Playwright 和 Edge）。仅在临时目录生成两个合成 NetCDF 格点源，IDV 保存 XIDV，浏览器切换两层可见性，检查 XML 只改变预期布尔值，再用独立 IDV 进程重开，核对源文件、变量、控件初始化、可见性与阈值；原生改回、重存、网页重新读取。验收范围为单视图双等值面可见性，不含其他属性编辑、实时同步或视觉一致性。勿用外部 XIDV 替换测试文件。
+- 扩展验收：默认用三个不等间隔时次；设置 `MICAPS_TEST_GFS=1`（需 requests）则使用 UCAR GFS 温湿度切片转临时 NetCDF，不是 IDV 直连。检查实时双向显隐、帧恢复、矩阵、图例与 RGB 保持。
+- 本机联动（Windows，JDK 17/21）：设置 `MICAPS_IDV_HOME` 后在工程根目录运行 `./scripts/start-idv-live.ps1 -Port 3536`（改为实际工作台端口），选择自己制作或已核验的 XIDV。在 `http://127.0.0.1:3536` 的三维 / 本机资料打开同一文件，输入本次配对码，点击「连接本机 IDV」。初次连接以原生状态为准，按 UniqueId 双向更新等值面显隐。仅支持单视图，约 350 ms 轮询。退出原生进程后配对码失效。
+- 等待显示连接和 UTC 时间后从网页导出，副本以 XML 注释保存最后同步的有效时间。用上述适配器重开按时间精确匹配，不按帧号猜测；单独启动原版 IDV 不会读取此标记。适配器不接受网络提交的路径、URL 或工作空间。
+- 原生 IDV 7.1 完整工作空间重开验收：设置 `MICAPS_IDV_HOME`、`MICAPS_TEST_ORIGIN` 指向本机 IDV 和可信本机工作台，运行 `python delivery/operations-merge/workspace-smoke.py`（需 javac、NumPy、SciPy、Playwright 和 Edge）。默认在临时目录生成两个合成 NetCDF 格点源，IDV 保存 XIDV，浏览器切换两层可见性，检查 XML 对象树只改变预期布尔值，再用独立 IDV 进程重开，核对源文件、变量、控件初始化、可见性与阈值；原生改回、重存、网页重新读取。验收范围为单视图双等值面可见性，不含任意属性实时编辑或视觉一致性。勿用外部 XIDV 替换测试文件。
 
 - 「XIDV 单等值面模板 / 多图层工作空间」支持独立编辑 ThreeDSurfaceControl 的 DisplayVisibility（省略时默认显示）。不要求成功加载数据，勾选只影响导出，不改变单层预览。`delivery/operations-merge/native-visibility-smoke.py` 用 IDV 生成两个未挂接工作台的控件，验证网页编辑与重读；不代表完整原生工作空间重开。
 

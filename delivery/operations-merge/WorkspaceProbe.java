@@ -48,6 +48,7 @@ public class WorkspaceProbe {
         Object animation=call(view,"getAnimation");
         if(!reopen&&!gfs)call(animation,"setCurrent",1);
         call(idv,"waitUntilDisplaysAreDone");
+        if(reopen)MicapsLive.restore(idv,dir.resolve("edited.xidv"));
         System.out.println("matrix="+Arrays.toString((double[])call(projection,"getMatrix")));
         System.out.println("axis="+Arrays.toString((Object[])call(view,"getAnimationTimes"))+" frame="+call(animation,"getCurrent"));
         var order=new ArrayList<String>();
@@ -75,12 +76,15 @@ public class WorkspaceProbe {
         xml=xml.replaceFirst("(?i)^(<\\?xml[^>]*encoding=[\"'])[^\"']+", "$1UTF-8");
         Files.writeString(dir.resolve(reopen?"returned.xidv":"original.xidv"),xml);
         if(!reopen){
+            var bridge=MicapsLive.start(idv,args[3],code->{try{Files.writeString(dir.resolve("pair"),code);}catch(Exception e){throw new RuntimeException(e);}});
             Files.createFile(dir.resolve("ready"));
             long deadline=System.nanoTime()+60_000_000_000L;
             while(!Files.exists(dir.resolve("observe"))){if(System.nanoTime()>deadline)throw new Exception("Browser timeout");Thread.sleep(100);}
             Thread.sleep(3000);
             for(Object c:controls)if(c.getClass().getName().endsWith("ThreeDSurfaceControl"))
                 System.out.println("live="+call(call(c,"getDataChoice"),"getName")+":"+call(c,"getDisplayVisibility"));
+            for(Object c:controls)if(c.getClass().getName().endsWith("ThreeDSurfaceControl"))call(c,"setDisplayVisibility",!(boolean)call(c,"getDisplayVisibility"));
+            Files.createFile(dir.resolve("reverse"));Thread.sleep(3000);bridge.stop(0);
         }
     }
 }

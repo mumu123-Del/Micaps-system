@@ -30,11 +30,13 @@ export function visibilityEditor(text: string) {
       el.querySelector(':scope > property[name="ParamName"] > string')?.textContent ||
       el.querySelector(':scope > property[name="UniqueId"] > string')?.textContent ||
       '未命名';
-    return { name: `${i + 1} · ${name}`, visible: node?.textContent?.trim() !== 'false', node, el };
+    const ids = el.querySelectorAll(':scope > property[name="UniqueId"] > string');
+    const id = ids.length === 1 ? (ids[0].textContent ?? '') : '';
+    return { id, name: `${i + 1} · ${name}`, visible: node?.textContent?.trim() !== 'false' };
   });
   return {
-    layers: layers.map(({ name, visible }) => ({ name, visible })),
-    exportXml(flags: boolean[]) {
+    layers,
+    exportXml(flags: boolean[], utc?: number) {
       if (flags.length !== layers.length) throw Error();
       const copy = doc.cloneNode(true) as Document;
       const targets = copy.querySelectorAll('object[class="ucar.unidata.idv.control.ThreeDSurfaceControl"]');
@@ -49,6 +51,12 @@ export function visibilityEditor(text: string) {
         }
         prop.firstElementChild!.textContent = String(flags[i]);
       });
+      if (utc !== undefined) {
+        if (!Number.isSafeInteger(utc) || Math.abs(utc) >= 1e15) throw Error();
+        for (const child of Array.from(copy.childNodes))
+          if (child.nodeType === 8 && child.nodeValue?.startsWith('MICAPS-UTC-MS:')) child.remove();
+        copy.insertBefore(copy.createComment(`MICAPS-UTC-MS:${utc}`), copy.documentElement);
+      }
       return new XMLSerializer().serializeToString(copy);
     },
   };

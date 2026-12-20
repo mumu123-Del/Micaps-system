@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { VolumeView, initialView, sceneSchema, type Scene } from './VolumeView';
 import { RemoteCatalog } from './RemoteCatalog';
 import { visibilityEditor, type readTemplate, readWorkspace } from '@/lib/xidvTemplate';
@@ -34,6 +34,57 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
   const variable = catalog?.variables.find((v) => v.id === field);
   const [editor, setEditor] = useState<ReturnType<typeof visibilityEditor> | null>(null),
     [flags, setFlags] = useState<boolean[]>([]);
+  const [pair, setPair] = useState(''),
+    [live, setLive] = useState(''),
+    [utc, setUtc] = useState<number>(),
+    [status, setStatus] = useState('');
+  const pending = useRef(new Map<number, boolean>());
+  useEffect(() => {
+    if (!live || !editor) return;
+    const [port, token] = live.split(':');
+    const abort = new AbortController();
+    let timer: number;
+    const sync = async () => {
+      try {
+        const changes = new Map(pending.current);
+        const body = editor.layers
+          .map(({ id }, i) => (changes.has(i) ? Number(changes.get(i)) : '?') + id)
+          .join('\n');
+        const r = await fetch(`http://127.0.0.1:${port}/sync`, {
+          method: 'POST',
+          headers: { 'X-Micaps-Pair': token },
+          credentials: 'omit',
+          redirect: 'error',
+          body,
+          signal: AbortSignal.any([abort.signal, AbortSignal.timeout(3000)]),
+        });
+        if (!r.ok) throw Error();
+        const [bits, time] = (await r.text()).split('\n');
+        if (abort.signal.aborted) return;
+        if (!/^[01]+$/.test(bits) || bits.length !== editor.layers.length || !/^(-?\d{1,15})?$/.test(time))
+          throw Error();
+        changes.forEach((v, i) => {
+          if (pending.current.get(i) === v) pending.current.delete(i);
+        });
+        setFlags([...bits].map((b, i) => pending.current.get(i) ?? b === '1'));
+        setUtc(time ? Number(time) : undefined);
+        setStatus('已连接 IDV');
+        timer = window.setTimeout(sync, 350);
+      } catch {
+        if (!abort.signal.aborted) {
+          setStatus('连接中断或工作空间不匹配');
+          setLive('');
+          pending.current.clear();
+          setUtc(undefined);
+        }
+      }
+    };
+    void sync();
+    return () => {
+      abort.abort();
+      clearTimeout(timer);
+    };
+  }, [live, editor]);
   const [workspace, setWorkspace] = useState<ReturnType<typeof readWorkspace> | null>(null);
   const [template, setTemplate] = useState<ReturnType<typeof readTemplate> | null>(null);
   const [scene, setScene] = useState<Scene | null>(null);
@@ -248,6 +299,10 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
             setBusy(true);
             setError('');
             try {
+              setLive('');
+              setUtc(undefined);
+              setStatus('');
+              pending.current.clear();
               setWorkspace(null);
               setEditor(null);
               if (f.size > 4194304) throw Error('模板超过 4 MiB');
@@ -268,12 +323,56 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
         {editor && (
           <fieldset disabled={busy}>
             <legend>原生等值面可见性（不影响单层预览）</legend>
+            {/^http:\/\/127\.0\.0\.1:\d+$/.test(location.origin) && (
+              <div>
+                {!live && (
+                  <input
+                    type="password"
+                    aria-label="IDV 配对码"
+                    autoComplete="off"
+                    value={pair}
+                    onChange={(e) => setPair(e.target.value)}
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    pending.current.clear();
+                    if (live) {
+                      setLive('');
+                      setStatus('已断开');
+                      return;
+                    }
+                    if (
+                      !/^\d{4,5}:[a-f0-9-]{36}$/.test(pair) ||
+                      Number(pair.split(':')[0]) < 1024 ||
+                      Number(pair.split(':')[0]) > 65535 ||
+                      editor.layers.some((l) => !l.id || /[\r\n]/.test(l.id))
+                    ) {
+                      setStatus('需要本机配对码和原生图层编号');
+                      return;
+                    }
+                    setLive(pair);
+                    setPair('');
+                    setStatus('连接中…');
+                  }}
+                >
+                  {live ? '断开 IDV' : '连接本机 IDV'}
+                </button>
+                <span>
+                  {status} {utc !== undefined && new Date(utc).toISOString()}
+                </span>
+              </div>
+            )}
             {editor.layers.map((l, i) => (
               <label key={i}>
                 <input
                   type="checkbox"
                   checked={flags[i]}
-                  onChange={() => setFlags(flags.map((v, j) => (j === i ? !v : v)))}
+                  onChange={() => {
+                    if (live) pending.current.set(i, !flags[i]);
+                    setFlags(flags.map((v, j) => (j === i ? !v : v)));
+                  }}
                 />
                 {l.name}
               </label>
@@ -281,8 +380,8 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
             <button
               onClick={() => {
                 const xml = workspace
-                  ? visibilityEditor(workspace.xml()).exportXml(flags)
-                  : editor.exportXml(flags);
+                  ? visibilityEditor(workspace.xml()).exportXml(flags, utc)
+                  : editor.exportXml(flags, utc);
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
                 a.download = 'micaps-layers.xidv';
@@ -306,7 +405,7 @@ export function LocalGridChooser({ onGrid }: { onGrid: (grid: ArchiveGrid | null
           template={
             template && {
               ...template,
-              exportXml: (a, t, v) => visibilityEditor(template.exportXml(a, t, v)).exportXml(flags),
+              exportXml: (a, t, v) => visibilityEditor(template.exportXml(a, t, v)).exportXml(flags, utc),
             }
           }
           close={() => {
