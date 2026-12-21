@@ -35,6 +35,31 @@ def load(args):
     raise ValueError('Expected Diamond 4/11, GRIB or NetCDF')
 
 
+# Run legacy compatibility hooks only inside the plotting subprocess.
+PLOT_DRIVER = '''
+import inspect
+import math
+import numpy as np
+import matplotlib.cbook as cbook
+import matplotlib.pyplot as plt
+from matplotlib.colorbar import Colorbar
+
+if not hasattr(cbook, 'deprecated'):
+    from matplotlib._api import deprecated
+    cbook.deprecated = deprecated
+if not hasattr(np, 'math'):
+    np.math = math
+if 'filled' not in inspect.signature(Colorbar).parameters:
+    colorbar = plt.colorbar
+    def compatible_colorbar(*args, filled=None, **kwargs):
+        return colorbar(*args, **kwargs)
+    plt.colorbar = compatible_colorbar
+
+from Main import main
+main(False)
+'''
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -57,7 +82,7 @@ def main():
     if args.command == 'plot':
         # Upstream Main.py defaults to debug mode; main(False) honors the XML argument.
         for template in args.template:
-            subprocess.run([sys.executable, '-c', 'from Main import main; main(False)',
+            subprocess.run([sys.executable, '-c', PLOT_DRIVER,
                             str(template.resolve(strict=True))], cwd=args.home.resolve(strict=True),
                            env={**os.environ, 'MPLBACKEND': 'Agg'}, check=True)
         return

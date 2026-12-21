@@ -53,6 +53,8 @@ python scripts/meteo_bridge.py micaps 服务器资料目录 文件名 output.nc
 python scripts/meteo_bridge.py plot PyMICAPS源码目录 产品一.xml 产品二.xml
 ```
 
+还需解压上游 `lib/nclcmaps-master.zip`，将包含 `nclcmaps` 包的目录加入制图进程的 `PYTHONPATH`。每份 XML 的 `PicFile` 应包含已创建的可写目录和不同的 PNG 文件名，例如 `render/field.png`，否则上游可能回退到同一个默认输出。适配器仅在制图子进程中兼容新版 NumPy 和 Matplotlib。
+
 每份模板单独调用上游 `Main.main(False)`，相对资源路径以 PyMICAPS 源码目录为基准。不要运行不可信源码或模板。PyMICAPS（GitHub 标识 GPL-2.0）与 nmc_met_io（GPL-3.0）是独立第三方项目，不随本仓库分发；使用和再分发以各自版本的许可证为准。
 
 ## 构建与部署
