@@ -1,6 +1,7 @@
 'use client';
 
 import { inspectFile, loadSlice, describe, type Selection, type Preview } from '@/lib/filePreview';
+import MeteoConvert from './MeteoConvert';
 import { useRef, useState } from 'react';
 import { Download, FileCode2, FileUp, Trash2, X } from 'lucide-react';
 import {
@@ -230,6 +231,7 @@ export default function MicapsIOModal({
               />
             </div>
 
+            <MeteoConvert />
             {busy && <p role="status">正在解析资料…</p>}
             {source && variable && (
               <fieldset disabled={busy} className="flex flex-wrap items-center gap-2 py-2">

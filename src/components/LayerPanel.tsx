@@ -203,7 +203,7 @@ export default function LayerPanel(props: LayerPanelProps) {
                 type="button"
                 onClick={props.onOpenMicapsIO}
                 className="tool-pill-btn !h-[23px] text-[10px] px-2"
-                title="导入/导出 MICAPS Diamond 文件"
+                title="气象资料中心 · Diamond / GRIB / NetCDF"
               >
                 <FileCode2 className="w-3 h-3 text-pink-400" />
                 导入
@@ -253,6 +253,8 @@ export default function LayerPanel(props: LayerPanelProps) {
                             >
                               <input
                                 type="checkbox"
+                                aria-label={layer.name}
+                                data-layer-id={layer.id}
                                 checked={st.visible}
                                 onChange={() => onToggleLayer(layer.id)}
                                 className="w-3 h-3 rounded accent-sky-400 cursor-pointer flex-shrink-0"
@@ -260,9 +262,9 @@ export default function LayerPanel(props: LayerPanelProps) {
                               <LayerSwatch layer={layer} />
                               <button
                                 type="button"
-                                title={layer.id.startsWith('weather-')?sourceStatus(layer.id.slice(8) as WorkstationField):undefined}
+                                title={layer.id.startsWith('weather-') ? `${layer.name} · ${sourceStatus(layer.id.slice(8) as WorkstationField)}` : layer.name}
                                 onClick={() => onToggleLayer(layer.id)}
-                                className="flex-1 text-left truncate cursor-pointer"
+                                className="min-w-0 flex-1 text-left whitespace-normal break-words leading-snug cursor-pointer"
                               >
                                 {layer.name}{layer.id.startsWith('weather-')&&sourceStatus(layer.id.slice(8) as WorkstationField)==='尚未接源'&&<span className="ml-1 text-amber-300">· 未接源</span>}
                               </button>

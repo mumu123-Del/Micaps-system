@@ -1,0 +1,26 @@
+name: Clean workstation deployment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['compose.yaml', 'deploy/**', 'scripts/**', 'src/**', 'package*.json', '.github/workflows/workstation.yml']
+permissions:
+  contents: read
+jobs:
+  workstation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node deploy/init-compose.cjs
+      - run: docker compose config --quiet && docker compose up -d --build --wait --wait-timeout 180
+      - run: docker compose exec -T db psql -U postgres -d micaps -v ON_ERROR_STOP=1 -c 'SELECT COUNT(*) FROM weather_cache'
+      - run: docker compose exec -T meteo python test_meteo_io.py -v
+      - name: Exercise web to Python conversion with a synthetic CMP field
+        run: |
+          head -c 2464000 /dev/zero | curl -fsS -H 'Origin: http://127.0.0.1:3000' --data-binary @- 'http://127.0.0.1:3000/api/meteo?kind=cmp&time=2024010100' -o /tmp/grid.nc
+          docker compose exec -T meteo python -c 'import sys, netCDF4; f=netCDF4.Dataset("grid.nc", memory=sys.stdin.buffer.read()); assert f["precipitation"].shape==(1,440,700)' < /tmp/grid.nc
+      - if: always()
+        run: docker compose down -v

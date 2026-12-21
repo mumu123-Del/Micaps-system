@@ -4,6 +4,32 @@
 
 MICAPS System 4.0 是面向天气监测、诊断分析、格点订正与预报检验的气象工作台。
 
+## 新机器快速启动（本地工作台）
+
+需要 Git、Node.js 24 和 Docker Compose v2（Linux 容器，建议至少 8 GB 可用内存，构建时需访问 npm、PyPI 和镜像源）。
+
+```sh
+git clone https://github.com/mumu123-Del/Micaps-system.git
+cd Micaps-system
+node deploy/init-compose.cjs
+docker compose up -d --build --wait
+docker compose ps
+```
+
+访问 http://127.0.0.1:3000 。这是单机可信工作台，不是公网账号部署；不要把端口转发到公网。首次启动自动创建 PostgreSQL 16 数据卷、完整初始表结构和独立应用角色。生成器只创建新 `.env`，不会覆盖已有文件；已有部署请手动补齐 `MICAPS_DB_ADMIN`、`MICAPS_DB_PASSWORD`、`MICAPS_METEO_TOKEN`（各用独立随机 64 位十六进制值）。不要提交 `.env`，备份数据卷时一并安全备份它。初始化 SQL 只在空卷执行；旧库升级须另行核对迁移、先备份。`docker compose down` 保留数据，**不要加 `-v`**。更新代码后执行 `docker compose up -d --build --wait`。
+
+**后台更新默认开启**：Next.js 常驻进程启动后即使无人打开网页也每 5 分钟检查 OBS 站点、东亚地面格点及 RainViewer 雷达目录。沿用 10/10/5 分钟缓存期限，未过期不强制重取。只保存每个键的最近快照，不是历史档案。上游限流或中断可能返回旧值或失败。`docker compose logs --tail=60 web` 查看 `[live]` 状态；核实入库时间：
+
+```sh
+docker compose exec db psql -U postgres -d micaps -c "SELECT cache_key,fetched_at,expires_at FROM weather_cache ORDER BY fetched_at DESC LIMIT 10;"
+```
+
+`MICAPS_LIVE_REFRESH=0` 关闭后台调度（网页按需读取独立运行）。需要 PostgreSQL 直连或会话级连接池以使用 advisory lock。面板公网部署仍按下文独立 DMZ 流程执行，不开放转换接口。
+
+**独立转换服务**：气象资料中心 → 独立气象处理服务 → 选择格式、索引和文件，下载 NetCDF。支持 GRIB、Diamond 4/11、NetCDF、CMP、雷达单仰角/体扫、AWX 和葵花分段；上传 ≤32 MiB，输出 ≤512 MiB，转换限时 120 秒，默认最多两个并行任务。仅处理可信资料。服务与数据库均不发布宿主机端口，令牌仅在服务器端使用。若不用 Compose，在独立 Python 3.12 环境执行 `python -m pip install -r scripts/requirements.txt`，给 Python 和 Next.js 进程设置相同的 `MICAPS_METEO_TOKEN` 后运行 `python scripts/meteo_service.py`、`npm run build` 和 `npm start -- -H 127.0.0.1`；原生运行另需配置 PostgreSQL `DATABASE_URL` 并初始化表。
+
+Compose 覆盖 Web、数据库和 Python 文件转换。多文件 CTL、授权取数和 PyMICAPS 模板仅通过[本地工具](scripts/METEO_IO.md)或下文命令使用，不允许上传服务器路径或执行模板。桌面 Electron、IDV、McIDAS-V、JDK 和外部数据库账号不随镜像分发；IDV 原生切片/三维功能需要另行安装配置。部署回归见 [GitHub Actions](../../actions/workflows/workstation.yml)。
+
 ## 功能导航
 
 - `/`：单窗、双窗和四窗地图，支持站点、预报场、云图与雷达叠加、格点订正和 MICAPS Diamond 文件交换。

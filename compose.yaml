@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: micaps
+      POSTGRES_PASSWORD: ${MICAPS_DB_ADMIN:?Generate .env first}
+      MICAPS_DB_PASSWORD: ${MICAPS_DB_PASSWORD:?Generate .env first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./drizzle/0000_broad_norman_osborn.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./deploy/local-role.sql:/docker-entrypoint-initdb.d/02-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d micaps"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  meteo:
+    build:
+      context: .
+      dockerfile: deploy/meteo.Dockerfile
+    environment:
+      MICAPS_METEO_TOKEN: ${MICAPS_METEO_TOKEN:?Generate .env first}
+    restart: unless-stopped
+    networks: [processing]
+    mem_limit: 4g
+    read_only: true
+    tmpfs: ["/tmp:size=1536m,mode=1777"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"]
+      interval: 10s
+      retries: 10
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    networks: [default, processing]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://micaps_app:${MICAPS_DB_PASSWORD:?Generate .env first}@db:5432/micaps
+      MICAPS_METEO_TOKEN: ${MICAPS_METEO_TOKEN:?Generate .env first}
+      MICAPS_METEO_CONTAINER: '1'
+      MICAPS_LIVE_REFRESH: ${MICAPS_LIVE_REFRESH:-1}
+    depends_on:
+      db: {condition: service_healthy}
+      meteo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+volumes:
+  pgdata:
+networks:
+  processing:
+    internal: true

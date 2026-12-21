@@ -1,14 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Micaps system4.0 · 气象信息综合分析处理平台',
@@ -17,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-CN" className={`${jetbrainsMono.variable} dark`}>
+    <html lang="zh-CN" className="dark" style={{ '--font-jetbrains-mono': '"JetBrains Mono", ui-monospace' } as React.CSSProperties}>
       <body className="antialiased selection:bg-sky-500/30 selection:text-sky-100">
         {children}
       </body>

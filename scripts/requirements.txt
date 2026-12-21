@@ -1,0 +1,11 @@
+fastapi==0.162.5
+uvicorn==0.54.0
+numpy==2.3.5
+xarray==2026.9.0
+netCDF4==1.7.4
+cfgrib==0.9.15.1
+eccodes==2.51.0
+nmc-met-io==0.1.17.1
+arm_pyart==2.3.0
+xgrads==0.2.9
+requests>=2.32,<3
