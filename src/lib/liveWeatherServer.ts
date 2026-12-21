@@ -66,6 +66,7 @@ function round0(v: unknown, fallback = 0): number {
 
 import {upstreamAvailable,upstreamLimited} from './upstreamCooldown';
 async function fetchJsonTimeout<T>(url: string, timeoutMs = UPSTREAM_TIMEOUT_MS): Promise<T> {
+  if(process.env.MICAPS_CACHE_ONLY==='1') throw new Error('离线核验：已暂停实时取数。');
   if(new URL(url).hostname.endsWith('open-meteo.com'))upstreamAvailable();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -86,7 +87,14 @@ async function fetchJsonTimeout<T>(url: string, timeoutMs = UPSTREAM_TIMEOUT_MS)
   }
 }
 
-async function withTwoTierCache<T extends { fetchedAt: string; expiresAt?: string; cached: boolean; stale?: boolean }>(
+function remember(key: string, entry: MemEntry<unknown>) {
+  memCache.set(key, entry);
+  if (!key.startsWith('live:field:')) return;
+  const keys = [...memCache.keys()].filter(k => k.startsWith('live:field:'));
+  if (keys.length > 40) memCache.delete(keys[0]);
+}
+
+export async function withTwoTierCache<T extends { fetchedAt: string; expiresAt?: string; cached: boolean; stale?: boolean }>(
   cacheKey: string,
   source: string,
   ttlMs: number,
@@ -121,7 +129,7 @@ async function withTwoTierCache<T extends { fetchedAt: string; expiresAt?: strin
           fetchedAt: row.fetchedAt.toISOString(),
           expiresAt: row.expiresAt.toISOString(),
         };
-        memCache.set(cacheKey, { payload: staleCandidate, fetchedAt: staleCandidate.fetchedAt, expiresAt: expMs });
+        remember(cacheKey, { payload: staleCandidate, fetchedAt: staleCandidate.fetchedAt, expiresAt: expMs });
         if (!force && expMs > now) {
           return { ...staleCandidate, cached: true, stale: false };
         }
@@ -129,6 +137,11 @@ async function withTwoTierCache<T extends { fetchedAt: string; expiresAt?: strin
     } catch (dbErr) {
       console.warn(`weather_cache read warning (${cacheKey}):`, dbErr);
     }
+  }
+
+  if (process.env.MICAPS_CACHE_ONLY === '1') {
+    if (!staleCandidate) throw new Error('离线核验：无匹配缓存，未向上游请求。');
+    return { ...staleCandidate, cached: true, stale: true };
   }
 
   // 3. Deduplicate concurrent upstream fetches
@@ -143,8 +156,8 @@ async function withTwoTierCache<T extends { fetchedAt: string; expiresAt?: strin
     const fetchedAtIso = fetchedAtDate.toISOString();
     const expiresAtIso = expiresAtDate.toISOString();
     try {
-      const fresh = await fetcher(fetchedAtIso, expiresAtIso);
-      memCache.set(cacheKey, {
+      const fresh = await Promise.resolve().then(() => fetcher(fetchedAtIso, expiresAtIso));
+      remember(cacheKey, {
         payload: fresh,
         fetchedAt: fetchedAtIso,
         expiresAt: expiresAtDate.getTime(),

@@ -108,7 +108,9 @@ export default function AccountForm({
               管理员
             </Link>
           )}
+          {allowAdmin && <Link href="/account/admin-register">管理员注册</Link>}
         </nav>
+        {!allowAdmin && !siteKey && <details><summary>管理员注册 · 未启用</summary>当前为 HTTP 预览。配置本机 HTTPS、Turnstile、隐私联系人、审核邮箱和 SMTP 后，用 npm run web:start 启动，访问管理站点的 /account/admin-register。</details>}
         <h2>
           {role}
           {register ? '注册' : '登录'}

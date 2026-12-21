@@ -939,6 +939,12 @@ export default function WeatherMap(props: WeatherMapProps) {
         {props.baseWeatherData?.numeric && <span> · 扫描 {props.baseWeatherData.numeric.scanTime} · 距离库 {props.baseWeatherData.numeric.gateKm}km · {props.baseWeatherData.numeric.product === 'N0G' ? '负向站/正离站' : 'dBZ'}</span>}
       </div>}
       {props.baseWeather && activeWeatherFields.map(field=><WeatherFieldResource key={field.id} field={field.id} options={props.baseWeather!} center={props.weatherCenter ?? {lat:33.8,lon:111.5}} model={props.model} level={props.pressureLevel} validTime={props.validTimeIso ?? null} live={props.dataMode==='live'} onData={onWeatherData} />)}
+      {activeWeatherFields.some(f=>weatherData[f.id]?.raster) && <button type="button" data-hud-interactive="true" className="absolute top-10 right-5 z-[550] rounded bg-sky-900 px-3 py-2 text-white" onClick={()=>{
+        const d=activeWeatherFields.map(f=>weatherData[f.id]?.raster).find(Boolean);
+        if(!d)return;
+        const lat=(d.lats[0]+d.lats[d.lats.length-1])/2,lon=(d.lons[0]+d.lons[d.lons.length-1])/2;
+        mapInstanceRef.current?.setView([lat,lon],8,{animate:false});
+      }}>放大至资料区域</button>}
       {activeWeatherFields.length>0 && <div className="absolute top-10 left-5 z-[550] max-h-32 overflow-y-auto rounded bg-slate-950/90 px-2 py-1 text-[10px] text-slate-200" data-hud-interactive="true">
           <button type="button" onClick={()=>{
             const center=props.weatherCenter ?? {lat:33.8,lon:111.5};

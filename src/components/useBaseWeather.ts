@@ -23,7 +23,9 @@ export function useBaseWeather(options: BaseWeatherOptions, center: {lat:number;
   const index=field?cloudIndex:generalIndex;
   const errors=[cloud.error,airport.error,numeric.error,general.error].filter(Boolean);
   if(raster&&index<0)errors.push('所选有效时次缺测；不显示其他时次代替。');
-  if(raster?.stale||numeric.data?.stale||airport.data?.stale)errors.push('保留陈旧快照，请核对资料时间。');
+  if(raster && index>=0 && !raster.values[index]?.some(v=>Number.isFinite(v)))errors.push('所选时次全部格点缺测，未绘制。');
+  if(raster && (raster.stale||errors.length))errors.push(`${raster.stale?'过期缓存':'快照'} · ${raster.source} · 抓取 ${raster.fetchedAt} · 有效 ${raster.times[index]??'缺测'} UTC · ${raster.unit} · ${options.step}° ${raster.method==='bilinear'?'双线性插值':'近邻'}`);
+  if(numeric.data?.stale||airport.data?.stale)errors.push('保留陈旧快照，请核对资料时间。');
   const error=errors.join('；'),loading=cloud.loading||airport.loading||numeric.loading||general.loading;
   return useMemo(()=>({raster,index,airport:airport.data,numeric:numeric.data,loading,error}),[raster,index,airport.data,numeric.data,loading,error]);
 }

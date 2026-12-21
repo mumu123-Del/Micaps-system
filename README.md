@@ -45,6 +45,16 @@ Compose 覆盖 Web、数据库和 Python 文件转换。多文件 CTL、授权�
 python scripts/retrieve_aws_server.py air_temperature_at_2_metres 2010-01-01T00:00 2010-01-01T01:00 -o era5.nc
 ```
 
+## 公开资料流水线与离线回放
+
+Compose 默认启动独立 Python `archive` 采集进程。它不发布端口，与仅限内网的 `meteo` 文件处理服务分离。每 6 小时检查一次固定公开产品：NOAA GFS F000（GRIB2，滞后约 6 小时）、NOAA OISST v2.1 Final（NetCDF，滞后 30 天）、NASA POWER MERRA-2（JSON，滞后至少 14 天的三日块）。覆盖范围为各脚本指定区域，不是全球全量下载。HDF5 仅支持现有 NetCDF4 兼容文件，不自动归档任意 HDF 产品。
+
+`public_archive.py` 校验来源、单位、坐标、有效时间、有限数值和缺测，再按产品/字段/时次事务写入 PostgreSQL `weather_cache` 的 `review:` 命名空间，重复键不覆盖；不自动清理历史，需监控容量和备份。`docker compose logs archive` 查看采集状态。`MICAPS_LIVE_REFRESH=0` 关闭定时更新。离线核验实例另设 `MICAPS_CACHE_ONLY=1` 和 `MICAPS_LIVE_REFRESH=0`，用 `/review` 分页回放已有数值格点；仅供本地工作台使用，HTTP 预览不可公网发布。回放使用单帧色标，不将历史分析替代实时预报。实时工作台保留原有提供方、取数和制图接口，数值图层按来源、网格、模式、请求层和时间窗口合并近同时请求并缓存。
+
+### 本机 HTTPS 账号配置
+
+参照 `.env.example` 将缺少的变量补入私有 `.env.local`，不要覆盖已有配置或提交密钥。配置 `DATABASE_URL`、64 位十六进制 `MICAPS_ACCOUNT_KEY` 及 `MICAPS_WEB_TLS_KEY`、`MICAPS_WEB_TLS_CERT` 路径。为准确的 HTTPS 主机名创建 Cloudflare Turnstile 站点，填写 `MICAPS_TURNSTILE_SITE_KEY` 和仅服务器可读的 `MICAPS_TURNSTILE_SECRET`。`MICAPS_PRIVACY_CONTACT` 必须为运营者批准公开的主体及联系渠道，显示于 `/legal`。管理员注册还需审核邮箱与 SMTP。执行 `npm run build`、`npm run web:start`，在 HTTPS 站点验证 `/account/admin-register`。普通 Compose HTTP 预览不会启用管理员注册。公网部署仅使用下文隔离环境变量方式。
+
 ## 功能导航
 
 - `/`：单窗、双窗和四窗地图，支持站点、预报场、云图与雷达叠加、格点订正和 MICAPS Diamond 文件交换。

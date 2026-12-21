@@ -1,7 +1,7 @@
 /** Shared per-process Open-Meteo cooldown across profiles and workstation grids. */
-let until=0;
+const cooldown = ((globalThis as typeof globalThis & { micapsOpenMeteo?: { until: number } }).micapsOpenMeteo ??= { until: 0 });
 export function upstreamAvailable(){
-  if(Date.now()<until)throw Error(`Open-Meteo 请求限额/繁忙，暂停请求至 ${new Date(until).toISOString()}；缺测不补值。`);
+  if(Date.now()<cooldown.until)throw Error(`Open-Meteo 限流（429），本机最早重试时间：${new Date(cooldown.until).toISOString()}；不保证届时恢复。`);
 }
 export function upstreamLimited(response:Response,text:string){
   if(response.status!==429)return;
@@ -9,5 +9,6 @@ export function upstreamLimited(response:Response,text:string){
   let wait=retry?Number(retry)*1000:NaN;
   if(!Number.isFinite(wait)&&retry)wait=Date.parse(retry)-Date.now();
   if(!Number.isFinite(wait)||wait<=0)wait=/daily|day|tomorrow/i.test(text)?3600000:60000;
-  until=Math.max(until,Date.now()+Math.min(wait,86400000));
+  cooldown.until=Math.max(cooldown.until,Date.now()+Math.ceil(wait));
+  upstreamAvailable();
 }
