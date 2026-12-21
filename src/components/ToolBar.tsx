@@ -349,7 +349,7 @@ export default function ToolBar({
           type="button"
           className="tool-icon-btn text-pink-300"
           onClick={onOpenMicapsIO}
-          title="MICAPS Diamond 1/3/4/14 导入导出"
+          title="气象资料中心 · Diamond / GRIB / NetCDF"
         >
           <FileCode2 className="w-3.5 h-3.5" />
         </button>

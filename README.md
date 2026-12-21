@@ -21,6 +21,40 @@ MICAPS System 4.0 是面向天气监测、诊断分析、格点订正与预报�
 - 管理员注册须填写学校、工作地址与联系邮箱。验证码仅发送至服务端固定的审核邮箱，填写的联系邮箱不改变收件人。验证通过并成功注册后生成 UUID，授权运维人员可在账号库查询。
 - 登录、注册和申请验证码须同意条款并通过人机验证。密码使用带盐 scrypt 哈希；个人资料采用 AES-256-GCM 加密。请勿填写家庭住址或共享账号。
 
+## 气象资料中心
+
+在工作台选择「气象资料中心」，拖入单个不超过 32 MiB 的文件。按内容识别文件，不依赖扩展名。文本在浏览器内解析，支持 UTF-8 和 GB18030。Diamond 1/3 为站点资料，4 为标量格点，11 为顺序排列的 U、V 格点（按 m/s 绘制风羽和风速填色），14 为分析图形，17 为站点位置与海拔（每站一行，整数坐标按度分，十进制度需带小数点）。4/11 限 100 万格点。
+
+GRIB 与 NetCDF 使用原有 NetCDF-Java 读取服务。授权工作台须安装 JDK 17+，设置 `MICAPS_IDV_HOME` 指向 IDV 7.1 安装目录。公网禁止上传二进制资料。选择要素、时次和高度层，点「读取切片」核对范围，再点「叠加到地图」。等值距设为正值可叠加等值线，0 关闭；为保证交互速度，等值线按网格抽样并限制级数。一个导入格点场可与站点、分析图形和业务图层叠加；新格点会替换旧格点。
+
+### 可选 Python 转换、取数和批量制图
+
+[命令行工具](scripts/meteo_bridge.py) 与网页服务分离，只供授权人员运行。使用独立环境，输出到仓库外的新文件，再从资料中心导入。基础转换无需在线账号。
+
+```bash
+conda create -n meteo-io -c conda-forge python=3.11 xarray netcdf4 eccodes cfgrib pip
+conda activate meteo-io
+python -m pip install nmc-met-io
+python scripts/meteo_bridge.py convert input.grib2 output.nc
+python scripts/meteo_bridge.py convert input.nc slice.nc --select time=0
+python scripts/meteo_bridge.py convert input.024 diamond.nc
+```
+
+转换支持 Diamond 4/11、GRIB 和 NetCDF。多组 GRIB 按提示加 `--group 0` 等选择，`--select 维名=索引` 可重复。在线取数时才按 [nmc_met_io 上游说明](https://github.com/nmcdev/nmc_met_io)配置运行用户的 `~/.nmcdev/config.ini`，仅填写已授权服务的段落，限制为该用户可读。不要提交配置、缓存、内网地址或账号。以下参数都是占位符：
+
+```text
+python scripts/meteo_bridge.py cmadaas 数据代码 YYYYMMDDHH 预报小时 要素 层值 层类型 output.nc
+python scripts/meteo_bridge.py micaps 服务器资料目录 文件名 output.nc
+```
+
+制图另设环境，按 [PyMICAPS](https://github.com/flashlxy/PyMICAPS) 的版本要求安装 Matplotlib、Basemap 及配套资源。复制上游示例 XML 到私有工作目录，配置可信的输入文件、投影、裁剪范围、图例和输出位置。使用该环境的 Python 执行：
+
+```text
+python scripts/meteo_bridge.py plot PyMICAPS源码目录 产品一.xml 产品二.xml
+```
+
+每份模板单独调用上游 `Main.main(False)`，相对资源路径以 PyMICAPS 源码目录为基准。不要运行不可信源码或模板。PyMICAPS（GitHub 标识 GPL-2.0）与 nmc_met_io（GPL-3.0）是独立第三方项目，不随本仓库分发；使用和再分发以各自版本的许可证为准。
+
 ## 构建与部署
 
 ### 1. 准备独立的 HTTPS 服务

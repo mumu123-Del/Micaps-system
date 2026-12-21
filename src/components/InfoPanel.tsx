@@ -320,8 +320,8 @@ export default function InfoPanel({
   const customRamp = useMemo(() => {
     if (!customGrid || customGrid.values.length === 0) return null;
     return getColorbarSpec('custom_grid', 'surface', styleConfig.palette, 3, {
-      min: Math.min(...customGrid.values),
-      max: Math.max(...customGrid.values),
+      min: customGrid.values.reduce((m,v)=>v<m?v:m,Infinity),
+      max: customGrid.values.reduce((m,v)=>v>m?v:m,-Infinity),
       title: customGrid.title,
       unit: customGrid.unit,
     });

@@ -115,7 +115,7 @@ export default function MenuBar({
       { id: 'new-analysis', label: '新建空白分析工程' },
       { id: 'open-analyses', label: '打开已存工程 / 模板...' },
       { type: 'divider' },
-      { id: 'open-micaps-io', label: '导入 / 导出 MICAPS Diamond 文件...' },
+      { id: 'open-micaps-io', label: '气象资料中心 · Diamond / GRIB / NetCDF' },
       { id: 'export-d1', label: '导出 Diamond 1 (地面填图 .000)' },
       { id: 'export-d4', label: '导出 Diamond 4 (规则格点 .000)' },
       { id: 'export-d14', label: '导出 Diamond 14 (天气图形 .000)' },

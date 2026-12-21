@@ -293,30 +293,31 @@ export function parseMeteorologicalFile(rawText: string, filename = 'imported.00
     const title = headerMatch[2]?.trim() || filename;
     const afterHeader = trimmed.slice(headerMatch[0].length).trim();
 
-    if (dtype === 4) {
-      const tokens = afterHeader.split(/\s+/).map(Number).filter((n) => Number.isFinite(n));
-      if (tokens.length < 23) throw new Error('MICAPS 第4类格点文件头字段不足');
+    if (dtype === 4 || dtype === 11) {
+      const tokens = afterHeader.split(/\s+/).map(Number);
+      if (tokens.length < 14 || !tokens.every(Number.isFinite)) throw new Error('格点头或数据含无效字段');
       // tokens: yy mm dd hh fh level | dLon dLat sLon eLon sLat eLat | nLon nLat step min max smooth bold
       const dLon = tokens[6];
       const dLat = tokens[7];
       const sLon = tokens[8];
       const sLat = tokens[10];
-      const nLon = Math.round(tokens[12]);
-      const nLat = Math.round(tokens[13]);
-      const step = tokens[14];
-      const dataVals = tokens.slice(19, 19 + nLon * nLat);
-      if (nLon < 2 || nLat < 2 || dataVals.length < nLon * nLat) {
-        throw new Error(`MICAPS 4类格点数据不完整：期望 ${nLon}×${nLat}=${nLon * nLat}，实际读取 ${dataVals.length}`);
-      }
+      const nLon = tokens[12], nLat = tokens[13], count = nLon*nLat;
+      const start = dtype===11 ? 14 : 19;
+      if (![nLon,nLat].every(Number.isInteger) || nLon<2 || nLat<2 || count>1000000 || !dLon || !dLat || tokens.length !== start+count*(dtype===11?2:1)) throw Error('请核对格点尺寸和数据量，最多 100 万格点');
+      const step = dtype===4 ? tokens[14] : 0;
+      const u=tokens.slice(start,start+count);
+      const wind=dtype===11 ? {u,v:tokens.slice(start+count)} : undefined;
+      const dataVals=wind ? u.map((x,i)=>Math.hypot(x,wind.v[i])) : u;
       const lats = Array.from({ length: nLat }, (_, i) => Math.round((sLat + i * dLat) * 1000) / 1000);
       const lons = Array.from({ length: nLon }, (_, i) => Math.round((sLon + i * dLon) * 1000) / 1000);
       return {
         type: 'grid',
         grid: {
-          id: `d4-${Date.now()}`,
+          id: `d${dtype}-${Date.now()}`,
           title,
-          sourceFormat: `MICAPS Diamond 4 (${nLon}×${nLat})`,
-          unit: '',
+          sourceFormat: `MICAPS Diamond ${dtype} (${nLon}×${nLat})`,
+          unit: wind ? 'm/s' : '',
+          wind,
           lats,
           lons,
           values: dataVals,
@@ -326,6 +327,22 @@ export function parseMeteorologicalFile(rawText: string, filename = 'imported.00
       };
     }
 
+    if (dtype === 17) {
+      const [count,...rows]=afterHeader.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      const coordinate=(raw:string)=>{
+        if(raw.includes('.'))return Number(raw);
+        const n=Math.abs(Number(raw));
+        return n%100>=60 ? NaN : Math.sign(+raw)*(Math.floor(n/100)+(n%100)/60);
+      };
+      const points=rows.map(row=>{
+        const [id,y,x,alt,,,name]=row.split(/\s+/);
+        const lat=coordinate(y||'invalid'),lon=coordinate(x||'invalid');
+        if(![lat,lon,+alt].every(Number.isFinite) || Math.abs(lat)>90 || Math.abs(lon)>360) throw Error('无效的 Diamond 17 站点');
+        return {id,name:name||id,lat,lon,value:+alt};
+      });
+      if (!points.length || +count!==points.length) throw Error('站数不匹配');
+      return {type:'points',layer:{id:`d17-${Date.now()}`,title,sourceFormat:'MICAPS Diamond 17',unit:'m',points,createdAt:new Date().toISOString()}};
+    }
     if (dtype === 1 || dtype === 3) {
       const lines = afterHeader.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const points: CustomPointLayer['points'] = [];
@@ -451,7 +468,7 @@ export function parseMeteorologicalFile(rawText: string, filename = 'imported.00
       return { type: 'annotations', annotations, summary: `MICAPS Diamond 14 (${annotations.length} 个天气系统)` };
     }
 
-    throw new Error(`暂不支持 MICAPS 第 ${dtype} 类格式，目前支持 Diamond 1 / 3 / 4 / 14、CSV 与 GeoJSON`);
+    throw new Error(`暂不支持 MICAPS 第 ${dtype} 类格式，目前支持 Diamond 1 / 3 / 4 / 11 / 14 / 17、CSV 与 GeoJSON`);
   }
 
   // Fallback CSV: id,name,lat,lon,value OR lat,lon,value
@@ -477,7 +494,7 @@ export function parseMeteorologicalFile(rawText: string, filename = 'imported.00
     }
   }
   if (points.length === 0) {
-    throw new Error('无法识别文件格式。请导入 MICAPS Diamond 1/3/4/14、CSV (id,name,lat,lon,value) 或 GeoJSON 文件');
+    throw new Error('无法识别文件格式。请导入 MICAPS Diamond 1/3/4/11/14/17、CSV (id,name,lat,lon,value) 或 GeoJSON 文件');
   }
   return {
     type: 'points',

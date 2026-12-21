@@ -806,6 +806,7 @@ export function extractContourPolylines(
       const v10 = r0[j + 1];
       const v11 = r1[j + 1];
       const v01 = r1[j];
+      if (!Number.isFinite(v00+v10+v11+v01)) continue;
 
       let code = 0;
       if (v00 > level) code |= 1;

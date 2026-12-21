@@ -317,8 +317,8 @@ function getDerivedOrEnsembleRaster(opts: {
 }
 
 function getCustomGridRaster(grid: CustomScalarGrid, palette: PaletteId): { canvas: HTMLCanvasElement; min: number; max: number } {
-  const min = Math.min(...grid.values);
-  const max = Math.max(...grid.values);
+  const min = grid.values.reduce((m,v)=>v<m?v:m,Infinity);
+  const max = grid.values.reduce((m,v)=>v>m?v:m,-Infinity);
   const key = `custom|${grid.id}|${palette}`;
   const hit = rasterCache.get(key);
   if (hit) return { canvas: hit, min, max };
@@ -342,7 +342,7 @@ function getCustomGridRaster(grid: CustomScalarGrid, palette: PaletteId): { canv
       const lon = lonMin + (px / (w - 1)) * (lonMax - lonMin);
       const val = sampleCustomScalarGridAt(grid, lat, lon);
       const idx = (py * w + px) * 4;
-      if (val === null) continue;
+      if (!Number.isFinite(val) || val === null) continue;
       const rgba = sampleShadedRGBA(val, 'custom_grid', 'surface', palette, 3, {
         min,
         max,
@@ -1150,8 +1150,32 @@ export function renderWeatherScene(p: RenderSceneParams) {
         minLon: Math.min(cg.lons[0], cg.lons[cg.lons.length - 1]),
         maxLon: Math.max(cg.lons[0], cg.lons[cg.lons.length - 1]),
       };
-      const { canvas } = getCustomGridRaster(cg, palette);
+      const { canvas,min,max } = getCustomGridRaster(cg, palette);
       drawMercatorSlicedRaster(ctx, canvas, project, alpha('custom-layer'), dom);
+      ctx.save();
+      ctx.globalAlpha=alpha('custom-layer');
+      const nx=cg.lons.length,ny=cg.lats.length;
+      if (max>min && cg.contourStep && cg.contourStep>0) {
+        const stride=Math.max(1,Math.ceil(Math.max(nx,ny)/128));
+        const xs=cg.lons.filter((_,i)=>i%stride===0),ys=cg.lats.filter((_,i)=>i%stride===0);
+        const rows=ys.map((_,j)=>xs.map((_,i)=>cg.values[(j*nx+i)*stride]));
+        const step=Math.max(cg.contourStep,(max-min)/12);
+        ctx.strokeStyle='#f8fafc';ctx.lineWidth=1;
+        for(let k=0;k<13;k++){
+          const level=(Math.ceil(min/step)+k)*step;
+          if(level>=max)break;
+          for(const line of extractContourPolylines(rows,ys,xs,level)){
+            ctx.beginPath();line.forEach(([lat,lon],i)=>{const pt=project(lat,lon);if(i)ctx.lineTo(pt.x,pt.y);else ctx.moveTo(pt.x,pt.y)});ctx.stroke();
+          }
+        }
+      }
+      if(cg.wind){
+        for(let j=0;j<ny;j+=Math.ceil(ny/18))for(let i=0;i<nx;i+=Math.ceil(nx/26)){
+          const n=j*nx+i,pt=project(cg.lats[j],cg.lons[i]);
+          if(Number.isFinite(cg.values[n])) drawWindBarb(ctx,pt.x,pt.y,(360+Math.atan2(-cg.wind.u[n],-cg.wind.v[n])*180/Math.PI)%360,cg.values[n],'white',halo,18);
+        }
+      }
+      ctx.restore();
       // Draw subtle bounding box & title tag
       const tl = project(dom.maxLat, dom.minLon);
       const br = project(dom.minLat, dom.maxLon);

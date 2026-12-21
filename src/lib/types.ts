@@ -51,6 +51,7 @@ export interface CustomScalarGrid {
   unit: string;
   lats: number[];
   lons: number[];
+  wind?: { u: number[]; v: number[] };
   values: number[]; // row-major flat array (rows * cols)
   contourStep?: number;
   createdAt: string;

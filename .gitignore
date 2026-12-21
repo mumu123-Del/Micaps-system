@@ -12,3 +12,12 @@ postgres-data/
 web-tls/
 .env*
 !.env.example
+.nmcdev/
+config.ini
+*.nc
+*.grib
+*.grb
+*.grb2
+*.idx
+__pycache__/
+.venv/
