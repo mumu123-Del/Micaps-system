@@ -9,3 +9,5 @@ nmc-met-io==0.1.17.1
 arm_pyart==2.3.0
 xgrads==0.2.9
 requests>=2.32,<3
+zarr==3.4.2
+aiohttp>=3.10,<4

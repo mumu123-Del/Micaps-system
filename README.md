@@ -30,6 +30,21 @@ docker compose exec db psql -U postgres -d micaps -c "SELECT cache_key,fetched_a
 
 Compose 覆盖 Web、数据库和 Python 文件转换。多文件 CTL、授权取数和 PyMICAPS 模板仅通过[本地工具](scripts/METEO_IO.md)或下文命令使用，不允许上传服务器路径或执行模板。桌面 Electron、IDV、McIDAS-V、JDK 和外部数据库账号不随镜像分发；IDV 原生切片/三维功能需要另行安装配置。部署回归见 [GitHub Actions](../../actions/workflows/workstation.yml)。
 
+## 部署验收、授权与已知限制
+
+- **全新环境验收**：[GitHub Actions #50747558983](https://github.com/mumu123-Del/Micaps-system/actions/runs/50747558983) 在 `a4e724f` 的干净 Ubuntu 运行器通过：检出、生成配置、Compose 构建及健康检查、PostgreSQL 缓存表查询、Python 回归、合成 CMP 经 Web 转换并验证 NetCDF。该任务没有验证外部数据库授权、桌面软件、长期更新或地图视觉效果。新提交请单独检查对应的 Actions 结果。
+- **授权数据**：CMADaaS、MICAPS Cassandra 和历史资料库须由部署单位提供合法账号、访问权限和可达网络。配置仅保存在运行环境中，见[资料工具说明](scripts/METEO_IO.md)。
+- **桌面组件**：按各自许可从 [Unidata IDV](https://www.unidata.ucar.edu/software/idv/) 和 [SSEC McIDAS-V](https://www.ssec.wisc.edu/mcidas/software/v/) 获取并单独安装。Windows 下将 `MICAPS_IDV_HOME`、`MICAPS_MCV_HOME` 分别指向安装根目录，重新启动工作台并执行 `npm run workbench:check`。文件检查通过不等于 GUI 启动或资料加载成功。Compose 不会安装这些程序，也不会自动访问宿主机安装目录。
+- **图层**：已对 99 项进行自动勾选和截图，尚未完成逐项人工目视验收。需复核中文缺字、遮挡、色标单位、定位、风羽、等值线、缩放及叠加。复核命令及记录格式见[图层复核](scripts/METEO_IO.md#图层复核)。目前 16 项未接源：5 日最大阵风、降水相态、5 日累积降雪、雷暴指数、5 日/3 日/24 小时/12 小时累积降水、气温递减率、航空结冰、晴空湍流、垂直风切变、云顶高度、大雾风险、森林火险指数、干旱强度。
+
+### ERA5 公开取数
+
+旧 AWS `era5-pds` 匿名访问返回 403。`retrieve_aws_server.py` 默认改用 [Google Cloud ARCO-ERA5](https://github.com/google-research/arco-era5) 的 0.25° 逐小时单层资料，不代表原桶权限恢复。输出记录源地址、原始变量名和单位；不自动换算累计量。使用 Python 3.12 和 `scripts/requirements.txt`，同月、整点 UTC、含首尾，单次最多 24 个时次。若确认拥有旧桶访问条件，可显式添加 `--source aws` 使用旧适配器。
+
+```sh
+python scripts/retrieve_aws_server.py air_temperature_at_2_metres 2010-01-01T00:00 2010-01-01T01:00 -o era5.nc
+```
+
 ## 功能导航
 
 - `/`：单窗、双窗和四窗地图，支持站点、预报场、云图与雷达叠加、格点订正和 MICAPS Diamond 文件交换。

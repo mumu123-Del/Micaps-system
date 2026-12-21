@@ -19,7 +19,7 @@ python scripts/retrieve_aws_server.py air_temperature_at_2_metres 2010-01-01T00:
 
 - CTL 使用 xgrads；非 CTL 仅支持 700×440 双场 float32 CMP 小时降水，文件名须含十位时间。雷达默认 Py-ART 自动识别，`--standard` 调用 nmc_met_io 中国标准基数据适配器。单仰角为极坐标，非规则经纬格点；葵花分段输出未定标、未定位的原始计数。不能把这些 NetCDF 一概当成工作台可直接叠加的规则格点。
 - NOAA 日值支持 `--local file.dly`，保留原单位和质量标志，剔除 -9999；TMAX 单位为 0.1°C。CMADaaS 地面站和 Cassandra 使用授权的 `~/.nmcdev/config.ini`。仅在可信网络使用。历史个例需要 `MICAPS_HISTORY_URL`（完整 HTTPS hcdata 地址）、`MICAPS_HISTORY_USER`、`MICAPS_HISTORY_PASSWORD`；协议采用查询参数，网关和代理必须禁记敏感查询串。只接受 7z 响应。
-- AWS 指 Amazon S3 ERA5，不是自动站。上游旧 era5-pds 桶可能拒绝访问；未自动改用其他分辨率的替代品。
+- AWS 指 Amazon S3，不是自动站。旧 era5-pds 桶拒绝匿名访问；默认使用公开 ARCO-ERA5，原桶路径用 `--source aws`。ARCO 仅支持同月 UTC 整点单层场，含首尾最多 24 个时次，输出保留源字段名和单位信息。可用 HTTPS_PROXY 配置网络代理。
 
 ## 图层复核
 
