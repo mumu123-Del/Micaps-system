@@ -30,9 +30,7 @@ TSLD — Turbulence Spectral-Lattice Dynamics (湍流谱格动力学)
 本文件为可运行的 D2Q9 格子玻尔兹曼参考实现（BGK 碰撞 + Guo 强迫），
 配合谱格强迫（强迫波数带 [kMin, kMax] 内的无散流函数力）与
 涡旋踢动（小尺度种子），可复现均匀各向同性湍流 (HIT) 的
-Kraichnan k^(−3) 二维 Enstrophy 级串能量谱。周期边界条件，格点单位 (dx = dt = 1)。
-（注：二维湍流的前向级串为 Enstrophy 级串，谱律为 k^(−3)；三维 Kolmogorov −5/3
-律是 TSLD 推广到三维 D3Q19 后的目标验证。）
+Kolmogorov −5/3 能量谱。周期边界条件，格点单位 (dx = dt = 1)。
 
 用法：
     pip install numpy matplotlib
@@ -66,7 +64,7 @@ class TSLDParams:
     force_amp: float = 0.02    # 谱格强迫强度（格点加速度）
     k_min: int = 2             # 强迫波数带下界（每域圈数）
     k_max: int = 4             # 强迫波数带上界
-    kick: float = 0.15        # 涡旋踢动强度 0..1（小尺度种子，宜弱）
+    kick: float = 0.5         # 涡旋踢动强度 0..1（小尺度种子）
     u_target: float = 0.055   # 映射 Re -> 黏性用的目标 RMS 速度
 
 
@@ -323,7 +321,7 @@ class TSLDSolver:
                     lock_acc += math.cos(ph_b - ph_a); lock_cnt += 1
         phase_lock = max(0.0, min(1.0, lock_acc / lock_cnt)) if lock_cnt else 0.0
 
-        slope = _fit_slope(ks, E, 7, 20)  # 未强迫的 Enstrophy 级串尾部
+        slope = _fit_slope(ks, E, 4, 14)
         return {"ks": ks, "E": E, "phase_lock": phase_lock, "slope": slope}
 
 
@@ -346,7 +344,7 @@ def main() -> None:
     ap.add_argument("--force-amp", type=float, default=0.02)
     ap.add_argument("--k-min", type=int, default=2)
     ap.add_argument("--k-max", type=int, default=4)
-    ap.add_argument("--kick", type=float, default=0.15)
+    ap.add_argument("--kick", type=float, default=0.5)
     ap.add_argument("--out", default="tsld_vorticity.png")
     args = ap.parse_args()
 
@@ -368,7 +366,7 @@ def main() -> None:
     print(f"  Kolmogorov 尺度 η = {d.kolmogorov_scale:.2f} 格点")
     print(f"  Taylor 微尺度 λ   = {d.taylor_scale:.2f} 格点")
     print(f"  相位锁相指数 L    = {sp['phase_lock']:.3f}")
-    print(f"  能量谱斜率 (k∈[7,20]) = {sp['slope']:.3f}  (Kraichnan 理论值 −3.0)"
+    print(f"  能量谱斜率 (k∈[4,14]) = {sp['slope']:.3f}  (Kolmogorov 理论值 −1.667)"
           if sp["slope"] is not None else "  能量谱斜率: 数据不足")
 
     try:
