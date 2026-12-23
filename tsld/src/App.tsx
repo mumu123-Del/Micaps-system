@@ -127,7 +127,7 @@ export default function App() {
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/70 pt-5 text-xs text-slate-600">
             <span>© 2026 TSLD 项目组 · 与 CMA 官方 MICAPS 系统无关</span>
-            <span className="font-mono">ω = Σ aₙ·Φₙ · kₙ = 2ⁿ·k₀ · E(k) ∝ k^(−5/3)</span>
+            <span className="font-mono">ω = Σ aₙ·Φₙ · kₙ = 2ⁿ·k₀ · 二维前向级串 E(k) ∝ k^(−3)</span>
           </div>
         </div>
       </footer>

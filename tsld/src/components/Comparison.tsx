@@ -32,14 +32,14 @@ const rows = [
     marks: ["check", "x", "x", "minus"] as const,
   },
   {
-    name: "TSLD 湍流谱格动力学",
+    name: "TSLD 湍流谱格动力学（原型）",
     en: "Turbulence Spectral-Lattice Dynamics",
-    grid: "∝ Re^{3/2}（多分辨率）",
-    closure: "三波转移核 + 锁相闭合",
-    coef: "无经验系数（结构性闭合）",
-    range: "目标：Re 10³ – 10⁶+",
-    verdict: "能量守恒内核 + 自组织耗散调节",
-    marks: ["check", "check", "check", "check"] as const,
+    grid: "∝ Re^{3/2}（设计目标）",
+    closure: "三波转移核 + 锁相闭合（理论，未实现）",
+    coef: "1 个待标定常数 C_ν",
+    range: "已运行：二维 128²–256²；目标 Re 10³–10⁶",
+    verdict: "守恒结构 + 自组织耗散调节；验证尚未完成",
+    marks: ["check", "minus", "check", "check"] as const,
     highlight: true,
   },
 ];
@@ -139,8 +139,8 @@ export default function Comparison() {
             ))}
           </div>
           <p className="mt-5 text-xs leading-relaxed text-slate-500">
-            当 Re 从 10³ 升到 10⁶ 时，DNS 成本放大约 10^6.75 倍，TSLD 约 10^4.5 倍 — 差距拉大两个数量级以上，
-            这正是 TSLD 能把高雷诺数湍流带入「可交互验证」范围的原因。
+            按标度律估算：Re 从 10³ 升到 10⁶ 时，DNS 成本放大约 10^6.75 倍，而 TSLD 的设计目标约 10^4.5 倍。
+            若这一目标在三维验证中成立，差距将超过两个数量级；目前它仍是有待检验的设计目标。
           </p>
         </div>
 
@@ -153,14 +153,14 @@ export default function Comparison() {
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-400">
               <li className="flex gap-2"><Zap className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />转移核反对称 → 惯性区间能量严格守恒（离散层面）。</li>
               <li className="flex gap-2"><Scale className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />锁相调制 ν_eff → 耗散随系统状态自适应，不堆积、不泄漏。</li>
-              <li className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />格子玻尔兹曼无数值扩散 → 谱尾由物理黏性决定，可证伪。</li>
+              <li className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />格子玻尔兹曼数值耗散低 → 谱尾主要由物理黏性决定，可证伪。</li>
             </ul>
           </div>
           <div className="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-6">
-            <p className="text-sm font-semibold text-amber-200">适用场景（与 Micaps 气象工作台结合）</p>
+            <p className="text-sm font-semibold text-amber-200">潜在研究方向（与 Micaps 气象工作台结合）</p>
             <p className="mt-2 text-sm leading-relaxed text-amber-100/80">
-              大气边界层湍流修正、台风边界层风场参数化、强对流中小尺度脉动诊断 —
-              TSLD 可作为格点风场的亚格子湍流模块，为 MICAPS 的风羽与阵风层提供第一性原理的湍流估计。
+              大气边界层湍流、台风边界层风场、强对流中小尺度脉动诊断 — 在完成三维化、闭合模块实现与观测检验之后，
+              TSLD 才有望作为格点风场的湍流诊断模块。当前原型不能用于业务预报或预警。
             </p>
           </div>
         </div>

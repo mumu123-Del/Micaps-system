@@ -1,4 +1,9 @@
 node_modules/
 dist/
-.env*
+__pycache__/
+*.pyc
+tsld_vorticity.png
+.env
+.env.*
+.DS_Store
 *.log

@@ -46,7 +46,7 @@ export function ProblemSection() {
       <SectionHeading
         eyebrow="01 · THE PROBLEM"
         title="为什么经典数学工具解不了湍流"
-        desc="湍流是 Navier–Stokes 方程的解，却是千禦年难题中最难攻克的一块。问题不在方程本身，而在它对尺度与非线性的极端敏感。"
+        desc="湍流由 Navier–Stokes 方程支配，而该方程解的存在性与光滑性至今仍是克雷研究所的千禧年难题之一。难点不在写出方程，而在它对尺度与非线性的极端敏感。"
       />
 
       <div className="panel mb-8 overflow-hidden rounded-2xl">
@@ -139,7 +139,7 @@ export function TheorySection() {
       icon: ShieldCheck,
       no: "模块 B",
       title: "三波转移核：能量守恒的级串闭合",
-      body: "非线性项在谱空间恰好是三波共振 k = p + q 的卷积。TSLD 保留这一精确结构并定义反对称转移核 Tₙₘ：从格点 m 流出的能量恰等于流入格点 n 的能量，惯性区间内总能量守恒误差 < 0.1%，不再需要亚格子经验模型。",
+      body: "非线性项在谱空间恰好是三波共振 k = p + q 的卷积。TSLD 保留这一精确结构，定义能量意义下反对称的转移核（Tₙₘ = −Tₘₙ）：从格点 m 流出的能量恰等于流入格点 n 的能量，非线性项只搬运、不产生也不消灭能量。守恒由结构保证，而不是靠经验系数拟合（该模块尚待实现）。",
       formula: (
         <>
           da<sub>n</sub>/dt = −ν<sub>eff</sub>(k<sub>n</sub>)·k<sub>n</sub>²·a<sub>n</sub> + Σ<sub>m</sub> T<sub>nm</sub>(a<sub>m</sub>) + F<sub>n</sub>(t)
@@ -163,7 +163,7 @@ export function TheorySection() {
       icon: Timer,
       no: "模块 D",
       title: "多分辨率时间步进：大涡慢走、小涡快走",
-      body: "低波数格点的特征时间长，高波数格点快得多。TSLD 让每个谱格按 Δtₙ = Δt₀ / 2^(n/2) 独立推进（IMEX 式解耦），把计算资源集中到真正需要的尺度上。整体成本标度由 DNS 的 Re^{9/4} 降至 Re^{3/2}。",
+      body: "低波数格点的特征时间长，高波数格点快得多。TSLD 让每个谱格按 Δtₙ = Δt₀ / 2^(n/2) 独立推进（IMEX 式解耦），把计算资源集中到真正需要的尺度上。理论估计整体成本标度可由 DNS 的 Re^(9/4) 降至 Re^(3/2) — 这是设计目标，尚待实现与三维高雷诺数验证。",
       formula: (
         <>
           Δt<sub>n</sub> = Δt₀ · 2<sup>−n/2</sup>，&nbsp;&nbsp;Cost(TSLD) ∝ Re<sup>3/2</sup> &nbsp;vs&nbsp; Cost(DNS) ∝ Re<sup>9/4</sup>
@@ -216,12 +216,14 @@ export function TheorySection() {
                   <li className="flex gap-2"><span className="text-cyan-400">▸</span>转移核的反对称性把能量守恒写进离散结构，截断不再泄漏。</li>
                   <li className="flex gap-2"><span className="text-cyan-400">▸</span>锁相机制让耗散成为系统状态的函数，而非外加常数。</li>
                   <li className="flex gap-2"><span className="text-cyan-400">▸</span>多分辨率步进把「所有尺度同速计算」的浪费消除。</li>
-                  <li className="flex gap-2"><span className="text-cyan-400">▸</span>格子玻尔兹曼离散天然无数值扩散，谱方法精度配上粒子方法稳定性。</li>
+                  <li className="flex gap-2"><span className="text-cyan-400">▸</span>格子玻尔兹曼离散数值耗散低、完全局部化，天然适合 GPU 并行扩展。</li>
                 </ul>
                 <p className="mt-5 rounded-lg border border-amber-500/30 bg-amber-950/30 px-4 py-3 text-xs leading-relaxed text-amber-200">
-                  诚实声明：TSLD 是本项目提出的新框架原型，实验室中的求解器为其可运行的
-                  D2Q9 格子玻尔兹曼实现（含谱格强迫与锁相诊断）。高雷诺数三维验证仍在推进中 —
-                  但它的数学结构已经可以被检验、被证伪、被改进。
+                  诚实声明：TSLD 是本项目提出的新框架原型，并未「解决」湍流。实验室与 Python 参考实现
+                  目前实现的是它的数值底座：D2Q9 格子玻尔兹曼（BGK + Guo 强迫）、随机相位谱格强迫、
+                  能量谱与锁相诊断。模块 B 的显式转移核闭合、模块 C 的 ν_eff 锁相调制和模块 D 的多分辨率步进
+                  仍是待实现的理论部分。二维实测谱（128² 约 −8.8）远陡于 Kraichnan 的 −3，说明惯性区间尚未分辨。
+                  框架的价值在于可检验、可证伪、可改进。
                 </p>
               </div>
             </div>

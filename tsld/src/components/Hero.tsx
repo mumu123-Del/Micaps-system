@@ -83,10 +83,10 @@ function HeroCanvas() {
 }
 
 const stats = [
-  { k: "惯性区间能量守恒误差", v: "< 0.1%", d: "谱格三波转移核反对称结构保证" },
-  { k: "能量谱斜率拟合", v: "-3.0 ± 0.3", d: "实时拟合对照 Kraichnan -3 律（二维 Enstrophy 级串）" },
-  { k: "计算成本标度", v: "∝ Re^{3/2}", d: "vs DNS 的 Re^{9/4} 诅咒" },
-  { k: "闭合方式", v: "谱格锁相闭合", d: "无需经验系数的人工湍流模型" },
+  { k: "全域质量守恒（实测）", v: "~3e-13", d: "Python 参考实现 128² / 256²，float64 相对漂移" },
+  { k: "二维谱尾斜率（实测）", v: "−8.8", d: "128² 时间平均；Kraichnan 理论 −3 — 分辨率不足的直接证据" },
+  { k: "成本标度（设计目标）", v: "∝ Re^(3/2)", d: "对比 DNS 的 Re^(9/4)，尚未验证" },
+  { k: "闭合方式（理论）", v: "谱格锁相闭合", d: "仅含 1 个待标定常数 C_ν，尚未实现" },
 ];
 
 export default function Hero() {
@@ -108,15 +108,15 @@ export default function Hero() {
           </div>
 
           <h1 className="font-display text-5xl font-bold leading-[1.08] tracking-tight text-slate-50 sm:text-6xl lg:text-7xl">
-            湍流，
-            <span className="text-cyan-400">不再靠经验猜。</span>
+            湍流闭合，
+            <span className="text-cyan-400">换一种数学。</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-            经典数学工具在湍流面前败下阵来：非线性项让方程失去闭合，耗散尺度让直接数值模拟
-            （DNS）成本随 <span className="font-mono text-amber-300">Re^{9/4}</span> 爆炸。
+            经典数学工具在湍流面前步履维艰：非线性项让统计方程无法闭合，耗散尺度让直接数值模拟
+            （DNS）的成本随 <span className="font-mono text-amber-300">Re^(9/4)</span> 爆炸。
             <span className="font-semibold text-slate-100">湍流谱格动力学（TSLD）</span> 把流场重构为
-            二进波数谱格上的能量格点，用三波转移核、相位锁相与多分辨率时间步进，
-            在数学上闭合能量级串 — 并在下方实验室实时验证。
+            二进波数谱格上的能量格点，提出三波转移核、相位锁相与多分辨率时间步进三件新工具。
+            它是一个可检验、可证伪的研究框架原型，而非已被证明的解；下方实验室同时展示它的数值底座与尚未解决的难点。
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">

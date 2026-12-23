@@ -3,33 +3,33 @@ import { GitBranch, FolderPlus, FilePlus2, Terminal, ShieldAlert, CheckCircle2, 
 const steps = [
   {
     icon: GitBranch,
-    title: "克隆仓库并新建分支",
-    code: "git clone https://github.com/mumu123-Del/Micaps-system.git\ncd Micaps-system\ngit checkout -b feature/tsld-turbulence",
-    note: "沿用仓库既有分支工作流，算法以独立模块并入，不改动现有部署。",
+    title: "获取 TSLD 分支",
+    code: "git clone https://github.com/mumu123-Del/Micaps-system.git\ncd Micaps-system\ngit fetch origin feature/tsld-turbulence\ngit switch feature/tsld-turbulence",
+    note: "TSLD 以独立分支 + Pull Request 的形式提交，合并前不影响 main 与现有部署。",
   },
   {
     icon: FolderPlus,
-    title: "建立湍流模块目录",
-    code: "mkdir -p scripts/tsld",
-    note: "与 scripts/meteo_bridge.py、scripts/public_archive.py 同级，保持仓库结构一致。",
-  },
-  {
-    icon: FilePlus2,
-    title: "放入算法文件",
-    code: "# 将 public/algorithm/tsld.py 与 README.md 复制到 scripts/tsld/\ncp public/algorithm/tsld.py scripts/tsld/\ncp public/algorithm/README.md scripts/tsld/",
-    note: "从本网站「代码」一节直接下载，或在构建产物 dist/ 中取用。",
+    title: "目录结构",
+    code: "scripts/tsld/tsld.py     # Python 参考求解器\nscripts/tsld/README.md   # 理论、实测结果与接入说明\ntsld/                    # 本交互式实验室（React + Vite）",
+    note: "Python 模块与 scripts/meteo_bridge.py 同级；网页实验室自成一体，根 tsconfig 与 eslint 已排除 tsld/，不影响现有 Next.js 工程。",
   },
   {
     icon: Terminal,
-    title: "本地验证一遍",
-    code: "pip install numpy matplotlib\npython scripts/tsld/tsld.py --steps 2000 --re 500",
-    note: "确认终端打印诊断量且能量谱斜率 ≈ −1.65（理论 −1.667）。",
+    title: "运行 Python 求解器",
+    code: "pip install numpy matplotlib\npython scripts/tsld/tsld.py --steps 4000",
+    note: "终端打印诊断量（含质量漂移与时间平均谱斜率），并保存涡量场图像。",
+  },
+  {
+    icon: FilePlus2,
+    title: "本地启动实验室",
+    code: "cd tsld\nnpm install\nnpm run dev      # 开发预览\nnpm run build    # 生成 dist/（单文件 index.html）",
+    note: "需要 Node.js 18+；dist/ 可交给任意静态服务器托管（如 npx vite preview）。",
   },
   {
     icon: CloudUpload,
-    title: "提交并推送",
-    code: 'git add scripts/tsld\ngit commit -m "feat(tsld): 新增湍流谱格动力学 TSLD 算法模块"\ngit push -u origin feature/tsld-turbulence',
-    note: "随后在 GitHub 上发起 Pull Request，等待 Actions 回归通过后合并。",
+    title: "审阅并合并",
+    code: "# GitHub → Pull requests\n# feature/tsld-turbulence → main\n# 等待 Actions 回归通过后合并",
+    note: "如需改动，直接在该分支上继续提交即可。",
   },
 ];
 
@@ -70,15 +70,15 @@ export default function UploadGuide() {
         <article className="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-6">
           <div className="flex items-center gap-2 text-amber-300">
             <ShieldAlert className="h-5 w-5" />
-            <h3 className="font-semibold">安全提醒：请立即轮换已暴露的令牌</h3>
+            <h3 className="font-semibold">安全提醒：令牌与密钥的正确用法</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-amber-100/85">
-            你在对话中贴出了一枚 GitHub Personal Access Token。该令牌已进入明文记录，
-            <span className="font-semibold text-amber-200">任何人持有它都可读写你的仓库</span>。
-            本站构建全程未使用该令牌。请在 GitHub →
+            GitHub Personal Access Token 等同于账号密码：
+            <span className="font-semibold text-amber-200">任何持有者都能以你的身份读写仓库</span>。
+            切勿把令牌明文粘贴到聊天、Issue、代码或提交记录中；一旦暴露，请立即在 GitHub →
             Settings → Developer settings → Personal access tokens 中
-            <span className="font-semibold text-amber-200">立即撤销（Revoke）</span>它，
-            并为后续操作重新生成一枚仅限本仓库、权限最小化的令牌，切勿再明文发送。
+            <span className="font-semibold text-amber-200">撤销（Revoke）</span>并重新生成，
+            新令牌只授予目标仓库所需的最小权限，并设置到期时间。
           </p>
           <ul className="mt-4 space-y-2 text-sm text-amber-100/75">
             <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-teal-400" />推送前用 `git status` 确认未混入 .env 等敏感文件。</li>
